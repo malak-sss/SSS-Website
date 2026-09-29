@@ -1,0 +1,36 @@
+{
+  "name": "sss-landing-react",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "npm run build:client && npm run build:server && npm run prerender",
+    "build:client": "vite build",
+    "build:server": "vite build --ssr src/entry-server.jsx --outDir dist-server",
+    "prerender": "node tools/prerender.mjs",
+    "test:contact": "node tools/test-contact-function.mjs",
+    "trace:svg": "node tools/trace-png-to-svg.mjs",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@react-three/drei": "^10.7.7",
+    "@react-three/fiber": "^9.6.1",
+    "@vitejs/plugin-react": "latest",
+    "framer-motion": "^12.40.0",
+    "gsap": "^3.15.0",
+    "iconoir-react": "^7.11.1",
+    "lucide-react": "^1.24.0",
+    "prop-types": "^15.8.1",
+    "react": "latest",
+    "react-countup": "^6.5.3",
+    "react-dom": "latest",
+    "react-phone-number-input": "^3.4.17",
+    "react-use-measure": "^2.1.7",
+    "three": "^0.184.0",
+    "vite": "latest"
+  },
+  "devDependencies": {
+    "sharp": "^0.35.3"
+  }
+}

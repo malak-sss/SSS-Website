@@ -1,0 +1,9 @@
+# Former product URLs
+/services/software-licensing /products/software-licensing 301
+/services/it-hardware /products/it-hardware 301
+/services/cybersecurity-surveillance /products/cybersecurity-surveillance 301
+
+# Former Arabic product URLs
+/ar/services/software-licensing /ar/products/software-licensing 301
+/ar/services/it-hardware /ar/products/it-hardware 301
+/ar/services/cybersecurity-surveillance /ar/products/cybersecurity-surveillance 301
