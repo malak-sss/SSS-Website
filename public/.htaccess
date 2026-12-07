@@ -1,21 +1,61 @@
+# /ar is a page (ar.html) and also a folder (ar/). Stop Apache from
+# redirecting /ar to /ar/ so the Arabic home page keeps its URL.
+<IfModule mod_dir.c>
+  DirectorySlash Off
+</IfModule>
+
 <IfModule mod_rewrite.c>
 
   RewriteEngine On
 
   RewriteBase /
 
-  RewriteRule ^index\.html$ - [L]
-
   # Config credentials can be used by PHP but must never be served over HTTP.
   RewriteRule ^private(?:/|$) - [F,L]
 
-  # Send the contact form to PHP before the React fallback can catch it.
+  # Send the contact form to PHP.
   RewriteRule ^api/contact$ api/contact.php [L]
 
-  RewriteCond %{REQUEST_FILENAME} !-f
+  # ---------------------------------------------------------------------------
+  # Legacy URLs (mirrors public/_redirects, which only Cloudflare Pages reads).
+  # ---------------------------------------------------------------------------
+  RewriteRule ^(ar/)?(?:products|services)/software-licensing/?$ /$1software-licensing [R=301,L]
+  RewriteRule ^(ar/)?(?:products|services)/it-hardware/?$ /$1it-hardware [R=301,L]
+  RewriteRule ^(ar/)?services/3d-laser-scanning/?$ /$1laser-scanning [R=301,L]
+  RewriteRule ^(ar/)?(?:products|services)/cybersecurity-surveillance/?$ /$1cybersecurity-surveillance [R=301,L]
+  RewriteRule ^(ar/)?services/digital-solutions-ai/?$ /$1digital-solutions-ai [R=301,L]
+  RewriteRule ^(ar/)?partners/oracle/?$ /$1primavera [R=301,L]
+  RewriteRule ^(ar/)?partners/bentley/?$ /$1bentley-systems [R=301,L]
+  RewriteRule ^(ar/)?partners/(buy-bentley|autodesk|adobe|lumion|sketchup)/?$ /$1$2 [R=301,L]
 
+  # ---------------------------------------------------------------------------
+  # One canonical URL per page (no .html, no trailing slash).
+  # ---------------------------------------------------------------------------
+  # /index.html -> /
+  RewriteCond %{THE_REQUEST} \s/+index\.html[\s?]
+  RewriteRule ^ / [R=301,L]
+
+  # /about.html -> /about
+  RewriteCond %{THE_REQUEST} \s/+([^\s?]+?)\.html[\s?]
+  RewriteCond %1 !^404$
+  RewriteRule ^ /%1 [R=301,L]
+
+  # /ar/ -> /ar  (the "ar" folder exists, so handle it explicitly)
+  RewriteRule ^ar/$ /ar [R=301,L]
+
+  # /about/ -> /about
   RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^(.+)/$ /$1 [R=301,L]
 
-  RewriteRule . /index.html [L]
+  # ---------------------------------------------------------------------------
+  # Serve the prerendered page: /about -> about.html, /ar/about -> ar/about.html
+  # This is what makes "view source" contain each page's own content and SEO tags.
+  # ---------------------------------------------------------------------------
+  RewriteCond %{REQUEST_FILENAME}.html -f
+  RewriteRule ^(.+)$ $1.html [L]
 
 </IfModule>
+
+# Unknown URLs get the prerendered 404 page with a real 404 status
+# (previously they returned the Home page with status 200).
+ErrorDocument 404 /404.html
