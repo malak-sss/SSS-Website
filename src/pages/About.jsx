@@ -121,22 +121,17 @@ export default function AboutPage() {
   const team = [
     {
       name: 'Ahmed Salahuddin',
-      credential: 'Chief Executive Officer',
+      credential: 'Chairman',
       email: 'ahmed@salahuddinss.com.bh',
     },
     {
       name: 'Fahad Salahuddin',
-      credential: 'Chief Operating Officer',
+      credential: 'Managing Director',
       email: 'fahad@salahuddinss.com.bh',
     },
     {
-      name: 'Faisal AlMurbati',
-      credential: 'Chief Technology Officer',
-      email: 'faisal@salahuddinss.com.bh',
-    },
-    {
       name: 'Bader Salahuddin',
-      credential: 'Chief Marketing Officer',
+      credential: 'Marketing Director',
       email: 'bader@salahuddinss.com.bh',
     },
   ];

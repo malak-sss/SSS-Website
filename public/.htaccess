@@ -1,0 +1,21 @@
+<IfModule mod_rewrite.c>
+
+  RewriteEngine On
+
+  RewriteBase /
+
+  RewriteRule ^index\.html$ - [L]
+
+  # Config credentials can be used by PHP but must never be served over HTTP.
+  RewriteRule ^private(?:/|$) - [F,L]
+
+  # Send the contact form to PHP before the React fallback can catch it.
+  RewriteRule ^api/contact$ api/contact.php [L]
+
+  RewriteCond %{REQUEST_FILENAME} !-f
+
+  RewriteCond %{REQUEST_FILENAME} !-d
+
+  RewriteRule . /index.html [L]
+
+</IfModule>

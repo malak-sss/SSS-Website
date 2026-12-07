@@ -51,12 +51,12 @@ export default function SoftwareLicensingPage() {
   const [isServiceTaglineComplete, setIsServiceTaglineComplete] = useState(false);
 
   const software = [
-    { name: 'Autodesk', logo: autodeskLogoDark, lightLogo: autodeskLogoLight, desc: 'AutoCAD, Revit, Civil 3D, Navisworks, InfraWorks and more.' },
-    { name: 'Adobe', logo: adobeLogo, desc: 'Creative Cloud for design, visualization, documentation and marketing.' },
-    { name: 'Bentley', logo: bentleyLogo, desc: 'MicroStation, OpenBuildings, ProjectWise and infrastructure tools.' },
-    { name: 'SketchUp', logo: sketchupLogo, desc: '3D modeling made simple, fast and practical for project teams.' },
-    { name: 'Lumion', logo: lumionLogo, desc: 'Real-time rendering and visualization workflows made easy.' },
-    { name: 'Oracle Primavera', logo: primaveraLogo, desc: 'Project planning, scheduling and portfolio control.' },
+    { name: 'Autodesk', logo: autodeskLogoDark, lightLogo: autodeskLogoLight, desc: 'AutoCAD, Revit, Civil 3D, Navisworks, InfraWorks and more.', href: isArabic ? '/ar/autodesk' : '/autodesk' },
+    { name: 'Adobe', logo: adobeLogo, desc: 'Creative Cloud for design, visualization, documentation and marketing.', href: isArabic ? '/ar/adobe' : '/adobe' },
+    { name: 'Bentley', logo: bentleyLogo, desc: 'MicroStation, OpenBuildings, ProjectWise and infrastructure tools.', href: isArabic ? '/ar/bentley-systems' : '/bentley-systems' },
+    { name: 'SketchUp', logo: sketchupLogo, desc: '3D modeling made simple, fast and practical for project teams.', href: isArabic ? '/ar/sketchup' : '/sketchup' },
+    { name: 'Lumion', logo: lumionLogo, desc: 'Real-time rendering and visualization workflows made easy.', href: isArabic ? '/ar/lumion' : '/lumion' },
+    { name: 'Oracle Primavera', logo: primaveraLogo, desc: 'Project planning, scheduling and portfolio control.', href: isArabic ? '/ar/primavera' : '/primavera' },
   ];
 
   const trustItems = [
@@ -141,12 +141,12 @@ export default function SoftwareLicensingPage() {
                   />
                 </p>
                 <p className={isServiceTaglineComplete ? 'services-intro is-visible' : 'services-intro'}>
-                  We provide industry-leading AEC software and licensing solutions, backed by expert training,
-                  implementation, and ongoing support to help you deliver projects with confidence.
+                  We provide industry-leading AEC software and licensing solutions for project teams across Bahrain,
+                  backed by expert training, implementation, and ongoing support to help you deliver with confidence.
                 </p>
                 <div className="services-hero-actions-row">
                   <div className={isServiceTaglineComplete ? 'services-actions is-visible' : 'services-actions'}>
-                    <a className="btn-primary services-solid-btn" href="#quote">Get a Quote</a>
+                    <a className="btn-primary services-solid-btn" href="/contact?category=AEC%20Software%20%26%20Licensing">Get a Quote</a>
                     <a
                       className="btn-ghost"
                       href="/docs/SSS%20-%20Company%20Profile.pdf"
@@ -201,8 +201,8 @@ export default function SoftwareLicensingPage() {
           <div className="services-why-content">
             <h2 className="site-heading-small">Why Modern AEC Software Matters</h2>
             <p>
-              The right software powers better decisions, stronger collaboration,
-              and more successful project outcomes.
+              The right software powers better decisions, stronger collaboration, and more successful project
+              outcomes for architecture, engineering, and construction teams working across Bahrain.
             </p>
             <div className="services-why-grid">
               {softwareBenefits.map(({ icon, title, text }) => (
@@ -220,7 +220,7 @@ export default function SoftwareLicensingPage() {
           <h2 className="site-heading-small services-mobile-grid-heading">Software We Provide</h2>
           <div className="services-software-grid">
             {software.map((item) => (
-              <article className="services-software-card" key={item.name}>
+              <a className="services-software-card" href={item.href} key={item.name}>
                 <img
                   className={item.lightLogo ? 'services-software-logo services-software-logo--dark-theme' : 'services-software-logo'}
                   src={item.logo}
@@ -239,7 +239,7 @@ export default function SoftwareLicensingPage() {
                 )}
                 <h3>{item.name}</h3>
                 <p>{item.desc}</p>
-              </article>
+              </a>
             ))}
           </div>
           <div className="services-partners-action">
@@ -314,13 +314,14 @@ export default function SoftwareLicensingPage() {
           </div>
         </section>
 
-        <section className="site-final-cta services-final-cta" id="quote">
+        <section className="site-final-cta site-final-cta--with-image services-final-cta services-software-final-cta" id="quote">
+          <ServiceIcon icon={Headset} className="services-software-final-cta-icon" />
           <div>
             <h2 className="site-final-cta-title">Ready to equip your team with the best?</h2>
             <p className="site-final-cta-text">Let's find the right software solution for your project.</p>
           </div>
           <div className="site-final-cta-actions services-final-actions">
-            <a className="btn-primary services-solid-btn" href="/contact">Get in Touch</a>
+            <a className="btn-primary services-solid-btn" href="/contact?category=AEC%20Software%20%26%20Licensing&purpose=inquiry">Get in Touch</a>
           </div>
         </section>
       </main>

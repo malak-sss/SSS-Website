@@ -4,11 +4,11 @@ import { useLanguage } from '../../i18n/LanguageContext.jsx';
 
 export function Typewriter({
   text,
-  speed,
-  cursor,
-  loop,
-  deleteSpeed,
-  delay,
+  speed = 100,
+  cursor = '',
+  loop = false,
+  deleteSpeed = 50,
+  delay = 1500,
   className,
   renderText,
   onComplete,
@@ -19,6 +19,15 @@ export function Typewriter({
   const [isDeleting, setIsDeleting] = useState(false);
   const [textArrayIndex, setTextArrayIndex] = useState(0);
   const hasCompletedRef = useRef(false);
+  const [reducedMotion, setReducedMotion] = useState(false);
+
+  useEffect(() => {
+    const query = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const update = () => setReducedMotion(query.matches);
+    update();
+    query.addEventListener('change', update);
+    return () => query.removeEventListener('change', update);
+  }, []);
 
   const textArray = (Array.isArray(text) ? text : [text]).map((item) => translate(item));
   const currentText = textArray[textArrayIndex] || '';
@@ -34,16 +43,26 @@ export function Typewriter({
   useEffect(() => {
     if (!currentText) return undefined;
 
+    if (reducedMotion) {
+      setDisplayText(currentText);
+      if (!hasCompletedRef.current) {
+        hasCompletedRef.current = true;
+        onComplete?.();
+      }
+      return undefined;
+    }
+
+    let deleteTimer;
     const timeout = setTimeout(() => {
       if (!isDeleting) {
         if (currentIndex < currentText.length) {
           setDisplayText((prev) => prev + currentText[currentIndex]);
           setCurrentIndex((prev) => prev + 1);
         } else if (loop) {
-          setTimeout(() => setIsDeleting(true), delay);
+          deleteTimer = setTimeout(() => setIsDeleting(true), delay);
         } else if (!hasCompletedRef.current) {
           hasCompletedRef.current = true;
-          onComplete();
+          onComplete?.();
         }
       } else if (displayText.length > 0) {
         setDisplayText((prev) => prev.slice(0, -1));
@@ -54,7 +73,10 @@ export function Typewriter({
       }
     }, isDeleting ? deleteSpeed : speed);
 
-    return () => clearTimeout(timeout);
+    return () => {
+      clearTimeout(timeout);
+      clearTimeout(deleteTimer);
+    };
   }, [
     currentIndex,
     isDeleting,
@@ -66,19 +88,20 @@ export function Typewriter({
     displayText,
     textArray.length,
     onComplete,
+    reducedMotion,
   ]);
 
   if (renderText) {
     return renderText(
       displayText,
-      <span className="animate-pulse">{cursor}</span>,
+      cursor ? <span className="animate-pulse">{cursor}</span> : null,
     );
   }
 
   return (
     <span className={className}>
       {displayText}
-      <span className="animate-pulse">{cursor}</span>
+      {cursor ? <span className="animate-pulse">{cursor}</span> : null}
     </span>
   );
 }
@@ -96,15 +119,4 @@ Typewriter.propTypes = {
   className: PropTypes.string,
   renderText: PropTypes.func,
   onComplete: PropTypes.func,
-};
-
-Typewriter.defaultProps = {
-  speed: 100,
-  cursor: '|',
-  loop: false,
-  deleteSpeed: 50,
-  delay: 1500,
-  className: undefined,
-  renderText: undefined,
-  onComplete: () => {},
 };

@@ -23,8 +23,8 @@ export const SITE_ROUTES = [
     id: 'software-licensing',
     group: 'products',
     paths: {
-      en: '/products/software-licensing',
-      ar: '/ar/products/software-licensing',
+      en: '/software-licensing',
+      ar: '/ar/software-licensing',
     },
     titles: {
       en: 'AEC Software & Licensing',
@@ -39,8 +39,8 @@ export const SITE_ROUTES = [
     id: 'it-hardware',
     group: 'products',
     paths: {
-      en: '/products/it-hardware',
-      ar: '/ar/products/it-hardware',
+      en: '/it-hardware',
+      ar: '/ar/it-hardware',
     },
     titles: {
       en: 'IT & Hardware Supply',
@@ -55,8 +55,8 @@ export const SITE_ROUTES = [
     id: 'laser-scanning',
     group: 'services',
     paths: {
-      en: '/services/3d-laser-scanning',
-      ar: '/ar/services/3d-laser-scanning',
+      en: '/laser-scanning',
+      ar: '/ar/laser-scanning',
     },
     titles: {
       en: '3D Laser Scanning',
@@ -71,8 +71,8 @@ export const SITE_ROUTES = [
     id: 'cybersecurity-surveillance',
     group: 'products',
     paths: {
-      en: '/products/cybersecurity-surveillance',
-      ar: '/ar/products/cybersecurity-surveillance',
+      en: '/cybersecurity-surveillance',
+      ar: '/ar/cybersecurity-surveillance',
     },
     titles: {
       en: 'Cybersecurity & Surveillance',
@@ -87,8 +87,8 @@ export const SITE_ROUTES = [
     id: 'digital-solutions-ai',
     group: 'services',
     paths: {
-      en: '/services/digital-solutions-ai',
-      ar: '/ar/services/digital-solutions-ai',
+      en: '/digital-solutions-ai',
+      ar: '/ar/digital-solutions-ai',
     },
     titles: {
       en: 'Digital Solutions & AI',
@@ -97,6 +97,76 @@ export const SITE_ROUTES = [
     descriptions: {
       en: 'Custom web applications, business platforms, mobile apps, AI automation, cloud deployment, and system integrations built around your organisation.',
       ar: 'تطبيقات ويب مخصصة ومنصات أعمال وتطبيقات جوال وأتمتة بالذكاء الاصطناعي ونشر سحابي وتكاملات أنظمة مصممة وفق احتياجات مؤسستكم.',
+    },
+  },
+  {
+    id: 'adobe',
+    group: 'partners',
+    paths: { en: '/adobe', ar: '/ar/adobe' },
+    titles: { en: 'Adobe', ar: 'أدوبي' },
+    descriptions: {
+      en: 'Certified Adobe partner in Bahrain for Creative Cloud, Document Cloud, licensing, deployment, training, and local support.',
+      ar: 'شريك أدوبي معتمد في البحرين لخدمات كريتيف كلاود ودوكيومنت كلاود والتراخيص والتنفيذ والتدريب والدعم المحلي.',
+    },
+  },
+  {
+    id: 'autodesk',
+    group: 'partners',
+    paths: { en: '/autodesk', ar: '/ar/autodesk' },
+    titles: { en: 'Autodesk', ar: 'أوتوديسك' },
+    descriptions: {
+      en: 'Autodesk software, licensing, deployment, training, and local support in Bahrain.',
+      ar: 'برامج أوتوديسك والتراخيص والتنفيذ والتدريب والدعم المحلي في البحرين.',
+    },
+  },
+  {
+    id: 'bentley',
+    group: 'partners',
+    paths: { en: '/bentley-systems', ar: '/ar/bentley-systems' },
+    titles: { en: 'Bentley Systems', ar: 'بنتلي سيستمز' },
+    descriptions: {
+      en: 'Bentley infrastructure software, licensing, deployment, training, and local support in Bahrain.',
+      ar: 'برامج بنتلي للبنية التحتية والتراخيص والتنفيذ والتدريب والدعم المحلي في البحرين.',
+    },
+  },
+  {
+    id: 'buy-bentley',
+    group: 'partners',
+    paths: { en: '/buy-bentley', ar: '/ar/buy-bentley' },
+    titles: { en: 'Buy Bentley', ar: 'اشترِ بنتلي' },
+    descriptions: {
+      en: 'Buy Bentley infrastructure software in Bahrain with licensing guidance, implementation, training, and local support from Salahuddin Softtech Solutions.',
+      ar: 'اشترِ برمجيات بنتلي للبنية التحتية في البحرين مع إرشادات التراخيص والتنفيذ والتدريب والدعم المحلي من صلاح الدين سوفتك سوليوشنس.',
+    },
+  },
+  {
+    id: 'oracle',
+    group: 'partners',
+    paths: { en: '/primavera', ar: '/ar/primavera' },
+    titles: { en: 'Oracle Primavera', ar: 'أوراكل بريمافيرا' },
+    descriptions: {
+      en: 'Oracle Primavera project planning, scheduling, portfolio management, and local support in Bahrain.',
+      ar: 'حلول أوراكل بريمافيرا لتخطيط المشاريع والجدولة وإدارة المحافظ والدعم المحلي في البحرين.',
+    },
+  },
+  {
+    id: 'sketchup',
+    group: 'partners',
+    paths: { en: '/sketchup', ar: '/ar/sketchup' },
+    titles: { en: 'SketchUp', ar: 'سكتش أب' },
+    descriptions: {
+      en: 'SketchUp 3D modelling software, licensing, training, and local support in Bahrain.',
+      ar: 'برامج سكتش أب للنمذجة ثلاثية الأبعاد والتراخيص والتدريب والدعم المحلي في البحرين.',
+    },
+  },
+  {
+    id: 'lumion',
+    group: 'partners',
+    paths: { en: '/lumion', ar: '/ar/lumion' },
+    titles: { en: 'Lumion', ar: 'لوميُن' },
+    descriptions: {
+      en: 'Lumion architectural visualisation software, licensing, training, and local support in Bahrain.',
+      ar: 'برامج لوميُن للتصور المعماري والتراخيص والتدريب والدعم المحلي في البحرين.',
     },
   },
   {

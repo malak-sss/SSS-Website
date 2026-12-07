@@ -9,6 +9,13 @@ import ITHardwarePage from './pages/services/ITHardware.jsx';
 import LaserScanningPage from './pages/services/LaserScanning.jsx';
 import CybersecuritySurveillancePage from './pages/services/CybersecuritySurveillance.jsx';
 import DigitalSolutionsAIPage from './pages/services/DigitalSolutionsAI.jsx';
+import AdobePage from './pages/partners/Adobe.jsx';
+import AutodeskPage from './pages/partners/Autodesk.jsx';
+import BentleyPage from './pages/partners/Bentley.jsx';
+import BuyBentleyPage from './pages/partners/BuyBentley.jsx';
+import OraclePage from './pages/partners/Oracle.jsx';
+import SketchupPage from './pages/partners/Sketchup.jsx';
+import LumionPage from './pages/partners/Lumion.jsx';
 import { getSiteRoute } from './routing/siteRoutes.js';
 import PropTypes from 'prop-types';
 
@@ -35,6 +42,27 @@ export default function App({ pathname }) {
 
     case 'digital-solutions-ai':
       return <DigitalSolutionsAIPage />;
+
+    case 'adobe':
+      return <AdobePage />;
+
+    case 'autodesk':
+      return <AutodeskPage />;
+
+    case 'bentley':
+      return <BentleyPage />;
+
+    case 'buy-bentley':
+      return <BuyBentleyPage />;
+
+    case 'oracle':
+      return <OraclePage />;
+
+    case 'sketchup':
+      return <SketchupPage />;
+
+    case 'lumion':
+      return <LumionPage />;
 
     case 'about':
       return <AboutPage />;

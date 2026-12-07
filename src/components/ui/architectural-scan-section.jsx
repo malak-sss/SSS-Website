@@ -1005,7 +1005,7 @@ function ScrollProgressDriver({ progressRef, targetProgressRef, isMobile }) {
   return null;
 }
 
-function ArchitecturalScene({ progressRef, targetProgressRef, isLightTheme, isMobile, isCompactTablet, isWideDesktop }) {
+function ArchitecturalScene({ progressRef, targetProgressRef, isLightTheme, isMobile, isTablet, isLandscapeTablet, isCompactDesktop, isWideDesktop }) {
   const groupRef = useRef(null);
   const finalYaw = -0.52;
   const initialYaw = finalYaw - Math.PI * 2;
@@ -1014,16 +1014,20 @@ function ArchitecturalScene({ progressRef, targetProgressRef, isLightTheme, isMo
   const maskColor = isLightTheme ? '#e8f4fd' : '#0a142c';
   const cameraPosition = isMobile ? [0, 0.15, 6.4] : [0.45, 0.35, 6.4];
   const cameraFov = isMobile ? 43 : 39;
-  const modelPosition = isCompactTablet
+  const modelPosition = isTablet
     ? [0, 0.12, 0]
     : isMobile
-    ? [0, -0.45, 0]
-    : isWideDesktop
-      ? [1.15, 0.17, 0]
-      : [2.15, 0.17, 0];
-  // At the shared wide-desktop frame, keep the facade a supporting visual so
-  // it does not compete with the scanning story.
-  const modelScale = isCompactTablet ? 1 : isMobile ? 0.84 : isWideDesktop ? 0.48 : 0.7;
+      ? [0, 0.2, 0]
+      : isLandscapeTablet
+        ? [0.7, 0.17, 0]
+      : isWideDesktop
+        ? [1.15, 0.17, 0]
+        : isCompactDesktop
+          ? [1.2, 0.17, 0]
+        : [2.15, 0.17, 0];
+  // These values control only the rendered model framing. They remain
+  // separate from the existing scroll timing and sticky-story behavior.
+  const modelScale = isTablet ? 1 : isMobile ? 0.9 : isLandscapeTablet ? 0.37 : isWideDesktop ? 0.48 : isCompactDesktop ? 0.58 : 0.7;
 
   useFrame(() => {
     if (!groupRef.current) return;
@@ -1074,19 +1078,19 @@ export default function ArchitecturalScanSection() {
       document.documentElement.dataset.theme === 'light',
   );
   const [isMobile, setIsMobile] = useState(
-    () =>
-      typeof window !== 'undefined' &&
-      window.matchMedia('(max-width: 900px)').matches,
+    () => typeof window !== 'undefined' && window.matchMedia('(max-width: 900px)').matches,
   );
-  const [isCompactTablet, setIsCompactTablet] = useState(
-    () =>
-      typeof window !== 'undefined' &&
-      window.matchMedia('(min-width: 641px) and (max-width: 767px)').matches,
+  const [isTablet, setIsTablet] = useState(
+    () => typeof window !== 'undefined' && window.matchMedia('(min-width: 641px) and (max-width: 959px)').matches,
+  );
+  const [isLandscapeTablet, setIsLandscapeTablet] = useState(
+    () => typeof window !== 'undefined' && window.matchMedia('(min-width: 960px) and (max-width: 1599px) and (orientation: landscape) and (pointer: coarse)').matches,
+  );
+  const [isCompactDesktop, setIsCompactDesktop] = useState(
+    () => typeof window !== 'undefined' && window.matchMedia('(min-width: 960px) and (max-width: 1599px)').matches,
   );
   const [isWideDesktop, setIsWideDesktop] = useState(
-    () =>
-      typeof window !== 'undefined' &&
-      window.matchMedia('(min-width: 1600px)').matches,
+    () => typeof window !== 'undefined' && window.matchMedia('(min-width: 1600px)').matches,
   );
   useEffect(() => {
     const root = document.documentElement;
@@ -1100,45 +1104,50 @@ export default function ArchitecturalScanSection() {
   }, []);
 
   useEffect(() => {
-    const query = window.matchMedia('(min-width: 641px) and (max-width: 767px)');
-    const updateViewport = () => setIsCompactTablet(query.matches);
+    const query = window.matchMedia('(min-width: 641px) and (max-width: 959px)');
+    const update = () => setIsTablet(query.matches);
+    update();
+    query.addEventListener('change', update);
+    return () => query.removeEventListener('change', update);
+  }, []);
 
-    updateViewport();
-    query.addEventListener('change', updateViewport);
+  useEffect(() => {
+    const query = window.matchMedia('(min-width: 960px) and (max-width: 1599px) and (orientation: landscape) and (pointer: coarse)');
+    const update = () => setIsLandscapeTablet(query.matches);
+    update();
+    query.addEventListener('change', update);
+    return () => query.removeEventListener('change', update);
+  }, []);
 
-    return () => query.removeEventListener('change', updateViewport);
+  useEffect(() => {
+    const query = window.matchMedia('(min-width: 960px) and (max-width: 1599px)');
+    const update = () => setIsCompactDesktop(query.matches);
+    update();
+    query.addEventListener('change', update);
+    return () => query.removeEventListener('change', update);
   }, []);
 
   useEffect(() => {
     const query = window.matchMedia('(min-width: 1600px)');
-    const updateViewport = () => setIsWideDesktop(query.matches);
-
-    updateViewport();
-    query.addEventListener('change', updateViewport);
-
-    return () => query.removeEventListener('change', updateViewport);
+    const update = () => setIsWideDesktop(query.matches);
+    update();
+    query.addEventListener('change', update);
+    return () => query.removeEventListener('change', update);
   }, []);
 
   useEffect(() => {
     const query = window.matchMedia('(max-width: 900px)');
-    const updateViewport = () => {
-      setIsMobile(query.matches);
-    };
-
-    updateViewport();
-    query.addEventListener('change', updateViewport);
-
-    return () => {
-      query.removeEventListener('change', updateViewport);
-    };
+    const update = () => setIsMobile(query.matches);
+    update();
+    query.addEventListener('change', update);
+    return () => query.removeEventListener('change', update);
   }, []);
 
   useEffect(() => {
     const section = sectionRef.current;
     if (!section) return undefined;
 
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReducedMotion) {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       progressRef.current.value = 1;
       targetProgressRef.current.value = 1;
       return undefined;
@@ -1148,43 +1157,19 @@ export default function ArchitecturalScanSection() {
 
     const updateProgress = () => {
       frame = 0;
-      const progressElement = isWideDesktop
-        ? section.closest('.home-scan-stage') || section
-        : section;
+      const progressElement = isWideDesktop ? section.closest('.home-scan-stage') || section : section;
       const rect = progressElement.getBoundingClientRect();
-      const rootStyles = window.getComputedStyle(document.documentElement);
-      const navHeight = Number.parseFloat(rootStyles.getPropertyValue('--nav-height')) || 0;
-      const isCompactTablet = window.matchMedia(
-        '(min-width: 641px) and (max-width: 767px)',
-      ).matches;
-      const stickyStartLine = isWideDesktop || isCompactTablet ? navHeight : 0;
-      const visiblePinHeight = isWideDesktop
+      const navHeight = Number.parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--nav-height')) || 0;
+      const compactTablet = window.matchMedia('(min-width: 641px) and (max-width: 767px)').matches;
+      const stickyStartLine = isWideDesktop || compactTablet ? navHeight : 0;
+      const visiblePinHeight = isWideDesktop || compactTablet
         ? Math.max(1, window.innerHeight - navHeight)
-        : isCompactTablet
-          ? Math.max(1, window.innerHeight - navHeight)
         : window.innerHeight;
       const naturalScrollRange = rect.height - visiblePinHeight;
-      // At compact widths the visual and copy flow normally rather than using
-      // the phone-only pinned runway. A short section can otherwise leave a
-      // near-zero range, causing the point cloud and blueprint stages to jump.
-      const compactScrollRange = Math.min(
-        420,
-        Math.max(280, rect.height * 0.32),
-      );
-      const scrollRange = Math.max(
-        1,
-        naturalScrollRange,
-        isMobile ? compactScrollRange : 0,
-      );
-      const nextProgress = clamp01(
-        (stickyStartLine - rect.top) / scrollRange,
-      );
-      // Let the iPad Mini composition enter with a visibly assembling model.
-      // Starting at the raw point-cloud stage pushed the first meaningful
-      // transition below the compact visual's visible window.
-      const compactTabletStart = isCompactTablet
-        ? 0.3
-        : 0.18;
+      const compactScrollRange = Math.min(420, Math.max(280, rect.height * 0.32));
+      const scrollRange = Math.max(1, naturalScrollRange, isMobile ? compactScrollRange : 0);
+      const nextProgress = clamp01((stickyStartLine - rect.top) / scrollRange);
+      const compactTabletStart = compactTablet ? 0.3 : 0.18;
       const stagedProgress = isMobile
         ? THREE.MathUtils.lerp(compactTabletStart, 0.98, smoothstep(0, 1, nextProgress))
         : isWideDesktop
@@ -1234,7 +1219,9 @@ export default function ArchitecturalScanSection() {
                 targetProgressRef={targetProgressRef}
                 isLightTheme={isLightTheme}
                 isMobile={isMobile}
-                isCompactTablet={isCompactTablet}
+                isTablet={isTablet}
+                isLandscapeTablet={isLandscapeTablet}
+                isCompactDesktop={isCompactDesktop}
                 isWideDesktop={isWideDesktop}
               />
             </Canvas>
@@ -1268,7 +1255,7 @@ export default function ArchitecturalScanSection() {
                 <span className="archviz-description--compact">&mdash; utility detection and concrete scanning for safer excavation and renovation.</span>
               </li>
             </ul>
-            <a href="/services/3d-laser-scanning" className="btn-primary services-solid-btn btn-scan">
+            <a href="/laser-scanning" className="btn-primary services-solid-btn btn-scan">
               Learn about Scanning &rarr;
             </a>
           </div>

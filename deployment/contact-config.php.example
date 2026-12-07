@@ -1,0 +1,7 @@
+<?php
+// Store the real file outside the public web root. It must return this array.
+return [
+    'TURNSTILE_SECRET_KEY' => 'replace_with_your_turnstile_secret_key',
+    'RESEND_API_KEY' => 're_replace_with_your_resend_api_key',
+    'RESEND_FROM_EMAIL' => 'SSS Website <website@salahuddinss.com.bh>',
+];

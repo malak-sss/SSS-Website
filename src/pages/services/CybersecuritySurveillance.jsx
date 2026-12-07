@@ -135,12 +135,12 @@ export default function CybersecuritySurveillancePage() {
                 <h1 className="services-title">Cybersecurity & Surveillance</h1>
                 <p className="services-tagline">Protect Every Entry. Secure Every Network.</p>
                 <p className="services-intro is-visible">
-                  Protect your organisation with enterprise firewalls, CCTV surveillance, access control
+                  Protect your organisation in Bahrain with enterprise firewalls, CCTV surveillance, access control
                   systems, identity management, and endpoint security from globally trusted manufacturers.
                 </p>
                 <div className="services-hero-actions-row">
                   <div className="services-actions is-visible">
-                    <a className="btn-primary services-solid-btn" href="#quote">Get a Quote</a>
+                    <a className="btn-primary services-solid-btn" href="/contact?category=Cybersecurity%20%26%20Surveillance">Get a Quote</a>
                     <a className="btn-ghost" href="/contact?category=Cybersecurity%20%26%20Surveillance">Speak to Our Security Team &rarr;</a>
                   </div>
                 </div>
@@ -289,7 +289,7 @@ export default function CybersecuritySurveillancePage() {
         <section className="services-section services-hardware-amc-section services-cyber-support-section">
           <div className="services-split-copy services-hardware-amc-copy">
             <h2 className="site-heading-large">Protection Doesn’t End After Installation.</h2>
-            <p>We provide ongoing maintenance and support to keep your systems secure and performing at their best.</p>
+            <p>We provide ongoing maintenance and Bahrain-based support to keep your systems secure and performing at their best.</p>
           </div>
           <ul className="services-check-list services-hardware-check-list services-cyber-support-list">
             {supportPoints.map((point) => (
@@ -342,7 +342,7 @@ export default function CybersecuritySurveillancePage() {
             <p className="site-final-cta-text">Let’s build a security solution tailored to your business.</p>
           </div>
           <div className="site-final-cta-actions services-final-actions">
-            <a className="btn-primary services-solid-btn" href="/contact">Get in Touch</a>
+            <a className="btn-primary services-solid-btn" href="/contact?category=Cybersecurity%20%26%20Surveillance&purpose=inquiry">Get in Touch</a>
           </div>
         </section>
       </main>

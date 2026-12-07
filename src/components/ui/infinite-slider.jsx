@@ -1,4 +1,4 @@
-import { animate, motion, useMotionValue } from 'framer-motion';
+import { animate, motion, useMotionValue, useReducedMotion } from 'framer-motion';
 import { useEffect, useState } from 'react';
 import PropTypes from 'prop-types';
 import useMeasure from 'react-use-measure';
@@ -16,6 +16,7 @@ export function InfiniteSlider({
 }) {
   const [ref, { width, height }] = useMeasure();
   const translation = useMotionValue(0);
+  const reducedMotion = useReducedMotion();
   const [isHovered, setIsHovered] = useState(false);
   const [isTransitioning, setIsTransitioning] = useState(false);
   const [key, setKey] = useState(0);
@@ -38,6 +39,10 @@ export function InfiniteSlider({
   }, [gap, mobileGap, mobileBreakpoint]);
 
   useEffect(() => {
+    if (reducedMotion) {
+      translation.set(0);
+      return undefined;
+    }
     const size = direction === 'horizontal' ? width : height;
     if (!size) return undefined;
 
@@ -80,6 +85,7 @@ export function InfiniteSlider({
     isTransitioning,
     direction,
     reverse,
+    reducedMotion,
   ]);
 
   const hoverProps = durationOnHover

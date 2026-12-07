@@ -33,7 +33,6 @@ import architectureImage from '../../../imgs/services/industry-icons/architectur
 import educationImage from '../../../imgs/services/industry-icons/educational.png';
 import engineeringImage from '../../../imgs/services/industry-icons/engineering.png';
 import financialImage from '../../../imgs/services/industry-icons/financial.png';
-import governmentImage from '../../../imgs/services/industry-icons/government-public.png';
 import healthcareImage from '../../../imgs/services/industry-icons/healthcare.png';
 import oilGasImage from '../../../imgs/services/industry-icons/oil-gas.png';
 
@@ -104,7 +103,6 @@ export default function ITHardwarePage() {
     { image: healthcareImage, title: 'Hospitals & Healthcare' },
     { image: financialImage, title: 'Financial Institutions' },
     { image: oilGasImage, title: 'Oil & Gas Operators' },
-    { image: governmentImage, title: 'Government Departments' },
   ];
 
   return (
@@ -127,11 +125,11 @@ export default function ITHardwarePage() {
                 </p>
                 <p className="services-intro is-visible">
                   Authorised supply of workstations, networking equipment, and peripherals from the world's
-                  leading manufacturers, configured for your environment and backed by our local team.
+                  leading manufacturers, configured for your environment and backed by our Bahrain-based team.
                 </p>
                 <div className="services-hero-actions-row">
                   <div className="services-actions is-visible">
-                    <a className="btn-primary services-solid-btn" href="#quote">Get a Quote</a>
+                    <a className="btn-primary services-solid-btn" href="/contact?category=IT%20%26%20Hardware%20Supply">Get a Quote</a>
                     <a className="btn-ghost" href="/contact">Speak to Our Team &rarr;</a>
                   </div>
                 </div>
@@ -267,7 +265,7 @@ export default function ITHardwarePage() {
             <h2 className="site-heading-large">Protection Beyond the Purchase.</h2>
             <p>
               Hardware is only as good as the support behind it. SSS Annual Maintenance Contracts give your
-              IT team a direct line to local expertise across preventive maintenance, priority response,
+              IT team in Bahrain a direct line to local expertise across preventive maintenance, priority response,
               and scheduled servicing.
             </p>
           </div>
@@ -297,7 +295,7 @@ export default function ITHardwarePage() {
                   <span>at peak performance.</span>
                 </strong>
               </div>
-              <a className="btn-primary services-solid-btn" href="/contact">Request an AMC Quote &rarr;</a>
+              <a className="btn-primary services-solid-btn" href="/contact?category=IT%20%26%20Hardware%20Supply">Request an AMC Quote &rarr;</a>
             </div>
           </aside>
         </section>
@@ -337,7 +335,7 @@ export default function ITHardwarePage() {
             <p className="site-final-cta-text">Let's build the right solution for your team.</p>
           </div>
           <div className="site-final-cta-actions services-final-actions">
-            <a className="btn-primary services-solid-btn" href="/contact">Get in Touch</a>
+            <a className="btn-primary services-solid-btn" href="/contact?category=IT%20%26%20Hardware%20Supply&purpose=inquiry">Get in Touch</a>
           </div>
         </section>
       </main>

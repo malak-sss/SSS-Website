@@ -65,6 +65,31 @@ In light mode, primary CTA buttons use the existing deep coral token for stronge
   - `services-icon-strip-card`
 - Mobile service sections collapse to one column below `900px`.
 
+### Responsive composition contracts
+
+- Keep the existing palette, typefaces, content, and RTL ordering. Let titles,
+  buttons, and labels wrap; never use `nowrap` to force a split layout to fit.
+- Homepage heroes and service heroes grow with their content. Homepage actions
+  remain in flow, including short landscape screens; viewport height is a minimum,
+  not a clipping boundary. Use dynamic viewport units.
+- Why Choose SSS uses a maximum 1440px frame. At 1200px and below, move the proof
+  below the intro and remove the intro's 38ch measure. Proof containers of 680px
+  or less use full-width rows with horizontal dividers; wider containers use two
+  columns with logical inline dividers that follow RTL.
+- Statistics use four equal tracks, switching to two below 700px. Their content
+  is capped at 1440px inside the full-width band.
+- Service process diagrams use a readable icon-and-copy sequence through 1180px,
+  without horizontal connector rails. Larger screens retain the desktop rail.
+- Bab Al Bahrain reserves separate grid cells for model and copy, stacking below
+  960px. Sticky storytelling requires at least 960×760, no reduced-motion
+  preference, and a measured fit below the navbar. Otherwise it uses normal flow
+  and assembles while the model enters view. Statistics stay outside the pin.
+- Small hardware/security benefit grids stack below 560px instead of shrinking
+  headings into cramped icon columns. Verification controls use compact sizing
+  when the contact form provides less than 300px.
+- Reveal observers trigger on entry, not a fraction of potentially tall content.
+  Reduced motion completes typewriters and the model and stops the logo marquee.
+
 ## Bans
 
 - No purple-to-blue gradients.
@@ -74,6 +99,34 @@ In light mode, primary CTA buttons use the existing deep coral token for stronge
 - No `h-screen`; use `100dvh` patterns.
 
 ## Last Updated
+
+2026-11-01 by Codex: added the Lumion product pair as a second standard partner-product section, retaining the shared divider, heading, card, and responsive-grid treatment.
+
+2026-11-01 by Codex: placed Lumion products before the About section and added the standard centered product-section introduction.
+
+2026-11-01 by Codex: Adobe, Autodesk, and Bentley retain their dark title artwork in both themes; light mode applies the shared muted dark-blue filter instead of swapping logo assets.
+
+2026-11-01 by Codex: added the Buy Bentley route, using dedicated Buy Bentley title artwork that follows the shared Bentley title treatment.
+
+2026-11-01 by Codex: replaced the Buy Bentley local product grid with the supplied Impartner showcase embed, allowing its managed title and catalogue layout to render in the shared section frame.
+
+2026-11-01 by Codex: tightened the large-desktop partner hero-to-first-divider rhythm while retaining the established spacing on smaller viewports.
+
+2026-09-30 by Codex: the final odd cybersecurity solution card spans the final tablet row and is centered at the same width as the preceding two-column cards.
+
+2026-09-30 by Codex: the cybersecurity “Security That Works Together” benefits retain their two-column, three-row grid through compact tablet widths, with compact type and logical dividers for English and Arabic.
+
+2026-09-30 by Codex: the AEC software tablet process list now shrink-wraps to its visible icon-and-copy column before centering; the content itself remains start-aligned.
+
+2026-09-30 by Codex: on portrait tablets, the AEC software rationale section centers its architectural illustration and heading while preserving the left/right aligned explanatory copy and benefit grid.
+
+2026-09-30 by Codex: updated portrait-tablet product/service heroes to match the supplied reference: centered artwork above left/RTL-aligned copy, a 32–44px art-to-copy gap, and a three-column trust band inside the opening viewport. This supersedes the earlier separate trust-band and wider-gap tablet treatment; taller content remains in normal flow.
+
+2026-09-30 by Codex: the hardware "One Supplier. Zero Hassle." benefits use two columns and three rows on portrait tablets (641–1180px), with RTL-aware column dividers.
+
+2026-09-30 by Codex: portrait-tablet product/service heroes (641–1180px) center the artwork and copy as one stack with a bounded gap, reserve space below the actions, and grow for longer content. Decorative typewriter cursors are off by default across the site.
+
+2026-09-29 by Codex: consolidated responsive proof, stats, process and scan modes; removed the compact-tablet exception; hardened content wrapping, short-height heroes, bilingual forms, and reduced motion. These contracts supersede historical device-specific notes below.
 
 2026-08-13 by Codex: standardised homepage client pills to explicit shared heights rather than minimum heights, keeping every logo row visually even at desktop and compact-tablet breakpoints.
 2026-08-12 by Codex: established a compact-tablet homepage treatment for the iPad Mini portrait viewport: full-width rationale copy, a two-by-two proof grid, one-row statistics, and a responsive Bab Al Bahrain canvas. Its sticky frame begins beneath the fixed navbar and uses the usable viewport height; the animation now reserves its own grid frame, with the 3D model sized and centred inside WebGL instead of being CSS-scaled into the copy below. Compact-tablet product and service heroes fill the usable viewport as a balanced breadcrumb, lowered-artwork, vertically-centred-copy, and bottom-anchored trust-banner composition; the AEC rationale uses full-measure line art above a centred editorial lead, and shared process diagrams use page-specific text measures so the visible icon/text unit is centred precisely beneath the section heading, with readable single-line left-aligned details and icons sized to match the complete text stack; compact-tablet process rails are intentionally omitted.
@@ -146,3 +199,5 @@ In light mode, primary CTA buttons use the existing deep coral token for stronge
 2026-08-11 by Codex: restored the original laptop statistics grid and divider selector behavior; the independent statistics frame and midpoint dividers are now limited to the large-monitor breakpoint.
 2026-08-12 by Codex: added a responsive IT & Hardware VR supply panel beneath the supplier overview, using mirrored technical artwork, shared service styling, dedicated light-theme treatment, and RTL-aware Arabic layout rules.
 2026-08-12 by Codex: standardised subtle midpoint cyan dividers and the Cybersecurity page's full section spacing rhythm across adjacent product and service sections.
+2026-10-15 by Codex: added the Adobe partner page using the established service-page hero, technical product-card grid, and responsive quote-form rhythm.
+2026-11-01 by Codex: capped partner-page desktop heroes at 580px to retain a modest lower runway before the first divider, and set their hero copy to a fluid 65ch readable measure across viewports; tablet and phone spacing remains unchanged.

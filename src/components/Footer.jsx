@@ -10,11 +10,11 @@ const googleMapsLocationUrl =
   'https://www.google.com/maps/search/?api=1&query=Salahuddin%20Softtech%20Solutions%2C%20Manama%2C%20Bahrain';
 
 const solutionLinks = [
-  ['AEC Software & Licensing', '/products/software-licensing'],
-  ['IT & Hardware Supply', '/products/it-hardware'],
-  ['3D Scanning & GPR', '/services/3d-laser-scanning'],
-  ['Cybersecurity & Surveillance', '/products/cybersecurity-surveillance'],
-  ['Digital Solutions & AI', '/services/digital-solutions-ai'],
+  ['AEC Software & Licensing', '/software-licensing'],
+  ['IT & Hardware Supply', '/it-hardware'],
+  ['3D Scanning & GPR', '/laser-scanning'],
+  ['Cybersecurity & Surveillance', '/cybersecurity-surveillance'],
+  ['Digital Solutions & AI', '/digital-solutions-ai'],
 ];
 
 const companyLinks = [
@@ -116,9 +116,13 @@ export default function Footer() {
             <div className="footer-contact-item">
               <MapPin aria-hidden="true" />
               <span>
-                Flat 208, Salahuddin Centre
+                Suite 35, Salahuddin Center 100,
                 <br />
-                Manama, Kingdom of Bahrain
+                Road 402, Block 304,
+                <br />
+                P.O. Box 846 Manama,
+                <br />
+                Kingdom of Bahrain
               </span>
             </div>
             <a className="footer-contact-item" href="tel:+97317273030">

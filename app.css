@@ -31,16 +31,6 @@
     cursor: default;
   }
 
-  /* The shared scan wrapper is inert outside the large-desktop breakpoint. */
-  .home-scan-stage,
-  .home-scan-pin {
-    display: contents;
-  }
-
-  .home-scan-stats {
-    display: none;
-  }
-
   /* ========== GENERAL TYPOGRAPHY ========== */
   .site-heading-small {
     color: white;
@@ -282,15 +272,8 @@
     display: inline-block;
   }
 
-  .nav-dropdown-trigger.is-active .nav-dropdown-label::after {
-    content: '';
-    position: absolute;
-    left: 50%;
-    bottom: -8px;
-    width: 100%;
-    height: 1px;
-    background: rgb(var(--white));
-    transform: translateX(-50%);
+  .nav-dropdown-trigger.is-active .nav-dropdown-label {
+    font-weight: 700;
   }
 
   .nav-dropdown-caret {
@@ -360,9 +343,14 @@
     transition: color 0.16s ease, background-color 0.16s ease;
   }
 
-  .nav-dropdown-menu a:hover {
+  .nav-dropdown-menu a:hover,
+  .nav-dropdown-menu a.is-active {
     color: rgb(var(--white));
     background: rgba(var(--curious), 0.08);
+  }
+
+  .nav-dropdown-menu a.is-active::after {
+    display: none;
   }
 
   .nav-cta {
@@ -1357,13 +1345,13 @@
 
   /* ========== WHY CHOOSE SSS ========== */
   .why-sss-section {
-    --why-stats-gap: clamp(32px, 4vh, 48px);
-    --why-stats-lower-gap: clamp(48px, 5.5vh, 64px);
+    --why-stats-gap: clamp(32px, 4dvh, 48px);
+    --why-stats-lower-gap: clamp(48px, 5.5dvh, 64px);
     position: relative;
     z-index: 1;
     box-sizing: border-box;
     min-height: calc(100dvh - var(--nav-height));
-    padding: clamp(44px, 5vh, 64px) var(--page-gutter) var(--why-stats-lower-gap);
+    padding: clamp(44px, 5dvh, 64px) var(--page-gutter) var(--why-stats-lower-gap);
     background: rgb(var(--dark));
   }
 
@@ -1381,7 +1369,7 @@
   }
 
   .why-sss-title .dim {
-    white-space: nowrap;
+    white-space: normal;
   }
 
   .why-sss-intro {
@@ -1448,7 +1436,7 @@
     font-size: clamp(15px, 1.05vw, 19px);
     line-height: 1.3;
     letter-spacing: -0.02em;
-    white-space: nowrap;
+    white-space: normal;
   }
 
   .why-sss-reason-copy .why-sss-lead {
@@ -1495,7 +1483,7 @@
   .stats-band {
     position: relative;
     z-index: 1;
-    padding: clamp(44px, 5vh, 52px) var(--page-gutter);
+    padding: clamp(44px, 5dvh, 52px) var(--page-gutter);
     background: rgba(5,22,87,0.5);
     border-top: 1px solid rgba(23,139,198,0.1);
     border-bottom: 1px solid rgba(23,139,198,0.1);
@@ -1558,141 +1546,6 @@
   }
 
   /* SCROLL-DRIVEN ARCHITECTURAL VISUALIZATION */
-  .archviz-section {
-    position: relative;
-    z-index: 1;
-    height: 420vh;
-    background: #0b1220;
-  }
-
-  .archviz-loading {
-    min-height: 100dvh;
-    background: rgb(var(--dark));
-  }
-
-  .archviz-sticky {
-    position: sticky;
-    top: 0;
-    height: 100vh;
-    overflow: hidden;
-    display: grid;
-    align-items: center;
-    padding: 0 var(--page-gutter);
-    background: #0b1220;
-    background-position: center center;
-  }
-
-  /* The wrapper is transparent to the established laptop layout. On wide
-     desktops it becomes the shared homepage content frame below. */
-  .archviz-content-frame {
-    display: contents;
-  }
-
-  /* The large-screen scan stage is boxless at laptop sizes, so the existing
-     architectural section keeps its established layout and scroll behavior. */
-  .home-scan-stage,
-  .home-scan-pin {
-    display: contents;
-  }
-
-  .home-scan-stats {
-    display: none;
-  }
-
-  .archviz-sticky::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: transparent;
-    pointer-events: none;
-    z-index: 1;
-  }
-
-  .archviz-canvas-wrap {
-    position: absolute;
-    inset: 0;
-    z-index: 0;
-    transform: translateX(-43%);
-  }
-
-  .archviz-canvas {
-    display: block;
-    width: 100%;
-    height: 100%;
-  }
-
-  .archviz-copy {
-    position: relative;
-    z-index: 2;
-    justify-self: end;
-    width: min(640px, 100%);
-    padding-top: var(--nav-height);
-  }
-
-  .archviz-title {
-    max-width: 640px;
-  }
-
-  .archviz-feature-list {
-    width: min(640px, 100%);
-    margin: 1.5rem 0;
-    gap: 0.8rem;
-  }
-
-  .feature-list.archviz-feature-list li {
-    color: rgba(var(--white), 0.64);
-    font-size: clamp(13px, 0.7vw, 14px);
-    line-height: 1.55;
-  }
-
-  .archviz-feature-list li strong {
-    flex: 0 0 170px;
-    margin-right: 12px;
-    white-space: nowrap;
-  }
-
-    .archviz-feature-list li span {
-      flex: 1;
-      min-width: 0;
-      text-wrap: wrap;
-    }
-
-    .archviz-description--compact {
-      display: none;
-    }
-
-  .archviz-copy p {
-    margin-top: 1.25rem;
-    max-width: 460px;
-    font-size: 15px;
-    line-height: 1.75;
-    color: rgba(var(--white), 0.5);
-  }
-
-  .archviz-steps {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 1px;
-    width: min(520px, 100%);
-    margin-top: 2rem;
-    border: 1px solid rgba(var(--curious), 0.12);
-    background: rgba(var(--curious), 0.08);
-  }
-
-  .archviz-steps span {
-    min-height: 38px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 0 0.75rem;
-    background: rgba(var(--dark), 0.68);
-    color: rgba(var(--white), 0.42);
-    font-family: 'DM Mono', monospace;
-    font-size: 10px;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-    white-space: nowrap;
-  }
 
   /* SCANNING FEATURE */
   .feature-section {
@@ -1960,7 +1813,7 @@
     color: rgba(var(--white), 0.5);
     font-size: clamp(11.5px, 0.76vw, 12.5px);
     line-height: 1.65;
-    white-space: nowrap;
+    white-space: normal;
   }
 
   .technology-partner-logo-grid {
@@ -2022,10 +1875,6 @@
   }
 
   @media (max-width: 900px) {
-    .why-sss-intro {
-      max-width: none;
-      width: 100%;
-    }
 
     .technology-partners-section {
       padding-top: 64px;
@@ -2200,8 +2049,330 @@
     --services-section-pad: clamp(72px, 7vw, 108px);
     --services-section-divider-space: var(--services-section-pad);
     --services-card-pad: clamp(18px, 2vw, 28px);
-    min-height: 100vh;
+    min-height: 100dvh;
     background: rgb(var(--dark));
+  }
+
+  /* ========== ADOBE PARTNER PAGE ========== */
+  .adobe-page {
+    /* The main service-page gutter already establishes the site-wide frame.
+       Adobe content should align to it rather than introducing a second, narrower cap. */
+    --adobe-content-width: 100%;
+    --adobe-product-grid-gap: clamp(22px, 2.2vw, 34px);
+  }
+
+  .adobe-hero-grid {
+    grid-template-columns: minmax(0, 1.05fr) minmax(340px, 0.95fr);
+  }
+
+  .adobe-logo-title {
+    width: clamp(148px, 16vw, 232px);
+    aspect-ratio: 4;
+    margin: 0 0 10px;
+    overflow: hidden;
+    line-height: 0;
+  }
+
+  .adobe-logo-title img {
+    display: block;
+    width: 100%;
+    height: auto;
+    transform: translateY(-29%);
+  }
+
+  /* Autodesk's mark is a complete, shallow logo asset rather than the cropped
+     artwork used by Adobe's title treatment. Preserve its native proportions. */
+  .autodesk-logo-title {
+    width: clamp(210px, 22vw, 330px);
+    margin: 0 0 14px;
+    line-height: 0;
+  }
+
+  .bentley-page .autodesk-logo-title {
+    width: clamp(200px, 20vw, 290px);
+  }
+
+  html[data-theme='light'] .oracle-page .autodesk-logo-title img {
+    filter: brightness(0) saturate(100%) invert(14%) sepia(28%) saturate(3100%) hue-rotate(181deg) brightness(72%) contrast(96%);
+    opacity: 0.9;
+  }
+
+  .autodesk-logo-title img {
+    display: block;
+    width: 100%;
+    height: auto;
+    transform: none;
+  }
+
+  /* SketchUp supplies separate title marks for each theme. Its shared title
+     sizing rule displays all images, so keep the alternate mark explicitly
+     out of the layout until its matching theme is active. */
+  .sketchup-page .autodesk-logo-title .site-brand-logo--light-theme {
+    display: none;
+  }
+
+  html[data-theme='light'] .sketchup-page .autodesk-logo-title .site-brand-logo--dark-theme {
+    display: none;
+  }
+
+  html[data-theme='light'] .sketchup-page .autodesk-logo-title .site-brand-logo--light-theme {
+    display: block;
+  }
+
+  html[data-theme='light'] .adobe-logo-title img,
+  html[data-theme='light'] .autodesk-page .autodesk-logo-title img,
+  html[data-theme='light'] .bentley-page .autodesk-logo-title img {
+    filter: brightness(0) saturate(100%) invert(12%) sepia(38%) saturate(3290%) hue-rotate(192deg) brightness(61%) contrast(105%);
+    opacity: 0.96;
+  }
+
+  .adobe-hero-copy .services-tagline {
+    max-width: 22ch;
+  }
+
+  .adobe-hero-art {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 0;
+  }
+
+  .adobe-hero-art img {
+    display: block;
+    width: min(100%, 600px);
+    height: auto;
+    object-fit: contain;
+  }
+
+  .adobe-hero-art .adobe-hero-art--light-theme {
+    display: none;
+  }
+
+  /* The light Autodesk source includes extra vertical canvas. Fit the complete
+     mark inside the dark asset's footprint without clipping its upper detail. */
+  @media (min-width: 1181px) {
+    .autodesk-page .adobe-hero-art .adobe-hero-art--light-theme {
+      width: min(100%, 680px);
+      height: 331px;
+      object-fit: contain;
+      object-position: center bottom;
+    }
+  }
+
+  @media (min-width: 901px) and (max-width: 1180px) {
+    .autodesk-page .adobe-hero-art .adobe-hero-art--light-theme {
+      width: min(100%, 500px);
+      height: 243px;
+      object-fit: contain;
+      object-position: center bottom;
+    }
+  }
+
+  html[data-theme='light'] .adobe-hero-art .adobe-hero-art--dark-theme {
+    display: none;
+  }
+
+  html[data-theme='light'] .adobe-hero-art .adobe-hero-art--light-theme {
+    display: block;
+  }
+
+  .adobe-content-wrap {
+    width: var(--adobe-content-width);
+    margin: 0 auto;
+  }
+
+  .adobe-page .adobe-content-wrap > .site-heading-small {
+    text-align: left;
+  }
+
+  .adobe-overview-copy {
+    width: 100%;
+    margin-top: 0;
+  }
+
+  .adobe-page .adobe-overview-section {
+    padding: calc(var(--services-section-pad) / 2) 0;
+  }
+
+  .adobe-page .adobe-products-section {
+    padding-top: calc(var(--services-section-pad) / 2);
+    padding-bottom: calc(var(--services-section-pad) / 2);
+  }
+
+  .adobe-page .adobe-products-section .adobe-overview-copy {
+    margin-top: clamp(14px, 1.5vw, 22px);
+  }
+
+  .adobe-page .adobe-products-section .adobe-overview-copy p {
+    text-align: center;
+  }
+
+  .oracle-video-wrap {
+    width: min(100%, 960px);
+    aspect-ratio: 16 / 9;
+    margin: clamp(24px, 3vw, 40px) auto clamp(36px, 4vw, 56px);
+    overflow: hidden;
+    border: 1px solid rgba(var(--venice), 0.24);
+    border-radius: 8px;
+    background: rgba(var(--dark), 0.38);
+  }
+
+  .oracle-video-wrap iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+
+  html[data-theme='light'] .lumion-page .autodesk-logo-title img {
+    filter: brightness(0) saturate(100%) invert(14%) sepia(28%) saturate(3100%) hue-rotate(181deg) brightness(72%) contrast(96%);
+  }
+
+  .lumion-video-wrap {
+    width: min(100%, 960px);
+    aspect-ratio: 16 / 9;
+    margin: clamp(24px, 3vw, 40px) auto clamp(36px, 4vw, 56px);
+    overflow: hidden;
+    border: 1px solid rgba(var(--venice), 0.24);
+    border-radius: 8px;
+    background: rgba(var(--dark), 0.38);
+  }
+
+  .lumion-video-wrap iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+
+  .sketchup-video-wrap {
+    width: min(100%, 960px);
+    aspect-ratio: 16 / 9;
+    margin: clamp(24px, 3vw, 40px) auto clamp(36px, 4vw, 56px);
+    overflow: hidden;
+    border: 1px solid rgba(var(--venice), 0.24);
+    border-radius: 8px;
+    background: rgba(var(--dark), 0.38);
+  }
+
+  .sketchup-video-wrap img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .adobe-overview-copy p {
+    margin: 0;
+    color: rgba(255, 255, 255, 0.66);
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.8;
+    text-align: justify;
+  }
+
+  .adobe-overview-copy p + p {
+    margin-top: 18px;
+  }
+
+  .adobe-products-section .services-section-intro {
+    max-width: none;
+    color: rgba(255, 255, 255, 0.62);
+    text-align: center;
+  }
+
+  .adobe-product-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--adobe-product-grid-gap);
+    margin-top: clamp(20px, 2.5vw, 30px);
+  }
+
+  .adobe-product-card {
+    flex: 0 1 280px;
+    max-width: 100%;
+    display: flex;
+    min-height: 292px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: var(--services-card-pad) clamp(16px, 1.6vw, 22px) clamp(18px, 1.8vw, 24px);
+    border: 1px solid rgba(23,139,198,0.14);
+    border-radius: 8px;
+    background: linear-gradient(180deg, rgba(5,22,87,0.22), rgba(11,18,32,0.36));
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    text-align: center;
+  }
+
+  .adobe-product-card img {
+    display: block;
+    width: clamp(64px, 5vw, 80px);
+    height: clamp(64px, 5vw, 80px);
+    margin-bottom: 20px;
+    object-fit: contain;
+  }
+
+  .bentley-contextcapture-icon {
+    border-radius: 10px;
+  }
+
+  .adobe-product-card h3 {
+    margin: 0;
+    color: rgb(var(--white));
+    font-size: 16px;
+    font-weight: 800;
+    line-height: 1.25;
+  }
+
+  .adobe-product-card p {
+    min-height: 58px;
+    margin: 10px auto 0;
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 12px;
+    line-height: 1.55;
+  }
+
+  .adobe-product-card-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 6px;
+    padding: 10px 18px;
+    font-size: 12px;
+    line-height: 1.2;
+  }
+
+  html[data-theme='light'] .adobe-page .adobe-product-card .adobe-product-card-action:hover {
+    color: rgb(255, 255, 255);
+    border-color: rgb(var(--white));
+    background: rgb(var(--white));
+    font-weight: 700;
+  }
+
+  html[dir='rtl'] .adobe-page .adobe-content-wrap > .site-heading-small {
+    text-align: right;
+  }
+
+  .adobe-page .adobe-products-section .site-heading-small,
+  html[dir='rtl'] .adobe-page .adobe-products-section .site-heading-small {
+    text-align: center;
+  }
+
+  html[data-theme='light'] .adobe-product-card {
+    border-color: rgba(var(--venice), 0.18);
+    background: rgba(var(--bright), 0.18);
+    box-shadow: none;
+  }
+
+  html[data-theme='light'] .adobe-product-card h3 {
+    color: rgb(var(--white));
+  }
+
+  html[data-theme='light'] .adobe-overview-copy p,
+  html[data-theme='light'] .adobe-products-section .services-section-intro,
+  html[data-theme='light'] .adobe-product-card p {
+    color: rgba(var(--white), 0.67);
   }
 
   .services-page main {
@@ -2286,6 +2457,13 @@
     .services-hero-copy {
       align-self: start;
     }
+
+    /* Partner pages only: remove the unused lower runway below the hero
+       content on every desktop width. */
+    .adobe-page .services-hero-section {
+      --services-hero-max-height: 580px;
+      padding-bottom: 10px;
+    }
   }
 
   /* Wide monitors do not need the same vertical runway as laptops. Keeping
@@ -2295,6 +2473,7 @@
     .services-hero-section {
       --services-hero-max-height: 660px;
     }
+
   }
 
   .site-hero-title,
@@ -2305,7 +2484,7 @@
     font-size: clamp(35px, 4.3vw, 55px);
     font-weight: 700;
     letter-spacing: -0.025em;
-    white-space: nowrap;
+    white-space: normal;
   }
 
   .site-hero-tagline,
@@ -2522,7 +2701,9 @@
     padding: var(--services-section-pad) 0 0;
   }
 
-  .services-page main > .services-section + .services-section::before {
+  .services-page main > .services-section + .services-section::before,
+  .adobe-page main > .services-hero-section + .adobe-products-section::before,
+  .adobe-page main > .adobe-overview-section::before {
     content: "";
     position: absolute;
     top: calc(var(--services-section-divider-space) / 2);
@@ -2530,6 +2711,16 @@
     width: 100%;
     height: 1px;
     background: linear-gradient(90deg, transparent, rgba(var(--curious), 0.2), transparent);
+  }
+
+  /* The Adobe overview begins immediately after its viewport-height hero, so
+     its divider belongs on the section edge rather than midway through its top padding. */
+  .adobe-page main > .adobe-overview-section::before {
+    top: 0;
+  }
+
+  .adobe-page main > .services-section.adobe-products-section::before {
+    top: 0;
   }
 
   /* GPR and VR are already framed panels, so let their borders stand alone. */
@@ -2632,6 +2823,7 @@
   }
 
   .services-software-card {
+    display: block;
     min-height: 220px;
     padding: var(--services-card-pad) clamp(16px, 1.6vw, 22px) clamp(18px, 1.8vw, 24px);
     border: 1px solid rgba(23,139,198,0.14);
@@ -2640,6 +2832,8 @@
     box-shadow: inset 0 1px 0 rgba(255,255,255,0.04);
     text-align: center;
     transition: background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+    color: inherit;
+    text-decoration: none;
   }
 
   .services-software-card:hover,
@@ -2963,7 +3157,7 @@
 
   .services-hardware-hero-art img {
     display: block;
-    width: min(760px, 100%);
+    width: min(730px, 100%);
     height: auto;
     object-fit: contain;
     filter: grayscale(1) brightness(0.3) sepia(1) hue-rotate(150deg) saturate(2.15);
@@ -2995,7 +3189,7 @@
   .services-hardware-why-copy .site-heading-large,
   .services-hardware-why-copy .services-large-heading {
     width: 100%;
-    white-space: nowrap;
+    white-space: normal;
   }
 
   .services-hardware-why-copy p {
@@ -3045,7 +3239,7 @@
   .services-vr-copy .site-heading-large {
     max-width: none;
     font-size: clamp(28px, 2.25vw, 36px);
-    white-space: nowrap;
+    white-space: normal;
   }
 
   .services-vr-copy > p {
@@ -3199,7 +3393,7 @@
     transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
   }
 
-  .services-logo-card:hover {
+  .services-logo-card:not(.services-webai-stack-card):hover {
     border-color: rgba(38,181,255,0.34);
     background: linear-gradient(180deg, rgba(8,78,158,0.28), rgba(5,22,87,0.34));
     transform: translateY(-2px);
@@ -3354,12 +3548,26 @@
   }
 
   .services-hardware-amc-card .btn-primary {
+    display: inline-flex;
+    align-items: center;
     width: 100%;
     justify-content: center;
+    text-align: center;
   }
 
   .services-hardware-sectors-section {
     padding-bottom: 0;
+    text-align: center;
+  }
+
+  .services-page-hardware .services-hardware-supply-grid {
+    justify-content: center;
+    justify-items: center;
+  }
+
+  .services-page-hardware .services-hardware-supply-grid .services-scan-application-card {
+    width: 100%;
+    text-align: center;
   }
 
 /* ------------------------------------------------------------------------------ */
@@ -3398,7 +3606,7 @@
   @media (min-width: 1181px) {
     .services-page-cybersecurity .services-title {
       max-width: none;
-      white-space: nowrap;
+      white-space: normal;
     }
   }
 
@@ -3473,7 +3681,7 @@
 
   .services-cyber-together-section .site-heading-large span {
     display: block;
-    white-space: nowrap;
+    white-space: normal;
   }
 
   .services-cyber-together-section .services-large-line-icon {
@@ -3542,7 +3750,7 @@
 
   .services-cyber-ecosystem-title span {
     display: block;
-    white-space: nowrap;
+    white-space: normal;
   }
 
   .services-cyber-check-list {
@@ -3596,7 +3804,7 @@
     justify-content: center;
     box-shadow: 0 12px 28px rgba(var(--coral), 0.1);
     text-align: center;
-    white-space: nowrap;
+    white-space: normal;
   }
 
   .services-cyber-support-card .btn-primary:hover {
@@ -3682,7 +3890,7 @@
 
   @media (min-width: 901px) {
     .services-page-scanning .services-tagline {
-      white-space: nowrap;
+      white-space: normal;
     }
   }
 
@@ -3742,7 +3950,7 @@
   @media (min-width: 901px) {
     html[dir='ltr'] .services-webai-stack-intro {
       max-width: none;
-      white-space: nowrap;
+      white-space: normal;
     }
   }
 
@@ -3870,9 +4078,10 @@
     background: linear-gradient(180deg, rgba(5,22,87,0.22), rgba(11,18,32,0.38));
   }
 
-  /* Match the intentional lead-in to GPR on the industries banner below it. */
+  /* The following industries banner keeps its normal section padding; adding
+     a second margin here creates an oversized gap after the framed GPR panel. */
   .services-page-scanning .services-scan-gpr-section + .services-section {
-    margin-top: clamp(38px, 5vw, 76px);
+    margin-top: 0;
   }
 
   .services-scan-gpr-art {
@@ -3976,7 +4185,7 @@
   /* ------------------------------------------------------------------------------ */
 
   .about-page {
-    min-height: 100vh;
+    min-height: 100dvh;
     background: rgb(var(--dark));
     color: rgba(255,255,255,0.72);
   }
@@ -4234,7 +4443,7 @@
 
   .about-team-grid {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: clamp(18px, 2vw, 26px);
     margin-top: clamp(34px, 5vw, 58px);
   }
@@ -4363,7 +4572,6 @@
     .hero,
     .services,
     .why-sss-section,
-    .stats-band,
     .feature-section,
     .clients-section,
     .cta-section,
@@ -4388,15 +4596,6 @@
     .svc-card.primary,
     .svc-card-ai {
       grid-column: span 2;
-    }
-
-    .stats-band {
-      grid-template-columns: repeat(2, 1fr);
-      row-gap: 2rem;
-    }
-
-    .stat-item:nth-of-type(2) {
-      border-right: none;
     }
 
     .feature-section {
@@ -4675,261 +4874,6 @@
       max-width: none;
       order: 1;
     }
-
-    .archviz-section {
-      height: auto;
-      overflow: clip;
-    }
-
-    .archviz-sticky {
-      position: relative;
-      top: auto;
-      height: auto;
-      min-height: 0;
-      overflow: visible;
-      display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      grid-template-rows: clamp(300px, 58vw, 440px) auto;
-      align-items: flex-start;
-      row-gap: clamp(24px, 5vw, 40px);
-      padding: clamp(48px, 8vw, 72px) var(--page-gutter)
-        clamp(64px, 10vw, 88px);
-    }
-
-    .archviz-sticky::before {
-      background: transparent;
-    }
-
-    .archviz-canvas-wrap {
-      position: relative;
-      inset: auto;
-      grid-row: 1;
-      width: calc(100% + (var(--page-gutter) * 2));
-      height: 100%;
-      margin-inline: calc(-1 * var(--page-gutter));
-      transform: translateX(-15%) scale(1.25);
-      transform-origin: center center;
-      opacity: 0.84;
-      overflow: hidden;
-      pointer-events: none;
-      -webkit-mask-image: linear-gradient(
-        to bottom,
-        transparent 0%,
-        #000 9%,
-        #000 89%,
-        transparent 100%
-      );
-      mask-image: linear-gradient(
-        to bottom,
-        transparent 0%,
-        #000 9%,
-        #000 89%,
-        transparent 100%
-      );
-    }
-
-    .archviz-copy {
-      grid-row: 2;
-      justify-self: center;
-      width: min(100%, 680px);
-      padding-top: 0;
-    }
-
-    .archviz-copy::before {
-      display: none;
-    }
-
-    .archviz-title {
-      max-width: none;
-      margin-top: 0.55rem;
-      font-size: clamp(32px, 6vw, 42px);
-      line-height: 1.06;
-    }
-
-    .archviz-title .dim {
-      display: inline-block;
-      margin-top: 0.14em;
-      font-size: 0.88em;
-      line-height: 1.12;
-    }
-
-    .archviz-copy p {
-      font-size: 14px;
-      max-width: 100%;
-    }
-
-    .archviz-feature-list {
-      width: 100%;
-      margin: clamp(24px, 5vw, 34px) 0;
-      gap: clamp(20px, 4vw, 28px);
-    }
-
-    .feature-list.archviz-feature-list li {
-      display: grid;
-      grid-template-columns: 7px minmax(0, 1fr);
-      column-gap: 12px;
-      row-gap: 5px;
-      align-items: start;
-      font-size: clamp(13px, 2vw, 14px);
-      line-height: 1.6;
-    }
-
-    .feature-list.archviz-feature-list li::before {
-      grid-column: 1;
-      grid-row: 1;
-      align-self: center;
-      margin-top: 0;
-    }
-
-    .archviz-feature-list li strong {
-      grid-column: 2;
-      grid-row: 1;
-      min-width: 0;
-      margin: 0;
-      font-size: clamp(14px, 2.25vw, 16px);
-      line-height: 1.4;
-      white-space: normal;
-    }
-
-    .archviz-feature-list li span {
-      grid-column: 1 / -1;
-      grid-row: 2;
-      max-width: 62ch;
-    }
-
-    .archviz-copy .btn-scan {
-      min-height: 50px;
-      margin-top: 0;
-    }
-
-    .archviz-steps {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-  }
-
-  @media (max-width: 560px) {
-    .archviz-section {
-      height: 320dvh;
-      overflow: visible;
-    }
-
-    .archviz-sticky {
-      position: sticky;
-      top: 0;
-      height: 100dvh;
-      min-height: 100dvh;
-      overflow: hidden;
-      grid-template-rows: clamp(190px, 26dvh, 280px) minmax(0, 1fr);
-      row-gap: clamp(18px, 3dvh, 28px);
-      padding-top: clamp(12px, 2dvh, 22px);
-      padding-bottom: clamp(24px, 4dvh, 36px);
-    }
-
-    .archviz-canvas-wrap {
-      transform: none;
-      opacity: 0.82;
-    }
-
-    .archviz-copy {
-      display: flex;
-      align-self: stretch;
-      min-height: 0;
-      flex-direction: column;
-    }
-
-    .archviz-title {
-      font-size: clamp(29px, 8.15vw, 36px);
-    }
-
-    .archviz-feature-list {
-      margin-block: clamp(16px, 2.8dvh, 24px) clamp(20px, 3.4dvh, 30px);
-      gap: clamp(14px, 2.5dvh, 20px);
-    }
-
-    .feature-list.archviz-feature-list li {
-      font-size: clamp(11px, 3vw, 12px);
-    }
-
-    .archviz-feature-list li strong {
-      font-size: clamp(11.5px, 3.15vw, 12.5px);
-    }
-
-    .archviz-feature-list li span {
-      font-size: clamp(9.75px, 2.65vw, 10.75px);
-      line-height: 1.6;
-      width: min(100%, 52ch);
-    }
-
-    .archviz-feature-list .archviz-description--full {
-      display: none;
-    }
-
-    .archviz-feature-list .archviz-description--compact {
-      display: block;
-    }
-
-    .archviz-copy .btn-scan {
-      width: 100%;
-      flex: 0 0 auto;
-      justify-content: center;
-      margin-top: auto;
-    }
-  }
-
-  @media (max-width: 560px) and (max-height: 740px) {
-    .archviz-sticky {
-      grid-template-rows: clamp(164px, 25dvh, 190px) minmax(0, 1fr);
-      row-gap: clamp(14px, 2.5dvh, 18px);
-      padding-top: clamp(20px, 3dvh, 24px);
-      padding-bottom: clamp(24px, 4dvh, 34px);
-    }
-
-    .archviz-canvas-wrap {
-      transform: translateY(clamp(10px, 1.7dvh, 16px));
-    }
-
-    .archviz-copy .section-eyebrow {
-      margin-bottom: 0.45rem;
-      font-size: 10px;
-    }
-
-    .archviz-title {
-      margin-top: 0.45rem;
-      font-size: clamp(27px, 7.5vw, 31px);
-      line-height: 1.04;
-    }
-
-    .archviz-title .dim {
-      margin-top: 0.1em;
-      font-size: 0.86em;
-    }
-
-    .archviz-feature-list {
-      margin-block: clamp(16px, 2.55dvh, 20px) 0;
-      gap: clamp(15px, 2.4dvh, 18px);
-    }
-
-    .feature-list.archviz-feature-list li {
-      row-gap: 4px;
-      line-height: 1.55;
-    }
-
-    .archviz-feature-list li strong {
-      font-size: clamp(11.5px, 3.15vw, 12.5px);
-      line-height: 1.4;
-    }
-
-    .archviz-feature-list li span {
-      font-size: clamp(10.75px, calc(2.65vw + 1px), 11.75px);
-      line-height: 1.55;
-    }
-
-    .archviz-copy .btn-scan {
-      min-height: 48px;
-      padding-block: 12px;
-      font-size: 13px;
-      margin-top: 18px;
-    }
   }
 
   @media (max-width: 900px) {
@@ -4945,7 +4889,6 @@
     .hero,
     .services,
     .why-sss-section,
-    .stats-band,
     .feature-section,
     .clients-section,
     .cta-section,
@@ -5013,10 +4956,10 @@
       width: 100%;
       height: calc(100dvh - var(--nav-height));
       min-height: calc(100dvh - var(--nav-height));
-      gap: clamp(0.75rem, 2.4vh, 1.35rem);
+      gap: clamp(0.75rem, 2.4dvh, 1.35rem);
       transform: translateX(100%);
       margin-left: 0;
-      padding: clamp(1rem, 3vh, 1.75rem) clamp(14px, 5vw, 24px);
+      padding: clamp(1rem, 3dvh, 1.75rem) clamp(14px, 5vw, 24px);
       background: rgb(5, 13, 37);
       backdrop-filter: none;
       -webkit-backdrop-filter: none;
@@ -5055,8 +4998,7 @@
       text-align: center;
     }
 
-    .nav-links a.is-active:not(.nav-cta)::after,
-    .nav-dropdown-trigger.is-active .nav-dropdown-label::after {
+    .nav-links a.is-active:not(.nav-cta)::after {
       display: none;
     }
 
@@ -5275,46 +5217,8 @@
       min-height: auto;
     }
 
-    .why-sss-layout {
-      grid-template-columns: 1fr;
-      gap: 40px;
-    }
-
     .why-sss-section {
       padding-bottom: var(--why-stats-lower-gap);
-    }
-
-    .why-sss-title .dim {
-      white-space: normal;
-    }
-
-    .why-sss-grid {
-      grid-template-columns: 1fr;
-      grid-template-rows: none;
-      height: auto;
-    }
-
-    .why-sss-reason {
-      min-height: auto;
-      padding: 28px 0;
-    }
-
-    .why-sss-reason:nth-child(odd),
-    .why-sss-reason:nth-child(even) {
-      padding-left: 0;
-      padding-right: 0;
-    }
-
-    .why-sss-reason:nth-child(odd) {
-      border-right: 0;
-    }
-
-    .why-sss-reason:nth-child(-n + 3) {
-      border-bottom: 1px solid rgba(var(--curious), 0.18);
-    }
-
-    .why-sss-reason:last-child {
-      border-bottom: 0;
     }
 
     .svc-card {
@@ -5325,34 +5229,6 @@
     .svc-card.primary .svc-desc,
     .svc-desc {
       max-width: none;
-    }
-
-    .stats-band {
-      grid-template-columns: repeat(2, 1fr);
-      gap: 0;
-    }
-
-    .stat-item,
-    .stat-item:first-child {
-      padding: 1.25rem 0;
-      border-bottom: 1px solid rgba(23,139,198,0.1);
-    }
-
-    .stat-item {
-      border-right: 1px solid rgba(23,139,198,0.1);
-    }
-
-    .stat-item:nth-of-type(2n) {
-      border-right: none;
-    }
-
-    .stat-item:nth-of-type(3),
-    .stat-item:nth-of-type(4) {
-      border-bottom: none;
-    }
-
-    .stat-item:last-child {
-      border-bottom: none;
     }
 
     .feature-list li {
@@ -5854,8 +5730,7 @@
       justify-content: center;
     }
 
-    .hero-h1 :where(.line-intro, .line-dim),
-    .hero-h1--arabic :where(.line-intro, .line-dim) {
+    .hero-h1 :where(.line-intro, .line-dim), .hero-h1--arabic :where(.line-intro, .line-dim) {
       font-size: clamp(36px, 10.5vw, 48px);
       line-height: 1.4;
     }
@@ -6013,8 +5888,7 @@
       letter-spacing: 0.1em;
     }
 
-    .hero-h1 :where(.line-intro, .line-dim),
-    .hero-h1--arabic :where(.line-intro, .line-dim) {
+    .hero-h1 :where(.line-intro, .line-dim), .hero-h1--arabic :where(.line-intro, .line-dim) {
       font-size: clamp(29px, 8vw, 34px);
       line-height: 1.34;
     }
@@ -6365,7 +6239,7 @@
     .services-process-text span,
     .services-process-text h3,
     .services-process-text p {
-      white-space: nowrap;
+      white-space: normal;
     }
 
     .services-process-text span {
@@ -6887,7 +6761,7 @@
 
   /* ========== CONTACT PAGE ========== */
   .contact-page {
-    min-height: 100vh;
+    min-height: 100dvh;
     background: rgb(var(--dark));
   }
 
@@ -6971,7 +6845,7 @@
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(420px, 1fr);
     gap: clamp(22px, 3vw, 50px);
-    align-items: start;
+    align-items: stretch;
     padding-top: clamp(34px, 4.5vw, 64px);
   }
 
@@ -7050,9 +6924,11 @@
 
   .contact-direct-card {
     width: 100%;
-    margin-top: clamp(28px, 3vw, 42px);
-    padding-top: clamp(22px, 2.6vw, 34px);
+    margin: 0;
+    padding: clamp(22px, 2.6vw, 34px) 0;
     border-top: 1px solid rgba(var(--curious), 0.18);
+    border-bottom: 1px solid rgba(var(--curious), 0.18);
+    align-self: center;
   }
 
   .contact-direct-card > .about-title-rule {
@@ -7099,8 +6975,15 @@
     gap: 14px;
     width: 100%;
     margin-top: clamp(22px, 2.8vw, 34px);
-    padding-top: clamp(20px, 2.4vw, 28px);
-    border-top: 1px solid rgba(var(--curious), 0.18);
+  }
+
+  @media (min-width: 1051px) {
+    .contact-location-actions {
+      /* The form's privacy note sits beneath Send. Offset this visual-only
+         action row by that two-line note plus the form-grid gap so the buttons
+         share Send's horizontal row without changing the form's order. */
+      transform: translateY(-50px);
+    }
   }
 
   .contact-location-actions a {
@@ -7131,6 +7014,8 @@
   }
 
   .contact-location {
+    display: grid;
+    grid-template-rows: auto auto auto minmax(0, 1fr) auto;
     padding-left: clamp(22px, 3vw, 50px);
     border-left: 1px solid rgba(var(--curious), 0.18);
   }
@@ -7169,6 +7054,7 @@
   }
 
   .contact-field-full,
+  .contact-purpose,
   .contact-submit {
     grid-column: 1 / -1;
   }
@@ -7178,7 +7064,7 @@
     display: grid;
   }
 
-  .contact-form label > span {
+  .contact-form label > span:not(.contact-purpose-control) {
     position: absolute;
     z-index: 2;
     top: 23px;
@@ -7220,14 +7106,14 @@
     font-weight: 500;
   }
 
-  .contact-form label:has(textarea) > span {
+  .contact-form label:has(textarea) > span:not(.contact-purpose-control) {
     top: 27px;
     left: 20px;
   }
 
-  .contact-form label:focus-within > span,
-  .contact-form label:has(input:not(:placeholder-shown)) > span,
-  .contact-form label:has(textarea:not(:placeholder-shown)) > span,
+  .contact-form label:focus-within > span:not(.contact-purpose-control),
+  .contact-form label:has(input:not(:placeholder-shown)) > span:not(.contact-purpose-control),
+  .contact-form label:has(textarea:not(:placeholder-shown)) > span:not(.contact-purpose-control),
   .contact-field-select:has(select:valid) span {
     top: 0;
     left: 12px;
@@ -7382,6 +7268,120 @@
     position: relative;
   }
 
+  .contact-purpose {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px clamp(34px, 3vw, 48px);
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .contact-purpose-label {
+    margin: 0;
+    color: rgb(var(--mid));
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1;
+  }
+
+  .contact-purpose label {
+    position: static;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: rgb(var(--mid));
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s, color 0.2s, box-shadow 0.2s;
+  }
+
+  .contact-purpose label:has(input:checked) {
+    color: rgb(var(--mid));
+  }
+
+  .contact-purpose label:hover {
+    color: rgb(var(--mid));
+  }
+
+  .contact-form .contact-purpose input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .contact-purpose-control {
+    display: inline-grid;
+    width: 20px;
+    height: 20px;
+    flex: 0 0 20px;
+    place-items: center;
+    border: 1px solid rgba(255,255,255,0.46);
+    border-radius: 5px;
+    background: rgba(11,18,32,0.24);
+    transition: border-color 0.18s ease, background-color 0.18s ease;
+  }
+
+  .contact-purpose-control::after {
+    content: '';
+    width: 5px;
+    height: 9px;
+    margin-top: -2px;
+    border-right: 2px solid rgba(255,255,255,0.96);
+    border-bottom: 2px solid rgba(255,255,255,0.96);
+    opacity: 0;
+    transform: rotate(45deg) scale(0.72);
+    transition: opacity 0.14s ease, transform 0.18s ease;
+  }
+
+  @media (hover: hover) {
+    .contact-purpose label:hover .contact-purpose-control {
+      border-color: rgba(var(--curious), 0.78);
+    }
+  }
+
+  .contact-purpose label:has(input:checked) .contact-purpose-control {
+    border-color: rgb(var(--curious));
+    background: rgb(var(--curious));
+  }
+
+  .contact-purpose label:has(input:checked) .contact-purpose-control::after {
+    opacity: 1;
+    transform: rotate(45deg) scale(1);
+  }
+
+  .contact-form .contact-purpose input:focus-visible + .contact-purpose-control {
+    outline: 2px solid rgb(var(--curious));
+    outline-offset: 3px;
+  }
+
+  .contact-purpose label > span:not(.contact-purpose-control) {
+    position: static;
+    top: auto !important;
+    right: auto !important;
+    left: auto !important;
+    width: auto;
+    height: auto;
+    padding: 0 !important;
+    background: transparent !important;
+    color: rgb(var(--mid)) !important;
+    font-family: inherit;
+    font-size: 15px !important;
+    font-weight: inherit;
+    line-height: 1 !important;
+    letter-spacing: normal;
+    transform: none !important;
+  }
+
   .contact-field-select select {
     appearance: none;
     -webkit-appearance: none;
@@ -7506,7 +7506,9 @@
     display: grid;
     grid-column: 1 / -1;
     justify-items: center;
-    min-height: 65px;
+    /* Interaction-only Turnstile has no visual footprint. Do not reserve the
+       height of the former visible widget above the submit action. */
+    min-height: 0;
     overflow: hidden;
   }
 
@@ -7685,8 +7687,13 @@
     }
 
     .contact-location {
+      display: block;
       padding-left: 0;
       border-left: 0;
+    }
+
+    .contact-direct-card {
+      margin-top: clamp(28px, 3vw, 42px);
     }
 
     .contact-info-grid,
@@ -7774,7 +7781,7 @@
   /* ------------------------------------------------------------------------------ */
 
   .privacy-page {
-    min-height: 100vh;
+    min-height: 100dvh;
     background: rgb(var(--dark));
     color: rgba(255,255,255,0.72);
   }
@@ -7960,6 +7967,8 @@
   .privacy-toc {
     position: sticky;
     top: calc(var(--nav-height) + 28px);
+    max-height: calc(100dvh - var(--nav-height) - 56px);
+    overflow-y: auto;
     min-width: 0;
     padding-left: 18px;
     border-left: 1px solid rgba(var(--curious), 0.24);
@@ -8275,7 +8284,7 @@
     .services-cyber-ecosystem-art img {
       width: 100%;
       height: 100%;
-      object-position: left center;
+      object-position: center;
     }
 
     .services-cyber-industry-grid {
@@ -8503,7 +8512,7 @@
   }
 
   .services-webai-stack-grid {
-    grid-template-columns: repeat(7, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 
   .services-webai-stack-card {
@@ -8694,8 +8703,7 @@
     color: rgb(var(--white));
   }
 
-  html[data-theme='light'] .nav-links a.is-active:not(.nav-cta)::after,
-  html[data-theme='light'] .nav-dropdown-trigger.is-active .nav-dropdown-label::after {
+  html[data-theme='light'] .nav-links a.is-active:not(.nav-cta)::after {
     background: rgb(var(--white));
   }
 
@@ -8717,6 +8725,10 @@
 
   html[data-theme='light'] .nav-dropdown-menu a {
     color: rgba(var(--white), 0.7);
+  }
+
+  html[data-theme='light'] .nav-dropdown-menu a.is-active {
+    color: rgb(var(--white));
   }
 
   html[data-theme='light'] .nav-cta {
@@ -9007,6 +9019,14 @@
     mix-blend-mode: multiply;
   }
 
+  /* Keep the Adobe light-theme asset recognisably native, but quieter against
+     the cool light page surface than the unfiltered artwork. */
+  html[data-theme='light'] .adobe-page .services-hero-art img {
+    filter: saturate(0.68) contrast(0.92) brightness(0.98);
+    opacity: 0.92;
+    mix-blend-mode: normal;
+  }
+
   html[data-theme='light'] .services-page-software :where(
     .services-why-card,
     .services-licensing-guide-card
@@ -9066,7 +9086,7 @@
     .clients-section,
     .technology-partners-section
   ) .section-title,
-  html[data-theme='light'] .cta-section .cta-title {
+    html[data-theme='light'] .cta-section .cta-title {
     color: rgb(var(--curious));
   }
 
@@ -9365,9 +9385,6 @@
     background: rgb(var(--ice));
   }
 
-  html[data-theme='light'] :where(.home-scan-stage, .home-scan-pin) {
-    background: rgb(var(--ice));
-  }
 
   html[data-theme='light'] .partner-strip {
     background: rgba(var(--curious), 0.07);
@@ -9390,9 +9407,9 @@
     background: rgba(255, 255, 255, 0.72);
   }
 
-  html[data-theme='light'] .contact-form label:focus-within > span,
-  html[data-theme='light'] .contact-form label:has(input:not(:placeholder-shown)) > span,
-  html[data-theme='light'] .contact-form label:has(textarea:not(:placeholder-shown)) > span,
+  html[data-theme='light'] .contact-form label:focus-within > span:not(.contact-purpose-control),
+  html[data-theme='light'] .contact-form label:has(input:not(:placeholder-shown)) > span:not(.contact-purpose-control),
+  html[data-theme='light'] .contact-form label:has(textarea:not(:placeholder-shown)) > span:not(.contact-purpose-control),
   html[data-theme='light'] .contact-field-select:has(select:valid) span {
     background: rgb(var(--dark));
   }
@@ -9403,6 +9420,40 @@
     color: rgb(var(--white));
     background: rgb(var(--dark));
     border-color: rgba(var(--venice), 0.24);
+  }
+
+  html[data-theme='light'] .contact-purpose-label {
+    color: rgb(var(--mid));
+  }
+
+  html[data-theme='light'] .contact-purpose label {
+    border-color: transparent;
+    background: transparent;
+    color: rgb(var(--mid));
+  }
+
+  html[data-theme='light'] .contact-purpose label:has(input:checked) {
+    color: rgb(var(--mid));
+  }
+
+  html[data-theme='light'] .contact-form .contact-purpose input {
+    background: transparent;
+  }
+
+  html[data-theme='light'] .contact-purpose-control {
+    border-color: rgba(var(--venice), 0.56);
+    background: rgba(255,255,255,0.86);
+  }
+
+  @media (hover: hover) {
+    html[data-theme='light'] .contact-purpose label:hover .contact-purpose-control {
+      border-color: rgba(var(--venice), 0.8);
+    }
+  }
+
+  html[data-theme='light'] .contact-purpose label:has(input:checked) .contact-purpose-control {
+    border-color: rgb(var(--venice));
+    background: rgb(var(--venice));
   }
 
   html[data-theme='light'] .contact-form input:focus,
@@ -9585,20 +9636,6 @@ html[dir='rtl'] .footer-brand > p {
   text-align-last: right;
 }
 
-@media (min-width: 901px) {
-  html[dir='rtl'] .why-sss-reason:nth-child(odd) {
-    padding-right: clamp(16px, 1.5vw, 24px);
-    padding-left: clamp(28px, 2.2vw, 40px);
-    border-right: 0;
-    border-left: 1px solid rgba(var(--curious), 0.18);
-  }
-
-  html[dir='rtl'] .why-sss-reason:nth-child(even) {
-    padding-right: clamp(28px, 2.2vw, 40px);
-    padding-left: clamp(16px, 1.5vw, 24px);
-  }
-}
-
 html[dir='rtl'] :where(
   .services-check-list,
   .feature-list,
@@ -9667,41 +9704,107 @@ html[dir='rtl'] .privacy-toc {
   }
 }
 
-html[dir='rtl'] .archviz-sticky {
-  direction: ltr;
+/* Adobe keeps the service-page cadence while its denser catalog narrows by
+   one column at each established content breakpoint. */
+@media (min-width: 901px) and (max-width: 1180px) {
+  .adobe-hero-art img { width: min(100%, 500px); }
 }
 
-html[dir='rtl'] .archviz-copy {
-  direction: rtl;
-  justify-self: end;
-  text-align: right;
-}
+@media (min-width: 901px) {
+  /* Adobe inherits the shared Products/Services hero height. */
+  .adobe-page .adobe-hero-copy {
+    align-self: center;
+  }
 
-html[dir='rtl'] .archviz-feature-list li span {
-  font-size: clamp(14px, 0.78vw, 15px);
-}
+  .adobe-page .adobe-logo-title {
+    width: clamp(232px, 19vw, 280px);
+  }
 
-@media (max-width: 560px) {
-  html[dir='rtl'] .archviz-feature-list li span {
-    font-size: clamp(10.75px, calc(2.65vw + 1px), 11.75px);
+  .autodesk-logo-title {
+    width: clamp(280px, 23vw, 380px);
+  }
+
+  .bentley-page .autodesk-logo-title {
+    width: clamp(250px, 20vw, 330px);
   }
 }
 
-html[dir='rtl'] .archviz-copy::before {
-  content: '';
-  position: absolute;
-  z-index: -1;
-  top: -4rem;
-  right: calc(-1 * var(--page-gutter));
-  bottom: -4rem;
-  left: -10rem;
-  background: linear-gradient(
-    to left,
-    rgb(11, 18, 32) 0%,
-    rgba(11, 18, 32, 0.98) 82%,
-    rgba(11, 18, 32, 0) 100%
-  );
-  pointer-events: none;
+@media (min-width: 1181px) {
+  /* The partner hero has no trust band, so its shared grid starts lower in
+     the available hero space; both columns move together and remain aligned. */
+  .adobe-page .adobe-hero-grid {
+    grid-template-columns: minmax(0, 0.92fr) minmax(440px, 1.08fr);
+    margin-top: clamp(36px, 4.2vw, 64px);
+  }
+
+  .adobe-page .adobe-hero-copy > .services-intro {
+    max-width: 64ch;
+    text-align: justify;
+    text-align-last: start;
+  }
+
+  .adobe-page .adobe-hero-art img {
+    width: min(100%, 680px);
+  }
+
+  .adobe-page .adobe-hero-art {
+    align-self: stretch;
+    align-items: flex-end;
+  }
+}
+
+@media (min-width: 1450px) {
+  /* On wide desktops the artwork becomes taller than the copy column. Offset
+     its transparent lower edge so the visible blue baseline meets the CTAs. */
+  .adobe-page .adobe-hero-art img {
+    transform: translateY(-12px);
+  }
+}
+
+/* Keep the overview measure aligned to the visible product-card tracks. */
+@media (min-width: 1320px) {
+  .adobe-overview-copy {
+    width: min(100%, calc(1120px + var(--adobe-product-grid-gap) + var(--adobe-product-grid-gap) + var(--adobe-product-grid-gap)));
+    margin-inline: auto;
+  }
+}
+
+@media (min-width: 1000px) and (max-width: 1319px) {
+  .adobe-overview-copy {
+    width: min(100%, calc(840px + var(--adobe-product-grid-gap) + var(--adobe-product-grid-gap)));
+    margin-inline: auto;
+  }
+}
+
+@media (min-width: 641px) and (max-width: 999px) {
+  .adobe-overview-copy {
+    width: min(100%, calc(560px + var(--adobe-product-grid-gap)));
+    margin-inline: auto;
+  }
+}
+
+@media (max-width: 900px) {
+  .adobe-hero-grid { grid-template-columns: 1fr; }
+  .adobe-hero-art { order: -1; }
+  .adobe-hero-art img { width: min(100%, 460px); }
+}
+
+@media (max-width: 640px) {
+  .adobe-logo-title { width: 158px; }
+  .adobe-page .adobe-content-wrap > .site-heading-small { text-align: start; }
+  .adobe-overview-copy p { font-size: 13px; line-height: 1.75; }
+  .adobe-product-card { flex-basis: 100%; min-height: 0; }
+  /* Adobe's long mobile tagline needs normal document flow; the shared hero
+     uses auto margins for animated headings, which would otherwise compress
+     this static logo-led composition. */
+  .adobe-page .services-hero-copy { flex: 0 0 auto; }
+  .adobe-page .services-hero-copy > .services-tagline {
+    min-height: 3.6em;
+    margin: 12px 0 16px;
+  }
+  .adobe-page .services-hero-copy > .services-intro {
+    margin: 0;
+  }
 }
 
 html[data-theme='light'][dir='rtl'] .archviz-copy::before {
@@ -9718,7 +9821,7 @@ html[dir='rtl'] .cta-title {
 }
 
 html[dir='rtl'] .cta-title :where(.section-title-measure, .section-title-type) {
-  white-space: nowrap;
+  white-space: normal;
 }
 
 /* Arabic layout refinements */
@@ -9849,14 +9952,14 @@ html[dir='rtl'] .contact-location {
   border-right: 1px solid rgba(var(--curious), 0.18);
 }
 
-html[dir='rtl'] .contact-form label > span {
+html[dir='rtl'] .contact-form label > span:not(.contact-purpose-control) {
   right: 16px;
   left: auto;
   text-align: right;
   transform-origin: right center;
 }
 
-html[dir='rtl'] .contact-form label:has(textarea) > span {
+html[dir='rtl'] .contact-form label:has(textarea) > span:not(.contact-purpose-control) {
   right: 20px;
   left: auto;
 }
@@ -9874,9 +9977,9 @@ html[dir='rtl'] .contact-phone-field:has(.PhoneInputInput:not(:placeholder-shown
   left: auto;
 }
 
-html[dir='rtl'] .contact-form label:focus-within > span,
-html[dir='rtl'] .contact-form label:has(input:not(:placeholder-shown)) > span,
-html[dir='rtl'] .contact-form label:has(textarea:not(:placeholder-shown)) > span,
+html[dir='rtl'] .contact-form label:focus-within > span:not(.contact-purpose-control),
+html[dir='rtl'] .contact-form label:has(input:not(:placeholder-shown)) > span:not(.contact-purpose-control),
+html[dir='rtl'] .contact-form label:has(textarea:not(:placeholder-shown)) > span:not(.contact-purpose-control),
 html[dir='rtl'] .contact-field-select:has(select:valid) span {
   right: 12px;
   left: auto;
@@ -9923,16 +10026,6 @@ html[data-theme='light'] .services-page-cybersecurity .services-cyber-partner-lo
 }
 
 /* Keep the homepage secondary title lines solid in every theme and language. */
-:where(
-  .services,
-  .why-sss-section,
-  .archviz-section,
-  .clients-section,
-  .technology-partners-section
-) .section-title .dim {
-  color: #555a63;
-  opacity: 1;
-}
 
 /* Footer pictograms use the shared Curious accent in both themes. */
 .footer-socials a,
@@ -10026,7 +10119,7 @@ html[data-theme='light'] .services-page-cybersecurity .services-cyber-partner-lo
 
   .about-page .about-metric-label {
     font-size: clamp(11.5px, 3vw, 12px);
-    white-space: nowrap;
+    white-space: normal;
   }
 
   .about-page .about-metric-title {
@@ -10313,7 +10406,7 @@ html[data-theme='light'] .services-page-cybersecurity .services-cyber-partner-lo
     min-width: 0;
     max-width: none;
     text-align: start;
-    white-space: nowrap;
+    white-space: normal;
   }
 
   .services-page-hardware .services-hardware-amc-card strong span {
@@ -10331,13 +10424,13 @@ html[data-theme='light'] .services-page-cybersecurity .services-cyber-partner-lo
   .services-page-software .services-final-cta .site-final-cta-title {
     font-size: clamp(10px, 3.35vw, 14px);
     line-height: 1.2;
-    white-space: nowrap;
+    white-space: normal;
   }
 
   .services-page-software .services-final-cta .site-final-cta-text {
     font-size: clamp(8px, 2.55vw, 11px);
     line-height: 1.4;
-    white-space: nowrap;
+    white-space: normal;
   }
 
   .services-page .services-trust-item {
@@ -10451,72 +10544,10 @@ html[data-theme='light'] .services-page-cybersecurity .services-cyber-partner-lo
     min-height: 0;
   }
 
-  /* Large-screen scan story: the stats and Bab Al Bahrain composition share
-     one pinned viewport. The runway belongs to this outer stage, so scrolling
-     advances the canvas without moving either block. */
-  .why-sss-section > .stats-band {
-    display: none;
-  }
-
-  .home-scan-stage {
-    position: relative;
-    display: block;
-    height: calc(100dvh - var(--nav-height) + 140vh);
-    background: #0b1220;
-  }
-
-  .home-scan-pin {
-    position: sticky;
-    top: var(--nav-height);
-    display: grid;
-    grid-template-rows: auto minmax(0, 1fr);
-    height: calc(100dvh - var(--nav-height));
-    overflow: hidden;
-    background: #0b1220;
-  }
-
-  .home-scan-stats {
-    display: grid;
-    width: 100%;
-    margin: 0;
-  }
-
-  .home-scan-pin .archviz-section {
-    height: 100%;
-    min-height: 0;
-  }
-
-  .home-scan-pin .archviz-sticky {
-    position: relative;
-    top: auto;
-    height: 100%;
-    min-height: 0;
-  }
-
-  /* Preserve the original 100vh WebGL drawing surface even though the stats
-     now occupy the first row of the pinned viewport. */
-  .home-scan-pin .archviz-canvas-wrap {
-    bottom: auto;
-    height: 100vh;
-  }
-
-  /* Align the copy's visual centre with the Bab Al Bahrain model without
-     changing the canvas scale or its scroll progress. */
-  .home-scan-pin .archviz-copy {
-    transform: translateY(clamp(128px, 14vh, 160px));
-  }
-
-  /* Keep the following section in normal document flow, but tighten its
-     fixed top inset after the scan stage releases. */
-  .home-scan-stage + .clients-section {
-    padding-top: 48px;
-  }
-
   .footer-main,
   .footer-bottom,
   .services .section-header,
   .services .services-grid,
-  .why-sss-layout,
   .clients-section > .section-eyebrow,
   .clients-section > .section-title-clients,
   .clients-grid,
@@ -10524,31 +10555,6 @@ html[data-theme='light'] .services-page-cybersecurity .services-cyber-partner-lo
   .technology-partners-grid {
     width: min(100%, var(--desktop-content-max));
     margin-inline: auto;
-  }
-
-  /* Keep the Bab Al Bahrain story on the same 1440px measure as the other
-     homepage sections. The canvas is intentionally inside this frame so the
-     model scales down with the copy instead of spilling across the monitor. */
-  .archviz-sticky {
-    padding-inline: 0;
-  }
-
-  /* Retain the scroll-told sequence while releasing the following section
-     sooner once the compact wide-screen model has completed. */
-  .archviz-section {
-    height: 240vh;
-  }
-
-  .archviz-content-frame {
-    position: relative;
-    display: grid;
-    align-items: center;
-    width: min(100%, var(--desktop-content-max));
-    height: 100%;
-    margin-inline: auto;
-    /* A fixed wide-screen placement keeps the scan content close to the
-       preceding stats band without tying its position to scroll progress. */
-    transform: translateY(clamp(-240px, -16vh, -170px));
   }
 
   .about-page main,
@@ -10559,304 +10565,6 @@ html[data-theme='light'] .services-page-cybersecurity .services-cyber-partner-lo
     max-width: var(--desktop-page-frame);
     margin-inline: auto;
   }
-}
-
-/* Keep the specialised homepage proof treatment on genuinely large monitors,
-   leaving standard laptop viewports on their established layout. */
-/* Compact tablet portrait: iPad Mini's 744px viewport keeps the homepage
-   spacious without inheriting the phone-only single-column proof and stats. */
-@media (min-width: 641px) and (max-width: 767px) {
-  /* Compact tablet service/product heroes use the full usable viewport as a
-     composed sequence: breadcrumb, artwork, centred copy, then the trust row. */
-  .services-hero-section {
-    min-height: calc(100dvh - var(--nav-height));
-    padding-bottom: clamp(20px, 3vw, 28px);
-  }
-
-  .services-hero-main {
-    display: grid;
-    grid-template-rows: auto minmax(0, 1fr);
-    flex: 1 1 auto;
-    min-height: 0;
-  }
-
-  .services-breadcrumb {
-    margin-bottom: clamp(14px, 2.5vw, 18px);
-  }
-
-  .services-page .services-hero-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: minmax(230px, 0.9fr) minmax(0, 1fr);
-    flex: 1 1 auto;
-    justify-content: initial;
-    align-items: stretch;
-    gap: 0;
-    min-height: 0;
-  }
-
-  .services-hero-art {
-    min-height: clamp(220px, 32vw, 260px);
-    align-self: stretch;
-    padding-top: clamp(10px, 2vw, 16px);
-  }
-
-  .services-page .services-hero-copy {
-    display: flex;
-    flex: 0 0 auto;
-    align-self: stretch;
-    justify-content: center;
-    width: 100%;
-    min-height: 0;
-  }
-
-  .services-page .services-hero-copy > .services-title {
-    margin-top: 0;
-  }
-
-  .services-page .services-hero-copy > .services-intro {
-    margin-bottom: 0;
-  }
-
-  .services-trust-row {
-    margin-top: clamp(14px, 2vw, 20px);
-    padding-top: clamp(16px, 2.5vw, 20px);
-    padding-bottom: 0;
-  }
-
-  /* Give the AEC rationale artwork the full compact-tablet measure, then
-     centre the short editorial lead that follows it. */
-  .services-page-software .services-why-section {
-    gap: clamp(18px, 3vw, 26px);
-  }
-
-  .services-page-software .services-why-pic {
-    justify-content: center;
-  }
-
-  .services-page-software .services-why-pic img {
-    width: min(620px, 100%);
-  }
-
-  .services-page-software .services-why-content > .site-heading-small,
-  .services-page-software .services-why-content > p {
-    text-align: center;
-  }
-
-  .services-page-software .services-why-content > p {
-    margin-inline: auto;
-  }
-
-  /* Process diagrams are a single tablet rail at this width. Keep every
-     shared product/service process legible as one connected sequence. */
-  .services-process-grid {
-    width: min(100%, 560px);
-    margin-inline: auto;
-    row-gap: clamp(34px, 5vw, 42px);
-    justify-items: stretch;
-  }
-
-  .services-process-card {
-    width: 100%;
-    max-width: none;
-    flex-direction: row;
-    align-items: center;
-    justify-content: center;
-    gap: 14px;
-    text-align: left;
-  }
-
-  .services-process-icon {
-    flex: 0 0 80px;
-    width: 80px;
-    min-width: 80px;
-    max-width: 80px;
-    height: 80px;
-    min-height: 80px;
-    max-height: 80px;
-  }
-
-  .services-process-icon svg {
-    width: 46px;
-    height: 46px;
-  }
-
-  .services-process-text {
-    flex: 0 0 250px;
-    width: 250px;
-    min-width: 0;
-    text-align: left;
-  }
-
-  .services-page-web-ai .services-process-text {
-    flex-basis: 300px;
-    width: 300px;
-  }
-
-  .services-page-scanning .services-process-text {
-    flex-basis: 360px;
-    width: 360px;
-  }
-
-  .services-process-text span,
-  .services-process-text h3,
-  .services-process-text p {
-    white-space: nowrap;
-  }
-
-  .services-process-text span {
-    font-size: 16px;
-    line-height: 1.2;
-  }
-
-  .services-process-text h3 {
-    margin-top: 5px;
-    font-size: 16px;
-    line-height: 1.25;
-  }
-
-  .services-process-text p {
-    margin-top: 5px;
-    font-size: 13px;
-    line-height: 1.45;
-  }
-
-  .services-process-card:not(:last-child)::before {
-    content: none;
-  }
-
-  .services-process-card:not(:last-child)::after {
-    content: none;
-  }
-
-  .stats-band {
-    display: block;
-  }
-
-  .stats-band-content {
-    display: flex;
-    align-items: stretch;
-  }
-
-  .stat-item {
-    flex: 1 1 0;
-    min-width: 0;
-    padding: clamp(18px, 3vw, 24px) 10px;
-    border-right: 0;
-    border-bottom: 0;
-  }
-
-  .stat-item-inner {
-    width: auto;
-  }
-
-  .stat-divider {
-    display: block;
-    flex: 0 0 1px;
-    background: rgba(23, 139, 198, 0.1);
-  }
-
-  .stat-num {
-    font-size: clamp(32px, 5.8vw, 42px);
-  }
-
-  .stat-label {
-    font-size: 11px;
-  }
-
-  .archviz-sticky {
-    position: sticky;
-    top: var(--nav-height);
-    height: calc(100dvh - var(--nav-height));
-    min-height: calc(100dvh - var(--nav-height));
-    overflow: hidden;
-    grid-template-rows: clamp(360px, 52vw, 400px) auto;
-    row-gap: clamp(16px, 3vw, 24px);
-    padding-top: clamp(24px, 4vw, 32px);
-    padding-bottom: clamp(28px, 4vw, 36px);
-  }
-
-  .archviz-section {
-    height: 240dvh;
-    overflow: visible;
-  }
-
-  .archviz-canvas-wrap {
-    /* The frame reserves the animation's actual layout space. The model is
-       sized and centred inside the WebGL scene, so it cannot spill into copy. */
-    transform: none;
-  }
-}
-
-@media (min-width: 2000px) {
-  .why-sss-layout {
-    width: min(100%, 1440px);
-    margin-inline: auto;
-  }
-
-  .why-sss-reason {
-    grid-template-columns: 54px minmax(0, 1fr);
-    column-gap: 18px;
-  }
-
-  .why-sss-reason-copy h3 {
-    font-size: 17px;
-  }
-
-  .why-sss-reason-copy .why-sss-lead {
-    font-size: 13px;
-    white-space: nowrap;
-  }
-
-  .why-sss-body {
-    font-size: 13px;
-  }
-
-  .why-sss-section > .stats-band > .stats-band-content,
-  .home-scan-stats > .stats-band-content {
-    display: grid;
-    grid-template-columns:
-      max-content minmax(24px, 1fr) 1px minmax(24px, 1fr)
-      max-content minmax(24px, 1fr) 1px minmax(24px, 1fr)
-      max-content minmax(24px, 1fr) 1px minmax(24px, 1fr)
-      max-content;
-    width: min(100%, 1440px);
-    margin-inline: auto;
-  }
-
-  .why-sss-section > .stats-band,
-  .home-scan-stats {
-    display: block;
-  }
-
-  .why-sss-section > .stats-band > .stats-band-content .stat-item,
-  .home-scan-stats > .stats-band-content .stat-item {
-    flex: 0 0 auto;
-    justify-content: flex-start;
-    border-right: 0;
-  }
-
-  .why-sss-section > .stats-band > .stats-band-content .stat-divider,
-  .home-scan-stats > .stats-band-content .stat-divider {
-    display: block;
-    align-self: stretch;
-    background: rgba(23, 139, 198, 0.1);
-  }
-
-  .why-sss-section > .stats-band > .stats-band-content .stat-item:nth-child(1) { grid-column: 1; }
-  .why-sss-section > .stats-band > .stats-band-content .stat-divider:nth-child(2) { grid-column: 3; }
-  .why-sss-section > .stats-band > .stats-band-content .stat-item:nth-child(3) { grid-column: 5; }
-  .why-sss-section > .stats-band > .stats-band-content .stat-divider:nth-child(4) { grid-column: 7; }
-  .why-sss-section > .stats-band > .stats-band-content .stat-item:nth-child(5) { grid-column: 9; }
-  .why-sss-section > .stats-band > .stats-band-content .stat-divider:nth-child(6) { grid-column: 11; }
-  .why-sss-section > .stats-band > .stats-band-content .stat-item:nth-child(7) { grid-column: 13; }
-  .home-scan-stats > .stats-band-content .stat-item:nth-child(1) { grid-column: 1; }
-  .home-scan-stats > .stats-band-content .stat-divider:nth-child(2) { grid-column: 3; }
-  .home-scan-stats > .stats-band-content .stat-item:nth-child(3) { grid-column: 5; }
-  .home-scan-stats > .stats-band-content .stat-divider:nth-child(4) { grid-column: 7; }
-  .home-scan-stats > .stats-band-content .stat-item:nth-child(5) { grid-column: 9; }
-  .home-scan-stats > .stats-band-content .stat-divider:nth-child(6) { grid-column: 11; }
-  .home-scan-stats > .stats-band-content .stat-item:nth-child(7) { grid-column: 13; }
 }
 
 /* VR supply feature: a compact three-part technical panel that follows the
@@ -10967,5 +10675,2377 @@ html[data-theme='light'] .services-page-hardware .services-vr-benefit-icon {
     border-right: 0;
     border-left: 0;
     border-bottom: 1px solid rgba(23, 139, 198, 0.18);
+  }
+}
+
+/* Responsive composition contracts. These replace the retired device-specific
+   proof/scan modes above; minimum tracks reflect the space the copy needs. */
+:where(h1, h2, h3, p, a, button, label) { overflow-wrap: anywhere; }
+:where(main, section, article, [class$='-grid']) > * { min-width: 0; }
+:where(img, video, canvas) { max-width: 100%; }
+:where(.btn-primary, .btn-ghost, .services-solid-btn) {
+  white-space: normal;
+  min-height: 44px;
+  line-height: 1.5;
+}
+.site-final-cta-actions, .services-actions, .cta-actions { flex-wrap: wrap; }
+.technology-partners-intro { white-space: normal; }
+.nav-logo a { max-width: 100%; }
+.nav-logo-img { max-width: 100%; }
+.why-sss-section { min-height: 0; }
+.why-sss-layout {
+  grid-template-columns: minmax(0, .7fr) minmax(0, 1.3fr);
+  gap: clamp(32px, 4vw, 64px);
+  width: min(100%, 1440px);
+  margin-inline: auto;
+}
+.stats-band { display: block; }
+.stats-band-content {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  width: min(100%, 1440px);
+  margin-inline: auto;
+}
+.stat-item { min-width: 0; padding: 16px; border: 0; }
+.stat-item:not(:last-child) { border-inline-end: 1px solid rgba(var(--curious), .15); }
+.stat-item-inner { width: auto; max-width: 100%; }
+@media (max-width: 700px) {
+  .stats-band-content { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stat-item:nth-child(3) { border-inline-end: 0; }
+  .stat-item:nth-child(-n + 3) { border-bottom: 1px solid rgba(var(--curious), .15); }
+  .stat-num { font-size: clamp(32px, 7vw, 42px); }
+}
+.why-sss-grid { container: proof / inline-size; height: auto; grid-template-rows: auto; }
+.why-sss-reason:nth-child(odd) {
+  border-right: 0;
+  border-inline-end: 1px solid rgba(var(--curious), .18);
+  padding-inline: clamp(16px, 1.5vw, 24px);
+}
+.why-sss-reason:nth-child(even) { padding-inline: clamp(16px, 1.5vw, 24px); }
+.why-sss-reason-copy h3, .why-sss-title .dim { white-space: normal; }
+/* Below 1200px the intro and proof need separate rows. Two proof columns each
+   need 340px for an icon, wrapped heading, and breathing room at the divider. */
+@media (max-width: 1200px) {
+  .why-sss-layout { grid-template-columns: minmax(0, 1fr); }
+  .why-sss-intro { max-width: none; text-align: start; }
+}
+@container proof (max-width: 680px) {
+  .why-sss-reason { grid-column: 1 / -1; padding-block: 24px; }
+  .why-sss-reason:nth-child(n) {
+    border-inline: 0;
+    padding-inline: 0;
+    border-bottom: 1px solid rgba(var(--curious), .18);
+  }
+  .why-sss-reason:last-child { border-bottom: 0; }
+}
+
+/* The canvas owns a real grid cell: no translated drawing surface under copy.
+   Normal flow is the baseline, including short desktops and reduced motion. */
+.archviz-section, .archviz-loading { background: rgb(var(--dark)); }
+.archviz-section { position: relative; }
+.archviz-loading { min-height: min(680px, 100dvh); }
+.archviz-sticky { padding: clamp(40px, 5vw, 72px) var(--page-gutter); }
+.archviz-content-frame {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(28px, 4vw, 64px);
+  width: min(100%, 1440px);
+  margin-inline: auto;
+  direction: ltr;
+}
+.archviz-canvas-wrap { height: clamp(320px, 38vw, 520px); min-width: 0; pointer-events: none; }
+.archviz-canvas { width: 100%; height: 100%; }
+.archviz-copy { min-width: 0; }
+html[dir='rtl'] .archviz-copy { direction: rtl; text-align: right; }
+.archviz-copy::before { display: none; }
+.archviz-title { font-size: clamp(28px, 3vw, 38px); }
+.feature-list.archviz-feature-list {
+  margin: 24px 0;
+  padding: 0;
+  gap: 18px;
+}
+.feature-list.archviz-feature-list li {
+  display: grid;
+  grid-template-columns: 5px minmax(0, 1fr);
+  gap: 4px 12px;
+  font-size: 14px;
+  line-height: 1.65;
+}
+.archviz-feature-list li strong { min-width: 0; white-space: normal; }
+.archviz-feature-list li span { grid-column: 2; }
+.archviz-description--compact { display: none; }
+.archviz-copy .btn-scan { display: inline-flex; justify-content: center; }
+/* Sticky mode also requires a measured fit (set by ResizeObserver in React).
+   960px permits two useful columns; 760px leaves room below the navbar. */
+@media (min-width: 960px) and (min-height: 760px) and (prefers-reduced-motion: no-preference) {
+  .archviz-section[data-sticky='true'] { height: calc(100dvh + min(100dvh, 900px)); }
+  .archviz-section[data-sticky='true'] .archviz-sticky {
+    position: sticky;
+    top: var(--nav-height);
+    height: calc(100dvh - var(--nav-height));
+    display: grid;
+    align-items: center;
+  }
+}
+
+/* Content sets the hero height. The action row must never be an overlay on
+   short screens, and taller screens stop adding whitespace after 900px. */
+.hero { min-height: min(900px, calc(100dvh - var(--nav-height))); }
+.hero .data-grid-hero { position: static; padding: 0; }
+.hero .data-grid-hero-content { min-height: 0; gap: clamp(28px, 5dvh, 48px); }
+.hero .hero-center { position: static; min-height: 0; }
+.hero .hero-actions { position: static; width: min(100%, 550px); margin: 0 auto; }
+@media (max-width: 900px) {
+  .hero { min-height: min(900px, 100dvh); padding-block: calc(var(--nav-height) + 40px) 40px; }
+  .hero .data-grid-hero { flex: 1; display: flex; justify-content: center; }
+  .hero .data-grid-hero-content { display: flex; }
+  .hero .hero-sub { font-size: clamp(13px, 2vw, 15px); line-height: 1.75; }
+  .hero .hero-h1 { margin-top: 0; }
+  .hero .hero-h1 .line-accent { font-size: clamp(36px, 12vw, 58px); }
+  .nav-links { visibility: hidden; overscroll-behavior: contain; }
+  .nav-links.is-open { visibility: visible; }
+  .nav-dropdown-menu { visibility: hidden; }
+  .nav-dropdown.is-open .nav-dropdown-menu { visibility: visible; }
+}
+.services-page .services-hero-copy :is(.services-title, .services-tagline) { white-space: normal; }
+.services-page .services-hero-main { min-height: 0; }
+.services-page .services-hero-art img { object-fit: contain; }
+.services-process-text { min-width: 0; max-width: 100%; }
+.services-page .services-process-text :is(span, h3, p) { white-space: normal; }
+
+/* Final responsive composition contracts.
+   These rules intentionally replace the earlier absolute-positioned phone hero
+   variant: a duplicated measuring/title layer must stay overlaid, never enter
+   the same grid as the visible title. */
+@media (max-width: 640px) {
+  .hero {
+    min-height: 100dvh;
+    padding: calc(var(--nav-height) + 22px) var(--page-gutter) 24px;
+  }
+
+  .hero .data-grid-hero,
+  .hero .data-grid-hero-content {
+    position: relative;
+    inset: auto;
+    display: flex;
+    flex: 1 1 auto;
+    min-height: 0;
+    padding: 0;
+  }
+
+  .hero .data-grid-hero-content {
+    flex-direction: column;
+    justify-content: space-between;
+    gap: clamp(20px, 4dvh, 30px);
+  }
+
+  .hero .hero-center {
+    position: relative;
+    inset: auto;
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .hero .hero-title-frame {
+    position: relative;
+    display: inline-block;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .hero .hero-title-measure {
+    position: static;
+    display: block;
+    visibility: hidden;
+  }
+
+  .hero .hero-title-type {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+  }
+
+  .hero .hero-title-frame br { display: block; }
+
+  .hero .hero-title-frame :is(.line-intro, .line-accent, .line-dim) {
+    position: static;
+    display: inline;
+    max-width: none;
+  }
+
+  .hero .hero-h1 {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    text-align: center;
+  }
+
+  .hero .hero-h1 :is(.line-intro, .line-dim) {
+    font-size: clamp(25px, 7.6vw, 34px);
+    line-height: 1.16;
+  }
+
+  /* This is one authored editorial line. The title frame spans the mobile
+     content measure, so keeping it intact cannot collide with the viewport. */
+  .hero .hero-title-frame .line-dim {
+    position: relative;
+    top: -0.14em;
+    white-space: nowrap;
+  }
+
+  .hero .hero-h1 .line-accent {
+    font-size: clamp(44px, 12vw, 62px);
+    line-height: 1.04;
+    white-space: nowrap;
+  }
+
+  .hero .hero-sub {
+    width: min(100%, 48ch);
+    margin: clamp(18px, 3dvh, 26px) auto 0;
+    font-size: clamp(11px, 2.9vw, 12.5px);
+    line-height: 1.65;
+  }
+
+  .hero .hero-actions {
+    position: relative;
+    inset: auto;
+    display: grid;
+    grid-template-columns: 1fr;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    gap: 12px;
+  }
+}
+
+/* A service hero owns the first viewport on phones. The trust evidence is a
+   separate following block, so it cannot crowd the main message or artwork. */
+@media (max-width: 900px) {
+  .services-page .services-hero-section {
+    min-height: calc(100dvh - var(--nav-height));
+    padding-bottom: 0;
+  }
+
+  .services-page .services-hero-main {
+    flex: 1 0 calc(100dvh - var(--nav-height) - var(--services-hero-top-pad, 0px));
+    min-height: calc(100dvh - var(--nav-height) - var(--services-hero-top-pad, 0px));
+  }
+
+  .services-page .services-hero-grid {
+    justify-content: space-between;
+  }
+
+  .services-page .services-trust-row {
+    flex: 0 0 auto;
+    margin-top: clamp(28px, 7vw, 48px);
+  }
+}
+
+/* Portrait tablets compose artwork, copy and the trust band in one opening
+   viewport. Longer translated or enlarged content can still grow naturally. */
+@media (min-width: 641px) and (max-width: 1180px) and (orientation: portrait) {
+  .services-page .services-hero-section {
+    --services-hero-top-pad: 30px;
+    min-height: calc(100dvh - var(--nav-height));
+    padding-block: var(--services-hero-top-pad) 24px;
+  }
+
+  .services-page .services-hero-main {
+    flex: 1 0 auto;
+    min-height: 0;
+  }
+
+  .services-page .services-breadcrumb {
+    margin-bottom: 24px;
+  }
+
+  .services-page .services-hero-grid {
+    display: flex;
+    flex-direction: column;
+    flex: 1 0 auto;
+    justify-content: center;
+    align-items: stretch;
+    gap: clamp(32px, 3.5dvh, 44px);
+    min-height: 0;
+    margin-top: 0;
+  }
+
+  .services-page .services-hero-art {
+    order: -1;
+    flex: 0 0 auto;
+    align-self: center;
+    align-items: center;
+    justify-content: center;
+    width: min(600px, 80vw, 100%);
+    height: clamp(220px, 28dvh, 340px);
+    min-height: 0;
+    margin: 0;
+    transform: none;
+  }
+
+  .services-page .services-monitor.services-hero-visual {
+    width: 100%;
+    height: 100%;
+    aspect-ratio: auto;
+  }
+
+  .services-page .services-hero-art img {
+    position: static;
+    width: 100%;
+    height: 100%;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    object-position: center;
+  }
+
+  .services-page .services-hero-copy {
+    flex: 0 0 auto;
+    width: 100%;
+    min-width: 0;
+    text-align: center;
+  }
+
+  .services-page .services-hero-copy > .services-title {
+    margin-top: 0;
+    font-size: clamp(38px, 6vw, 48px);
+    line-height: 1.12;
+  }
+
+  .services-page .services-hero-copy > .services-tagline {
+    font-size: clamp(32px, 5.5vw, 42px);
+    line-height: 1.1;
+  }
+
+  .services-page .services-hero-copy > .services-intro {
+    max-width: none;
+    margin-bottom: 0;
+    font-size: 14px;
+    line-height: 1.8;
+    text-align: center;
+  }
+
+  .services-page .services-hero-actions-row {
+    justify-content: center;
+    margin-block: 0;
+  }
+
+  .services-page .services-hero-actions-row .services-actions {
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-block: clamp(24px, 3dvh, 36px) 0;
+  }
+
+  .services-page .services-trust-row {
+    flex: 0 0 auto;
+    width: 100%;
+    max-width: none;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px 20px;
+    margin: clamp(32px, 4dvh, 48px) 0 0;
+    padding: 22px 0 12px;
+  }
+
+  .services-page .services-trust-item {
+    justify-content: flex-start;
+    gap: 12px;
+    padding: 0;
+    border: 0;
+    text-align: start;
+  }
+
+  .services-page .services-trust-icon {
+    width: 42px;
+    height: 42px;
+  }
+
+  .services-page .services-trust-item strong {
+    margin-bottom: 4px;
+    font-size: 13px;
+    line-height: 1.3;
+  }
+
+  .services-page .services-trust-item span {
+    font-size: 12px;
+    line-height: 1.45;
+  }
+
+  .services-page-hardware .services-hardware-why-section {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .services-page-hardware .services-hardware-why-copy {
+    align-items: center;
+    margin-inline: auto;
+    text-align: center;
+  }
+
+  .services-page-hardware .services-hardware-why-copy > :is(.site-heading-large, p) {
+    text-align: center;
+  }
+
+  .services-page-software .services-why-section .services-why-pic {
+    justify-content: center;
+  }
+
+  .services-page-software .services-why-section .services-why-pic img {
+    margin-inline: auto;
+  }
+
+  .services-page-software .services-why-section .site-heading-small {
+    text-align: center;
+  }
+
+  .services-page-software .services-why-section > .services-why-content > p {
+    text-align: center;
+  }
+
+  .services-page-hardware .services-hardware-benefit-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+    gap: 0;
+  }
+
+  html .services-page-hardware .services-hardware-why-section .services-hardware-benefit:nth-child(n) {
+    width: 100%;
+    margin: 0;
+    padding: 24px clamp(16px, 3vw, 32px);
+    padding-inline-start: calc(clamp(16px, 3vw, 32px) + 12px);
+    border: 0;
+  }
+
+  html .services-page-hardware .services-hardware-why-section .services-hardware-benefit:nth-child(odd) {
+    border-inline-end: 1px solid rgba(var(--curious), 0.15);
+  }
+
+  html .services-page-hardware .services-hardware-why-section .services-hardware-benefit:nth-child(n + 3) {
+    border-top: 1px solid rgba(var(--curious), 0.15);
+  }
+
+  .services-page-cybersecurity .services-cyber-together-section .services-hardware-benefit-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+    gap: 0;
+  }
+
+  html .services-page-cybersecurity .services-cyber-together-section .services-hardware-benefit:nth-child(n) {
+    width: 100%;
+    margin: 0;
+    padding: 24px clamp(16px, 3vw, 32px);
+    border: 0;
+  }
+
+  html .services-page-cybersecurity .services-cyber-together-section .services-hardware-benefit:nth-child(odd) {
+    border-inline-end: 1px solid rgba(var(--curious), 0.15);
+  }
+
+  html .services-page-cybersecurity .services-cyber-together-section .services-hardware-benefit:nth-child(n + 3) {
+    border-top: 1px solid rgba(var(--curious), 0.15);
+  }
+}
+
+/* The Bab Al Bahrain sequence is one scroll contract everywhere: section entry
+   starts the pin, its dedicated runway transforms the illustration, and the
+   pin releases at the completed drawing. Copy and canvas stay in bounded cells. */
+.archviz-section {
+  height: calc(100dvh + min(100dvh, 900px));
+  overflow: visible;
+}
+
+.archviz-sticky {
+  position: sticky;
+  top: var(--nav-height);
+  display: grid;
+  align-items: center;
+  height: calc(100dvh - var(--nav-height));
+  overflow: hidden;
+}
+
+@media (max-width: 959px) {
+  .archviz-content-frame {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: clamp(145px, 29dvh, 300px) minmax(0, 1fr);
+    width: min(100%, 1440px);
+    height: 100%;
+    gap: clamp(16px, 2.5dvh, 26px);
+  }
+
+  .archviz-sticky {
+    align-items: stretch;
+    padding-block: clamp(16px, 3dvh, 28px);
+  }
+
+  .archviz-canvas-wrap { height: 100%; }
+
+  .archviz-copy {
+    display: flex;
+    min-height: 0;
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .archviz-title { font-size: clamp(24px, 7vw, 34px); }
+
+  .feature-list.archviz-feature-list {
+    margin: clamp(12px, 2dvh, 20px) 0;
+    gap: clamp(8px, 1.4dvh, 14px);
+  }
+
+  .feature-list.archviz-feature-list li {
+    font-size: clamp(11px, 2.8vw, 13px);
+    line-height: 1.45;
+  }
+
+  .archviz-description--full { display: none; }
+  .archviz-description--compact { display: inline; }
+  .archviz-copy .btn-scan { margin-top: auto; }
+}
+
+/* Tablet gives the Bab Al Bahrain canvas the full viewport width. Its height
+   follows the scene's 16:9 drawing area instead of a capped grid row, so the
+   model can grow without the sticky viewport clipping it. */
+@media (min-width: 641px) and (max-width: 959px) {
+  .archviz-sticky {
+    padding-top: clamp(64px, 9dvh, 96px);
+    padding-bottom: clamp(16px, 3dvh, 28px);
+  }
+
+  .archviz-content-frame {
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+
+  .archviz-canvas-wrap {
+    width: calc(100% + (2 * var(--page-gutter)));
+    height: auto;
+    margin-inline: calc(-1 * var(--page-gutter));
+    aspect-ratio: 16 / 9;
+  }
+
+}
+
+@media (max-height: 640px) {
+  .archviz-content-frame { grid-template-rows: clamp(118px, 26dvh, 170px) minmax(0, 1fr); }
+  .archviz-sticky { padding-block: 12px; }
+  .archviz-title { font-size: clamp(22px, 6.4vw, 29px); }
+  .feature-list.archviz-feature-list { margin: 9px 0; gap: 6px; }
+  .feature-list.archviz-feature-list li { font-size: 10.5px; line-height: 1.3; }
+  .archviz-copy .section-eyebrow { font-size: 9px; }
+}
+
+/* Compact tablets retain the pinned sequence, but have enough vertical room
+   for the landmark and its story to breathe. */
+@media (min-width: 541px) and (max-width: 959px) and (min-height: 641px) {
+  .archviz-content-frame {
+    grid-template-rows: clamp(270px, 36dvh, 380px) minmax(0, 1fr);
+    gap: clamp(28px, 4dvh, 44px);
+  }
+
+  .archviz-title { font-size: clamp(28px, 4.8vw, 38px); }
+
+  .feature-list.archviz-feature-list {
+    margin: clamp(16px, 2.4dvh, 22px) 0;
+    gap: clamp(8px, 1.2dvh, 12px);
+  }
+
+  .feature-list.archviz-feature-list li {
+    font-size: clamp(15px, 2vw, 17px);
+    line-height: 1.5;
+  }
+
+  .archviz-copy .btn-scan { margin-top: clamp(8px, 1.5dvh, 16px); }
+}
+.services-page .services-hardware-amc-card-copy { inset-inline-start: 0; grid-template-columns: 40px minmax(0, 1fr); }
+html[dir='rtl'] .services-page-hardware .services-hardware-amc-card-copy { inset-inline-start: 0; }
+.services-page .services-hardware-amc-card strong { white-space: normal; width: auto; max-width: 100%; }
+.services-vr-copy .site-heading-large { white-space: normal; }
+
+/* The homepage opening owns the viewport at every size. Compact tablets keep
+   the original full-measure action pair rather than the Astra 550px cap. */
+.hero { min-height: 100dvh; }
+
+@media (min-width: 901px) {
+  /* The desktop opening is the navbar and hero. The partner strip starts the
+     following section; the hero grid fills its available first-screen space. */
+  .hero {
+    min-height: calc(100dvh - var(--nav-height));
+    padding-block: 0;
+  }
+
+  .hero .data-grid-hero {
+    display: flex;
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+
+  .hero .data-grid-hero-content {
+    min-height: 100%;
+    gap: clamp(16px, 3dvh, 30px);
+  }
+
+  .hero .hero-sub {
+    margin-block: clamp(18px, 3dvh, 28px);
+  }
+
+}
+
+@media (min-width: 641px) and (max-width: 900px) {
+  .services-page-cybersecurity .services-cyber-solution-grid > .services-cyber-solution-card:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: calc((100% - clamp(12px, 1.3vw, 18px)) / 2);
+  }
+
+  .services-page-cybersecurity .services-cyber-partner-grid > .services-logo-card:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: calc((100% - clamp(12px, 1.3vw, 18px)) / 2);
+  }
+
+  .services-page-cybersecurity .services-cyber-support-list {
+    grid-template-columns: max-content max-content;
+    width: max-content;
+    max-width: 100%;
+    margin-inline: auto;
+  }
+
+  .services-page-cybersecurity .services-cyber-support-list li {
+    white-space: nowrap;
+  }
+
+  .services-page-scanning .services-scan-deliverables-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-auto-rows: 1fr;
+  }
+
+  .services-page-scanning .services-scan-deliverables-grid .services-icon-strip-card {
+    grid-template-columns: 36px minmax(0, 1fr);
+    min-height: 104px;
+    padding: 14px 10px;
+    border: 0;
+  }
+
+  .services-page-scanning .services-scan-deliverables-grid .services-icon-strip-card:nth-child(3n + 1),
+  .services-page-scanning .services-scan-deliverables-grid .services-icon-strip-card:nth-child(3n + 2) {
+    border-inline-end: 1px solid rgba(var(--curious), 0.14);
+  }
+
+  .services-page-scanning .services-scan-deliverables-grid .services-icon-strip-card:nth-child(n + 4) {
+    border-top: 1px solid rgba(var(--curious), 0.14);
+  }
+
+  .services-page-scanning .services-scan-gpr-points {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0;
+  }
+
+  .services-page-scanning .services-scan-gpr-points .services-scan-gpr-point:nth-child(n) {
+    padding: 18px 14px;
+    border: 0;
+  }
+
+  .services-page-scanning .services-scan-gpr-points .services-scan-gpr-point:nth-child(odd) {
+    border-inline-end: 1px solid rgba(var(--curious), 0.16);
+  }
+
+  .services-page-scanning .services-scan-gpr-points .services-scan-gpr-point:nth-child(n + 3) {
+    border-top: 1px solid rgba(var(--curious), 0.16);
+  }
+
+  .services-page-hardware .services-hardware-amc-section {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr);
+    align-items: center;
+  }
+
+  .services-page-hardware .services-hardware-amc-copy {
+    display: contents;
+  }
+
+  .services-page-hardware .services-hardware-amc-copy > .site-heading-large {
+    grid-column: 1 / -1;
+    margin: 0;
+    text-align: center;
+  }
+
+  .services-page-hardware .services-hardware-amc-copy > p {
+    grid-column: 1;
+    margin: 0;
+    padding-inline-start: clamp(12px, 2vw, 20px);
+  }
+
+  .services-page-hardware .services-hardware-check-list {
+    grid-column: 2;
+    padding-inline-start: clamp(12px, 2vw, 20px);
+  }
+
+  .services-page-hardware .services-hardware-amc-card {
+    grid-column: 1 / -1;
+  }
+
+  .services-page-hardware .services-hardware-amc-card-content {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    width: 100%;
+  }
+
+  .services-page-hardware .services-hardware-amc-card-copy {
+    justify-content: flex-start;
+  }
+
+  .services-page-hardware .services-hardware-amc-card .btn-primary {
+    width: auto;
+    min-width: 190px;
+  }
+
+  .services-page .services-industries-grid,
+  .services-page .services-scan-application-grid,
+  .services-page-cybersecurity .services-cyber-industry-grid,
+  .services-page-hardware .services-scan-application-grid.services-hardware-supply-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .services-page-hardware .services-vr-benefit {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto;
+    justify-items: start;
+    gap: 10px;
+  }
+
+  .site-final-cta-actions {
+    display: flex;
+    width: auto;
+    flex-wrap: nowrap;
+    justify-content: center;
+  }
+
+  .hero .hero-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+    max-width: none;
+  }
+
+  .hero .hero-actions > :where(.btn-primary, .btn-ghost) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+  }
+}
+
+@media (min-width: 641px) and (max-width: 1050px) {
+  .footer-brand {
+    max-width: none;
+  }
+
+  .footer-logo {
+    width: min(100%, 320px);
+  }
+
+  .footer-bottom {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .footer-legal-links {
+    margin-inline-start: auto;
+  }
+}
+
+@media (min-width: 641px) and (max-width: 1180px) {
+  .services-page-hardware .services-vr-layout {
+    grid-template-areas:
+      "art copy"
+      "benefits benefits";
+  }
+
+  .services-page-hardware .services-vr-art {
+    grid-area: art;
+  }
+
+  .services-page-hardware .services-vr-copy {
+    grid-area: copy;
+  }
+
+  .services-page-hardware .services-vr-benefits {
+    grid-area: benefits;
+  }
+
+  .services-page-hardware .services-vr-copy > p {
+    text-align: justify;
+  }
+
+  .services-page-hardware .services-vr-benefit {
+    justify-items: center;
+    text-align: center;
+  }
+
+  .services-page-hardware .services-hardware-why-section .services-hardware-benefit-grid {
+    width: min(100%, 640px);
+    margin-inline: auto;
+  }
+
+  .services-page-cybersecurity .services-cyber-together-section {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .services-page-cybersecurity .services-cyber-together-section .services-hardware-why-copy {
+    align-items: center;
+    text-align: center;
+  }
+
+  .services-page-cybersecurity .services-cyber-together-section .site-heading-large {
+    font-size: clamp(28px, 5.1vw, 38px);
+    white-space: nowrap;
+  }
+
+  .services-page-cybersecurity .services-cyber-together-section .site-heading-large span {
+    display: inline;
+  }
+
+  .services-page-cybersecurity .services-cyber-together-section .site-heading-large span + span::before {
+    content: '\00a0';
+  }
+
+  .services-page-cybersecurity .services-cyber-together-section .services-hardware-benefit-grid {
+    width: min(100%, 640px);
+    margin-inline: auto;
+  }
+
+  .services-page-cybersecurity .services-cyber-ecosystem-section {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr);
+    grid-template-rows: auto auto auto;
+    align-items: center;
+    column-gap: clamp(28px, 5vw, 56px);
+    row-gap: clamp(14px, 2vw, 22px);
+  }
+
+  .services-page-cybersecurity .services-cyber-ecosystem-art {
+    grid-column: 1;
+    grid-row: 1 / 3;
+    width: 100%;
+    max-width: none;
+    align-self: center;
+  }
+
+  .services-page-cybersecurity .services-cyber-ecosystem-copy {
+    display: contents;
+  }
+
+  .services-page-cybersecurity .services-cyber-ecosystem-title {
+    grid-column: 2;
+    grid-row: 1;
+    margin: 0;
+  }
+
+  .services-page-cybersecurity .services-cyber-ecosystem-copy > p {
+    grid-column: 2;
+    grid-row: 2;
+    margin: 0;
+  }
+
+  .services-page-cybersecurity .services-cyber-check-list {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    margin-top: clamp(8px, 1.5vw, 16px);
+  }
+
+  .services-page-cybersecurity .services-cyber-support-section .services-hardware-amc-copy {
+    align-items: center;
+    text-align: center;
+  }
+
+  .services-page-cybersecurity .services-cyber-support-section .services-hardware-amc-copy > p {
+    width: max-content;
+    max-width: none;
+    margin-inline: auto;
+    white-space: nowrap;
+  }
+
+  .services-page-cybersecurity .services-cyber-support-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    width: min(100%, 640px);
+    max-width: 640px;
+    margin-inline: auto;
+    column-gap: clamp(16px, 2.5vw, 28px);
+  }
+
+  .services-page-cybersecurity .services-cyber-support-list li {
+    white-space: normal;
+    text-align: start;
+  }
+
+  .services-page-cybersecurity .services-cyber-support-card .services-hardware-amc-card-content {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    width: 100%;
+  }
+
+  .services-page-cybersecurity .services-cyber-support-card .services-hardware-amc-card-copy {
+    width: auto;
+    margin-inline: 0;
+    justify-content: flex-start;
+  }
+
+  .services-page-cybersecurity .services-cyber-support-card .btn-primary {
+    width: auto;
+    min-width: 190px;
+  }
+
+  .services-page-cybersecurity .services-cyber-final-cta {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: clamp(16px, 3vw, 28px);
+    text-align: start;
+  }
+
+  .services-page-cybersecurity .services-cyber-final-cta-icon {
+    grid-column: 1;
+    width: 64px;
+    height: 64px;
+  }
+
+  .services-page-cybersecurity .services-cyber-final-cta > div:not(.site-final-cta-actions) {
+    grid-column: 2;
+  }
+
+  .services-page-cybersecurity .services-cyber-final-cta .site-final-cta-actions {
+    grid-column: 3;
+    width: auto;
+    margin: 0;
+  }
+
+  .services-page-cybersecurity .services-cyber-final-cta .btn-primary {
+    width: auto;
+    min-width: 160px;
+  }
+
+  .services-page-cybersecurity .services-cyber-section-intro {
+    align-items: center;
+    text-align: center;
+  }
+
+  .services-page-cybersecurity .services-cyber-section-intro > p {
+    margin-inline: auto;
+    text-align: center;
+  }
+
+  .services-page-cybersecurity .services-cyber-ecosystem-copy > p {
+    text-align: justify;
+  }
+
+  .site-footer .footer-socials {
+    justify-content: flex-start;
+    width: auto;
+    gap: 16px;
+  }
+
+  .site-footer .footer-brand {
+    text-align: start;
+  }
+
+  .site-footer .footer-logo {
+    justify-content: flex-start;
+    margin-inline: 0;
+  }
+
+  .site-footer .footer-brand > p {
+    width: min(100%, 520px);
+    margin-inline: 0;
+    text-align: start;
+    text-align-last: auto;
+  }
+}
+
+/* Restore the pre-Astra desktop Bab Al Bahrain composition exactly: the WebGL
+   surface remains the full pinned scene and the copy overlays its established
+   right-hand measure. */
+@media (min-width: 960px) {
+  .archviz-section {
+    position: relative;
+    z-index: 1;
+    height: 420vh;
+    background: #0b1220;
+  }
+
+  .archviz-sticky {
+    position: sticky;
+    top: 0;
+    height: 100dvh;
+    overflow: hidden;
+    display: grid;
+    align-items: center;
+    padding: 0 var(--page-gutter);
+    background: #0b1220;
+  }
+
+  .archviz-content-frame { display: contents; }
+  .archviz-sticky::before { content: ''; position: absolute; inset: 0; background: transparent; pointer-events: none; z-index: 1; }
+
+  .archviz-canvas-wrap {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    height: auto;
+    /* Bring the point-cloud edge into the copy column without changing the
+       canvas size, scroll runway, or WebGL animation. */
+    transform: translateX(-28%);
+  }
+
+  .archviz-canvas { display: block; width: 100%; height: 100%; }
+
+  .archviz-copy {
+    position: relative;
+    z-index: 2;
+    justify-self: end;
+    width: min(640px, 100%);
+    padding-top: var(--nav-height);
+  }
+
+  .archviz-title { max-width: 640px; }
+  .archviz-feature-list { width: min(640px, 100%); margin: 1.5rem 0; gap: .8rem; }
+  .feature-list.archviz-feature-list li { display: flex; color: rgba(var(--white), .64); font-size: clamp(13px, .7vw, 14px); line-height: 1.55; }
+  .archviz-feature-list li strong { flex: 0 0 170px; margin-right: 12px; white-space: nowrap; }
+  .archviz-feature-list li span { flex: 1; min-width: 0; }
+  .archviz-copy .btn-scan { display: inline-flex; justify-content: center; margin-top: 0; }
+}
+
+/* Compact landscape tablets keep the pinned desktop scene but give the story
+   a narrower, calmer reading column. Stacking each detail below its label
+   prevents the second column from colliding with the illustration. */
+@media (min-width: 960px) and (max-width: 1180px) {
+  .services-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(3, auto);
+  }
+
+  .services-grid .svc-card.primary,
+  .services-grid .svc-card-ai {
+    grid-column: auto;
+  }
+
+  .clients-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .clients-grid .client-pill:last-child {
+    grid-column: 2;
+  }
+
+  .archviz-canvas-wrap {
+    transform: translateX(-33%);
+  }
+
+  .archviz-copy {
+    width: min(42%, 470px);
+  }
+
+  .archviz-title {
+    font-size: clamp(28px, 3vw, 36px);
+    line-height: 1.1;
+  }
+
+  .archviz-feature-list {
+    width: 100%;
+    margin: clamp(16px, 2dvh, 22px) 0;
+    gap: clamp(10px, 1.6dvh, 16px);
+  }
+
+  .feature-list.archviz-feature-list li {
+    display: block;
+    font-size: clamp(12px, 1.2vw, 14px);
+    line-height: 1.45;
+  }
+
+  .archviz-feature-list li strong {
+    display: block;
+    margin: 0 0 4px;
+    white-space: normal;
+  }
+
+  .archviz-feature-list li .archviz-description--full { display: block; }
+  .archviz-feature-list li .archviz-description--compact { display: none; }
+}
+
+/* Larger landscape tablets retain the compact model scale, but need the
+   full WebGL framing set farther left to keep the finished landmark clear of
+   the reading column. The iPad Mini range above remains unchanged. */
+@media (min-width: 1181px) and (max-width: 1599px) {
+  .archviz-canvas-wrap { transform: translateX(-30%); }
+}
+
+/* Keep the Bab Al Bahrain story on the same desktop frame as the header and
+   editorial sections. The scene itself remains full-bleed; this only aligns
+   its reading column on very wide viewports. */
+@media (min-width: 1600px) {
+  .archviz-sticky {
+    padding-inline: max(
+      var(--page-gutter),
+      calc((100vw - var(--desktop-content-max)) * 0.5)
+    );
+  }
+}
+
+/* Mirror the established desktop composition in Arabic without changing the
+   canvas, scroll runway, or scene animation. */
+@media (min-width: 960px) {
+  /* Keep a small clear gap between the physical-left Arabic copy and the
+     particle edge, without changing the pinned canvas or its animation. */
+  html[dir='rtl'] .archviz-canvas-wrap { transform: translateX(11%); }
+
+  /* In RTL, keep the Arabic story in the physical left half while the
+     illustration remains directly alongside it on the right. */
+  html[dir='rtl'] .archviz-copy { justify-self: end; }
+
+  html[dir='rtl'] .archviz-feature-list li strong {
+    margin-right: 0;
+    margin-left: 12px;
+  }
+}
+
+@media (min-width: 960px) and (max-width: 1180px) {
+  html[dir='rtl'] .archviz-canvas-wrap { transform: translateX(24%); }
+}
+
+@media (min-width: 641px) and (max-width: 959px) and (orientation: portrait) {
+  .hero .hero-actions {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Keep all six-card industry rows on the same card measure as IT Hardware,
+   with the unused seventh track split evenly at each side. */
+@media (min-width: 1181px) {
+  .services-page:not(.services-page-hardware) .services-scan-application-grid {
+    grid-template-columns: repeat(6, minmax(0, calc((100% - clamp(72px, 7.8vw, 108px)) / 7)));
+    justify-content: center;
+  }
+}
+
+@media (min-width: 901px) and (max-width: 1180px) {
+  .services-page:not(.services-page-hardware) .services-scan-application-grid {
+    grid-template-columns: repeat(3, minmax(0, calc((100% - clamp(36px, 3.9vw, 54px)) / 4)));
+    justify-content: center;
+  }
+}
+.about-metric-card-heading { flex-wrap: wrap; }
+.services-process-card { width: 100%; }
+@media (max-width: 1180px) {
+  .services-page.services-page-software .services-process-grid,
+  .services-page.services-page-scanning .services-process-grid {
+    width: max-content;
+    max-width: 100%;
+  }
+
+  .services-page.services-page-software .services-process-card,
+  .services-page.services-page-scanning .services-process-card {
+    width: max-content;
+    max-width: 100%;
+  }
+
+  .services-page .services-process-grid {
+    grid-template-columns: minmax(0, 1fr);
+    width: min(100%, 640px);
+    margin-inline: auto;
+    gap: 28px;
+  }
+  .services-page .services-process-card {
+    display: grid;
+    grid-template-columns: 56px minmax(0, 1fr);
+    align-items: center;
+    gap: 20px;
+    width: 100%;
+  }
+  .services-process-icon::before, .services-process-icon::after, .services-process-card:not(:last-child)::before, .services-process-card:not(:last-child)::after { display: none; }
+  .services-page .services-process-text { text-align: start; }
+  .services-page .services-process-text span { margin-top: 0; font-size: 13px; }
+  .services-page .services-process-text h3 { font-size: 15px; line-height: 1.4; }
+  .services-page .services-process-text p { font-size: 13px; line-height: 1.6; }
+}
+@media (min-width: 641px) and (max-width: 1180px) {
+  .services-page.services-page-scanning .services-process-grid {
+    width: min(100%, 400px);
+    margin-inline: auto;
+  }
+
+  .services-page.services-page-scanning .services-process-card {
+    grid-template-columns: 56px minmax(0, 1fr);
+    width: 100%;
+  }
+
+  .services-page.services-page-web-ai .services-process-grid {
+    width: min(100%, 400px);
+    margin-inline: auto;
+  }
+
+  .services-page.services-page-web-ai .services-process-card {
+    grid-template-columns: 56px minmax(0, 1fr);
+    width: 100%;
+  }
+
+  .services-page-scanning .services-scan-gpr-section {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr);
+    grid-template-rows: auto auto auto auto;
+    align-items: center;
+    column-gap: clamp(28px, 5vw, 56px);
+    row-gap: clamp(8px, 1.5vw, 16px);
+  }
+
+  .services-page-scanning .services-scan-gpr-art {
+    grid-column: 1;
+    grid-row: 1 / 4;
+    position: static;
+    display: block;
+    width: 100%;
+    flex: none;
+    align-self: center;
+  }
+
+  .services-page-scanning .services-scan-gpr-art img {
+    position: static;
+    inset: auto;
+    width: 100%;
+    max-width: none;
+    height: auto;
+    object-position: center;
+  }
+
+  .services-page-scanning .services-scan-gpr-copy {
+    display: contents;
+  }
+
+  .services-page-scanning .services-scan-gpr-copy > .site-heading-medium {
+    grid-column: 2;
+    grid-row: 1;
+    margin: 0;
+  }
+
+  .services-page-scanning .services-scan-gpr-copy > .services-scan-gpr-tagline {
+    grid-column: 2;
+    grid-row: 2;
+    margin: 0 !important;
+  }
+
+  .services-page-scanning .services-scan-gpr-copy > p:not(.services-scan-gpr-tagline) {
+    grid-column: 2;
+    grid-row: 3;
+    max-width: none;
+    margin: 0;
+    text-align: justify;
+  }
+
+  .services-page-scanning .services-scan-gpr-points {
+    grid-column: 1 / -1;
+    grid-row: 4;
+  }
+
+  .services-page-scanning .services-scan-gpr-point h3 {
+    display: block;
+    white-space: nowrap;
+  }
+
+  .services-page-scanning .services-scan-gpr-point h3 span {
+    display: inline;
+  }
+
+  .services-page-scanning .services-scan-gpr-point h3 span + span::before {
+    content: ' ';
+  }
+
+  .services-page-web-ai .services-webai-why-section {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr);
+    grid-template-rows: auto auto auto;
+    align-items: center;
+    column-gap: clamp(28px, 5vw, 56px);
+    row-gap: clamp(14px, 2vw, 22px);
+  }
+
+  .services-page-web-ai .services-webai-why-art {
+    grid-column: 1;
+    grid-row: 1 / 3;
+    position: static;
+    display: block;
+    order: initial;
+    width: 100%;
+    max-width: none;
+    aspect-ratio: auto;
+    flex: none;
+    align-self: center;
+  }
+
+  .services-page-web-ai .services-webai-why-art img {
+    position: static;
+    inset: auto;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+  }
+
+  .services-page-web-ai .services-webai-why-content {
+    display: contents;
+  }
+
+  .services-page-web-ai .services-webai-why-content > .site-heading-large {
+    grid-column: 2;
+    grid-row: 1;
+    margin: 0;
+  }
+
+  .services-page-web-ai .services-webai-why-content > p {
+    grid-column: 2;
+    grid-row: 2;
+    max-width: none;
+    margin: 0;
+    text-align: justify;
+  }
+
+  .services-page-web-ai .services-webai-benefit-grid {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0;
+  }
+
+  .services-page-web-ai .services-webai-benefit-grid::after {
+    display: none;
+  }
+
+  .services-page-web-ai .services-webai-benefit:nth-child(n) {
+    min-height: auto;
+    padding: 18px 14px;
+    border: 0;
+  }
+
+  .services-page-web-ai .services-webai-benefit:nth-child(odd) {
+    border-inline-end: 1px solid rgba(var(--curious), 0.16);
+  }
+
+  .services-page-web-ai .services-webai-benefit:nth-child(n + 3) {
+    border-top: 1px solid rgba(var(--curious), 0.16);
+  }
+
+  .services-page-scanning .services-scan-deliverables-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .services-page-scanning .services-scan-deliverables-grid .services-icon-strip-card {
+    grid-column: span 2;
+    border: 0;
+  }
+
+  .services-page-scanning .services-scan-deliverables-grid .services-icon-strip-card:nth-child(4) {
+    grid-column: 2 / span 2;
+  }
+
+  .services-page-scanning .services-scan-deliverables-grid .services-icon-strip-card:nth-child(5) {
+    grid-column: 4 / span 2;
+  }
+
+  /* Keep every product/service CTA in the same compact, horizontal tablet pattern. */
+  .site-final-cta.site-final-cta--with-image {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    justify-items: stretch;
+    gap: clamp(16px, 2.5vw, 28px);
+    text-align: start;
+  }
+
+  .site-final-cta.site-final-cta--with-image .site-final-cta-img,
+  .site-final-cta.site-final-cta--with-image .services-software-final-cta-icon,
+  .site-final-cta.site-final-cta--with-image .services-cyber-final-cta-icon {
+    width: 64px;
+    height: 64px;
+  }
+
+  .site-final-cta.site-final-cta--with-image .site-final-cta-actions {
+    width: auto;
+    margin: 0;
+    justify-content: flex-end;
+  }
+
+  .site-final-cta.site-final-cta--with-image > .btn-primary {
+    justify-self: end;
+  }
+
+  .services-page-web-ai .services-webai-final-cta {
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-rows: auto auto;
+  }
+
+  .services-page-web-ai .services-webai-final-cta > .site-final-cta-img {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .services-page-web-ai .services-webai-final-cta > div:not(.site-final-cta-actions) {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .services-page-web-ai .services-webai-final-cta .site-final-cta-actions {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+    justify-content: center;
+  }
+
+  .services-page-web-ai .services-webai-final-cta .site-final-cta-actions > a {
+    width: 100%;
+    min-width: 0;
+  }
+}
+@media (max-width: 560px) {
+  .services-page-software .services-final-cta .site-final-cta-title { font-size: 18px; }
+  .services-page-hardware .services-hardware-benefit-grid,
+  .services-page-cybersecurity .services-cyber-together-section .services-hardware-benefit-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .services-page .services-hardware-benefit:nth-child(n),
+  html[dir='rtl'] .services-page .services-hardware-benefit:nth-child(n) {
+    border-inline: 0;
+    border-top: 1px solid rgba(var(--curious), .15);
+    padding: 20px 0;
+  }
+  .services-page .services-hardware-benefit:nth-child(n) h3 {
+    min-height: 0; max-width: none; font-size: 15px;
+  }
+
+  .services-page-cybersecurity .services-cyber-together-section .services-hardware-benefit-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .services-page-cybersecurity .services-cyber-together-section .services-hardware-benefit:nth-child(n) {
+    padding: 14px 10px;
+    border: 0;
+  }
+
+  .services-page-cybersecurity .services-cyber-together-section .services-hardware-benefit:nth-child(odd) {
+    border-inline-end: 1px solid rgba(var(--curious), 0.15);
+  }
+
+  .services-page-cybersecurity .services-cyber-together-section .services-hardware-benefit:nth-child(n + 3) {
+    border-top: 1px solid rgba(var(--curious), 0.15);
+  }
+
+  .services-page-cybersecurity .services-cyber-together-section .services-hardware-benefit:nth-child(n) h3 {
+    min-height: 2.7em;
+    font-size: clamp(10px, 2.35vw, 12px);
+    line-height: 1.35;
+  }
+
+  .services-page-cybersecurity .services-cyber-together-section .services-hardware-benefit:nth-child(n) p {
+    font-size: clamp(9px, 2.1vw, 10.5px);
+    line-height: 1.45;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+
+/* The tablet About page reads as a single editorial composition: story copy
+   uses a clean text edge, while the values introduction and final card centre
+   within their available grid space. */
+@media (min-width: 641px) and (max-width: 1180px) {
+  .about-story-copy p {
+    text-align: justify;
+  }
+
+  .about-values-section > .about-section-label,
+  .about-values-intro,
+  .about-values-intro > div,
+  .about-values-intro p {
+    text-align: center;
+  }
+
+  .about-values-intro .about-title-rule {
+    margin-inline: auto;
+  }
+
+  .about-values-intro p {
+    margin-inline: auto;
+  }
+
+  .about-value-card:last-child {
+    border-inline-end: 0;
+  }
+}
+
+@media (min-width: 641px) and (max-width: 900px) {
+  .about-values-grid > .about-value-card:last-child {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: 50%;
+    border-inline-end: 0;
+  }
+}
+
+@media (min-width: 901px) and (max-width: 1180px) {
+  .about-values-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .about-value-card {
+    grid-column: span 2;
+    border: 0;
+  }
+
+  .about-value-card:nth-child(4) {
+    grid-column: 2 / span 2;
+  }
+
+  .about-value-card:nth-child(5) {
+    grid-column: 4 / span 2;
+  }
+
+  .about-value-card:nth-child(1),
+  .about-value-card:nth-child(2),
+  .about-value-card:nth-child(4) {
+    border-inline-end: 1px solid rgba(var(--curious), 0.16);
+  }
+}
+
+/* The scanning hero needs a wider reading column to keep its compact slogan
+   and Arabic title intact beside the visual. */
+@media (min-width: 901px) {
+  .services-page-scanning .services-scan-hero-grid {
+    grid-template-columns: minmax(0, 1.08fr) minmax(360px, 0.92fr);
+  }
+
+  .services-page-scanning .services-tagline {
+    font-size: clamp(22px, 2.4vw, 34px);
+    white-space: nowrap;
+  }
+
+  html[dir='rtl'] .services-page-scanning .services-hero-copy .services-title {
+    font-size: clamp(32px, 3.35vw, 46px);
+    letter-spacing: 0;
+    white-space: nowrap;
+  }
+}
+
+/* Partner-only hero descriptions may use the full readable measure on every
+   viewport, while still shrinking cleanly with their containing column. */
+.adobe-page .adobe-hero-copy > .services-intro {
+  width: min(100%, 65ch);
+  max-width: 65ch;
+}
+
+/* Keep the informational-page hero taglines on the same light-mode accent
+   used throughout the product, service, and partner hero treatments. */
+html[data-theme='light'] :is(.about-page, .contact-page) .site-page-tagline {
+  color: rgb(var(--curious));
+}
+
+/* Portrait tablets have enough room for the brand, but not for the complete
+   desktop navigation. Use the established collapsible navigation treatment
+   before the links begin to wrap or compress. */
+@media (min-width: 901px) and (max-width: 1180px) {
+  :root { --nav-height: 66px; }
+
+  nav {
+    min-height: var(--nav-height);
+    height: var(--nav-height);
+    gap: 12px;
+    padding-inline: clamp(14px, 5vw, 24px);
+  }
+
+  .nav-logo { flex: 1 1 auto; min-width: 0; justify-content: flex-start; }
+  .nav-logo a { display: flex; min-width: 0; }
+  .nav-logo-img {
+    width: auto;
+    max-width: min(245px, calc(100vw - 82px));
+    height: clamp(28px, 8vw, 34px);
+  }
+
+  .nav-actions { display: flex; flex: 0 0 auto; gap: 0; margin-left: auto; }
+  .nav-menu-toggle { display: flex; flex: 0 0 auto; }
+
+  .nav-links {
+    position: fixed;
+    inset: var(--nav-height) 0 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 100%;
+    height: calc(100dvh - var(--nav-height));
+    min-height: calc(100dvh - var(--nav-height));
+    gap: clamp(0.75rem, 2.4dvh, 1.35rem);
+    transform: translateX(100%);
+    margin: 0;
+    padding: clamp(1rem, 3dvh, 1.75rem) clamp(14px, 5vw, 24px);
+    background: rgb(5, 13, 37);
+    overflow-y: auto;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.2s, transform 0.2s;
+    z-index: 101;
+  }
+
+  .nav-links > li { flex: 0 0 auto; width: 100%; height: auto; }
+  .nav-links::before, .nav-links a.is-active:not(.nav-cta)::after { display: none; }
+  .nav-links.is-open { opacity: 1; visibility: visible; pointer-events: auto; transform: translateX(0); }
+
+  .nav-links a {
+    width: 100%;
+    min-height: 52px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 16px;
+    font-size: 16px;
+    text-align: center;
+  }
+
+  .nav-dropdown {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    align-items: stretch;
+    justify-content: center;
+    border-block: 1px solid transparent;
+    background: transparent;
+    transition: border-color 0.2s ease;
+  }
+  .nav-dropdown.is-open { border-color: rgba(var(--curious), 0.24); }
+  .nav-dropdown-trigger {
+    position: relative;
+    width: 100%;
+    min-height: 52px;
+    justify-content: center;
+    gap: 0.45rem;
+    padding: 0 16px;
+    font-size: 16px;
+  }
+  .nav-dropdown-content { position: relative; display: block; }
+  .nav-dropdown-caret { position: absolute; top: 50%; left: calc(100% + 0.45rem); transform: translateY(-2px); }
+  .nav-dropdown-menu {
+    position: static;
+    display: grid;
+    width: 100%;
+    min-width: 0;
+    max-height: 0;
+    gap: 0.3rem;
+    overflow: hidden;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+    opacity: 0;
+    pointer-events: none;
+    transform: none;
+    transition: max-height 0.24s ease, opacity 0.2s ease, padding 0.2s ease;
+  }
+  .nav-dropdown:hover .nav-dropdown-menu,
+  .nav-dropdown:focus-within .nav-dropdown-menu { transform: none; }
+  .nav-dropdown:not(.is-open):hover .nav-dropdown-menu,
+  .nav-dropdown:not(.is-open):focus-within .nav-dropdown-menu {
+    max-height: 0;
+    padding: 0;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .nav-dropdown.is-open .nav-dropdown-menu {
+    max-height: 520px;
+    padding: 0.25rem 0 0.6rem;
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .nav-dropdown.is-open .nav-dropdown-caret { transform: translateY(-2px) rotate(180deg); }
+  .nav-dropdown-menu::before { display: none; }
+  .nav-dropdown-menu a {
+    min-height: 42px;
+    padding: 0.6rem 1rem;
+    border-radius: 0;
+    font-size: 14px;
+    justify-content: center;
+    line-height: 1.25;
+    text-align: center !important;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .nav-cta { padding: 0 14px; font-size: 16px !important; font-weight: 500 !important; }
+  .nav-lang-toggle { display: inline-flex; align-items: center; justify-content: center; width: 100%; min-height: 52px; margin: 0; padding: 0; font-size: 16px; background: transparent; }
+  .nav-lang-item { margin-top: 0; padding-top: 0.35rem; border-top: 1px solid rgba(var(--curious), 0.18); }
+  .nav-preferences-item { display: flex; flex-direction: row; align-items: center; justify-content: center; gap: 14px; }
+  .nav-preferences-item .nav-lang-toggle { flex: 0 0 56px; width: 56px; height: 56px; min-height: 56px; font-size: 20px; line-height: 1; }
+  .nav-preferences-item .nav-lang-toggle.is-arabic { margin-bottom: 0; font-size: 24px; }
+  .nav-preferences-item .theme-toggle { flex: 0 0 56px; width: 56px; height: 56px; border-radius: 6px; }
+  .nav-preferences-item .theme-toggle svg { width: 23px; height: 23px; }
+
+  html[dir='rtl'] .nav-links { margin-right: 0; transform: translateX(-100%); }
+  html[dir='rtl'] .nav-links.is-open { transform: translateX(0); }
+}
+
+/* Portrait tablets retain six industry cards as a balanced 3 × 2 banner.
+   The AMC card uses the same single-row action treatment across the complete
+   portrait-tablet range. */
+@media (min-width: 641px) and (max-width: 1180px) and (orientation: portrait) {
+  .services-page-cybersecurity .services-hero-copy > .services-title {
+    width: min(100%, 14ch);
+    margin-inline: auto;
+    text-align: center;
+  }
+
+  /* Product and service hero titles stay as one composed line throughout the
+     portrait-tablet range, including the previously constrained cyber title. */
+  .services-page .services-hero-copy > .services-title {
+    width: 100%;
+    max-width: none;
+    margin-inline: auto;
+    font-size: clamp(22px, 3.8vw, 42px);
+    white-space: nowrap;
+    overflow-wrap: normal;
+    word-break: normal;
+  }
+
+  .services-page-cybersecurity .services-cyber-together-section .services-hardware-why-copy {
+    margin-inline: auto;
+    text-align: center;
+  }
+
+  .services-page-cybersecurity .services-cyber-together-section .services-hardware-why-copy > :is(.site-heading-large, p) {
+    text-align: center;
+  }
+
+  .services-page .services-trust-row {
+    display: grid;
+    width: min(100%, 760px);
+    margin-inline: auto;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px 20px;
+    align-items: stretch;
+  }
+
+  .services-page .services-trust-item {
+    flex: 0 1 calc((100% - 40px) / 3);
+    min-width: 0;
+    justify-content: flex-start;
+    text-align: left;
+  }
+
+  .services-page .services-trust-item:nth-child(n) { grid-column: auto; }
+
+  /* Center the hero as a composition, while each proof item keeps its
+     editorial start edge. The breadcrumb deliberately remains navigation. */
+  .services-page .services-hero-grid,
+  .services-page .services-hero-copy,
+  .services-page .services-hero-art,
+  .services-page .services-hero-actions-row,
+  .services-page .services-actions {
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .services-page .services-hero-copy {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .services-page .services-hero-copy > :is(.services-title, .services-tagline, .services-intro),
+  .services-page .services-hero-copy > :is(.adobe-logo-title, .autodesk-logo-title) {
+    margin-inline: auto;
+    text-align: center;
+  }
+
+  .services-page .services-trust-item {
+    align-items: center;
+    justify-content: flex-start;
+    text-align: start;
+  }
+
+  .services-page-cybersecurity .services-cyber-solution-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .services-page-cybersecurity .services-cyber-solution-card:nth-child(-n + 3) { grid-column: span 2; }
+  .services-page-cybersecurity .services-cyber-solution-card:nth-child(4) { grid-column: 2 / span 2; }
+  .services-page-cybersecurity .services-cyber-solution-card:nth-child(5) { grid-column: 4 / span 2; }
+
+  .services-page-cybersecurity .services-cyber-partner-grid {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+  }
+
+  .services-page-cybersecurity .services-cyber-partner-grid > .services-logo-card {
+    grid-column: span 2;
+  }
+
+  .services-page-cybersecurity .services-cyber-partner-grid > .services-logo-card:nth-child(5) {
+    grid-column: 2 / span 2;
+  }
+
+  .services-page-cybersecurity .services-cyber-partner-grid > .services-logo-card:nth-child(6) {
+    grid-column: 4 / span 2;
+  }
+
+  .services-page-cybersecurity .services-cyber-partner-grid > .services-logo-card:last-child:nth-child(odd) {
+    grid-column: 6 / span 2;
+    justify-self: stretch;
+    width: auto;
+  }
+
+  .services-page-web-ai .services-webai-stack-grid {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+  }
+
+  .services-page-web-ai .services-webai-stack-grid > .services-webai-stack-card {
+    grid-column: span 2;
+  }
+
+  .services-page-cybersecurity .services-cyber-priority-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .services-page .services-industries-grid,
+  .services-page .services-scan-application-grid,
+  .services-page-cybersecurity .services-cyber-industry-grid,
+  .services-page-hardware .services-scan-application-grid.services-hardware-supply-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .services-page-hardware .services-hardware-amc-section {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr);
+    align-items: center;
+  }
+
+  .services-page-hardware .services-hardware-amc-copy { display: contents; }
+  .services-page-hardware .services-hardware-amc-copy > .site-heading-large {
+    grid-column: 1 / -1;
+    margin: 0;
+    text-align: center;
+  }
+  .services-page-hardware .services-hardware-amc-copy > p {
+    grid-column: 1;
+    margin: 0;
+    padding-inline-start: clamp(12px, 2vw, 20px);
+  }
+  .services-page-hardware .services-hardware-check-list {
+    grid-column: 2;
+    padding-inline-start: clamp(12px, 2vw, 20px);
+  }
+  .services-page-hardware .services-hardware-amc-card { grid-column: 1 / -1; }
+  .services-page-hardware .services-hardware-amc-card-content {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    width: 100%;
+  }
+  .services-page-hardware .services-hardware-amc-card-copy {
+    display: grid;
+    grid-template-columns: 40px minmax(0, 1fr);
+    align-items: center;
+    justify-content: flex-start;
+    gap: 10px;
+    width: 100%;
+  }
+  .services-page-hardware .services-hardware-amc-card-image {
+    flex-basis: 40px;
+    width: 40px;
+    height: 40px;
+  }
+  .services-page-hardware .services-hardware-amc-card strong {
+    display: block;
+    width: auto;
+    min-width: 0;
+    max-width: 100%;
+    white-space: normal;
+  }
+  .services-page-hardware .services-hardware-amc-card .btn-primary {
+    width: auto;
+    min-width: 190px;
+  }
+
+  /* Keep the integrated-security illustration separate from the copy on
+     portrait tablets, so the editorial text can use the complete measure. */
+  .services-page-cybersecurity .services-cyber-ecosystem-section {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto auto auto;
+    align-items: start;
+  }
+
+  .services-page-cybersecurity .services-cyber-ecosystem-art {
+    grid-column: 1;
+    grid-row: 1;
+    width: min(100%, 440px);
+    aspect-ratio: 1015 / 824;
+    justify-self: center;
+    align-self: start;
+  }
+
+  .services-page-cybersecurity .services-cyber-ecosystem-title {
+    grid-column: 1;
+    grid-row: 2;
+    width: 100%;
+    margin: 0;
+    text-align: start;
+  }
+
+  .services-page-cybersecurity .services-cyber-ecosystem-copy > p {
+    grid-column: 1;
+    grid-row: 3;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    text-align: start;
+  }
+
+  .services-page-cybersecurity .services-cyber-check-list {
+    grid-column: 1;
+    grid-row: 4;
+  }
+
+  /* Maintenance support reads as a clear three-row stack on portrait tablets:
+     copy, its six-point support grid, then the assessment action. */
+  .services-page-cybersecurity .services-cyber-support-section {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto auto;
+    justify-items: stretch;
+  }
+
+  .services-page-cybersecurity .services-cyber-support-section .services-hardware-amc-copy {
+    grid-column: 1;
+    grid-row: 1;
+    align-items: center;
+    text-align: center;
+  }
+
+  .services-page-cybersecurity .services-cyber-support-section .services-hardware-amc-copy > .site-heading-large {
+    width: 100%;
+    margin: 0;
+    font-size: clamp(22px, 3.3vw, 28px);
+    text-align: center;
+    white-space: nowrap;
+  }
+
+  .services-page-cybersecurity .services-cyber-support-section .services-hardware-amc-copy > p {
+    width: 100%;
+    max-width: none;
+    margin-inline: auto;
+    text-align: center;
+    white-space: normal;
+  }
+
+  .services-page-cybersecurity .services-cyber-support-list {
+    grid-column: 1;
+    grid-row: 2;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    width: min(100%, 640px);
+    max-width: 640px;
+    margin-inline: auto;
+  }
+
+  .services-page-cybersecurity .services-cyber-support-card {
+    grid-column: 1;
+    grid-row: 3;
+  }
+
+  .services-page-scanning .services-scan-data-copy > :is(.site-heading-medium, p) {
+    text-align: center;
+  }
+
+  .services-page-scanning .services-scan-data-copy > p {
+    margin-inline: auto;
+  }
+
+  .services-page-scanning .services-scan-gpr-points .services-scan-gpr-point:first-child {
+    padding-inline-start: clamp(14px, 1.6vw, 22px);
+  }
+
+  .services-page-scanning .services-scan-gpr-points .services-scan-gpr-point {
+    gap: 4px;
+  }
+
+  .services-page-scanning .services-scan-gpr-points .services-scan-gpr-point:nth-child(-n + 2) {
+    padding-block-end: calc(clamp(14px, 1.6vw, 22px) + 8px);
+  }
+
+  .adobe-page .services-breadcrumb,
+  .adobe-page .adobe-hero-grid,
+  .adobe-page .adobe-hero-copy {
+    text-align: center;
+  }
+
+  .adobe-page .adobe-hero-grid {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+  }
+
+  .adobe-page .services-breadcrumb,
+  .adobe-page .adobe-hero-grid,
+  .adobe-page .adobe-hero-copy,
+  .adobe-page .adobe-hero-art,
+  .adobe-page .services-hero-actions-row,
+  .adobe-page .services-actions {
+    justify-content: center;
+  }
+
+  .adobe-page .adobe-hero-copy {
+    align-items: center;
+    width: 100%;
+  }
+
+  .adobe-page :is(.adobe-logo-title, .autodesk-logo-title),
+  .adobe-page .adobe-hero-copy > :is(.services-tagline, .services-intro) {
+    margin-inline: auto;
+    text-align: center;
+  }
+
+  .adobe-page .adobe-hero-art {
+    order: -1;
+    justify-self: center;
+  }
+
+  /* Breadcrumbs remain navigation, not part of the centered hero message. */
+  .services-page .services-breadcrumb {
+    margin-inline: 0;
+    justify-content: flex-start;
+    text-align: left;
+  }
+
+  .about-page .about-team-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .about-values-section > .about-section-label,
+  .about-values-intro p {
+    margin-inline: 0;
+    text-align: left;
+  }
+
+  .about-values-intro .about-title-rule {
+    margin-inline: 0;
+  }
+
+  .about-values-intro p {
+    width: 100%;
+    max-width: none;
+  }
+
+  .about-page .about-final-cta {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    justify-items: stretch;
+    gap: clamp(14px, 2.4vw, 24px);
+    text-align: start;
+  }
+
+  .about-page .about-final-cta-img {
+    grid-column: 1;
+    width: clamp(56px, 7vw, 76px);
+  }
+
+  .about-page .about-final-cta > div {
+    grid-column: 2;
+    text-align: start;
+  }
+
+  .about-page .about-final-cta .btn-primary {
+    grid-column: 3;
+    justify-self: end;
+    width: auto;
+    min-width: 172px;
+    white-space: nowrap;
+  }
+
+  /* Portrait tablets use the same visual reading order as mobile. The pinned
+     scene and its scroll-driven animation are unchanged; only its layout cell
+     moves above the existing story copy. */
+  .archviz-sticky {
+    align-items: stretch;
+    padding-block: clamp(12px, 2dvh, 20px);
+  }
+
+  .archviz-content-frame {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(210px, 34dvh) minmax(0, 1fr);
+    align-items: stretch;
+    width: min(100%, 1440px);
+    height: 100%;
+    margin-inline: auto;
+    gap: clamp(14px, 2dvh, 20px);
+  }
+
+  .archviz-canvas-wrap {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    transform: none;
+  }
+
+  .archviz-copy {
+    align-self: start;
+    justify-self: stretch;
+    width: 100%;
+    padding-top: 0;
+  }
+}
+
+/* Larger portrait tablets have enough canvas and copy measure to give the
+   landmark a stronger presence while retaining the existing pinned sequence. */
+@media (min-width: 820px) and (max-width: 1180px) and (min-height: 1024px) and (orientation: portrait) {
+  .archviz-canvas {
+    transform: none;
+  }
+
+  .archviz-content-frame {
+    grid-template-rows: minmax(700px, 94dvh) minmax(0, 1fr);
+  }
+
+  .archviz-canvas-wrap {
+    width: 118%;
+    margin-inline-start: -30%;
+    justify-self: start;
+    transform: translateY(-16dvh);
+  }
+
+  .archviz-copy {
+    transform: translateY(clamp(-430px, -35dvh, -320px));
+  }
+
+  .feature-list.archviz-feature-list {
+    gap: clamp(10px, 1.2dvh, 14px);
+  }
+
+  .feature-list.archviz-feature-list li {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    font-size: clamp(11px, 1.15vw, 13px);
+    line-height: 1.35;
+    white-space: nowrap;
+  }
+
+  .feature-list.archviz-feature-list li::before {
+    display: block;
+    flex: 0 0 5px;
+    align-self: flex-start;
+    margin-top: 0.48em;
+    background: rgb(var(--curious));
+  }
+
+  .archviz-feature-list li strong,
+  .archviz-feature-list li span {
+    flex: 0 0 auto;
+    min-width: 0;
+    white-space: nowrap;
+  }
+
+  .archviz-feature-list li span { grid-column: auto; }
+}
+
+/* Landscape tablets need the same complete two-by-four technology grid as
+   laptops and desktops, rather than inheriting the phone-sized two columns. */
+@media (min-width: 641px) and (max-width: 900px) and (orientation: landscape) {
+  .services-page-web-ai .services-webai-stack-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* Keep the Digital & AI CTA compact on portrait tablets: the illustration and
+   message remain a single row while its two actions form a clear side column. */
+@media (min-width: 641px) and (max-width: 1180px) and (orientation: portrait) {
+  .services-page-web-ai .services-webai-final-cta {
+    grid-template-columns: auto minmax(0, 1fr) minmax(180px, 0.68fr);
+    grid-template-rows: auto;
+  }
+
+  .services-page-web-ai .services-webai-final-cta > .site-final-cta-img {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .services-page-web-ai .services-webai-final-cta > div:not(.site-final-cta-actions) {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .services-page-web-ai .services-webai-final-cta .site-final-cta-actions {
+    grid-column: 3;
+    grid-row: 1;
+    display: grid;
+    grid-template-columns: 1fr;
+    width: 100%;
+    gap: 10px;
+    align-self: center;
+  }
+
+  .services-page-web-ai .services-webai-final-cta .site-final-cta-actions > a {
+    width: 100%;
+    min-width: 0;
+    justify-content: center;
+    text-align: center;
+  }
+}
+
+/* Mobile product, service, and partner heroes keep their message as one
+   centered composition while their breadcrumb remains independent navigation. */
+@media (max-width: 640px) {
+  .services-page .services-hero-copy {
+    text-align: center;
+  }
+
+  .services-page .services-hero-copy > :is(.services-title, .services-tagline, .services-intro) {
+    margin-inline: auto;
+    text-align: center;
+  }
+
+  .services-page .services-hero-copy > .services-intro {
+    width: min(100%, 65ch);
+  }
+
+  /* Partner title artwork, taglines, and descriptions form one centered
+     mobile composition; the breadcrumb remains intentionally start-aligned. */
+  .adobe-page .adobe-hero-copy > :is(
+    .adobe-logo-title,
+    .autodesk-logo-title,
+    .services-tagline,
+    .services-intro
+  ) {
+    margin-inline: auto;
+    text-align: center;
+  }
+
+  .adobe-page .services-section .site-heading-small {
+    text-align: center;
+  }
+
+  /* The scanning process must use one shared content rail; shrink-wrapping
+     individual steps makes shorter rows appear to drift horizontally. */
+  .services-page.services-page-scanning .services-process-grid {
+    width: 100%;
+    max-width: none;
+    justify-items: stretch;
+  }
+
+  .services-page.services-page-scanning .services-process-card {
+    grid-template-columns: 56px minmax(0, 1fr);
+    width: 100%;
+    justify-self: stretch;
+  }
+
+  /* Preserve the two-card rhythm, then center the final technology card
+     instead of leaving it stranded against the start edge. */
+  .services-page-web-ai .services-webai-stack-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .services-page-web-ai .services-webai-stack-grid > .services-webai-stack-card {
+    grid-column: span 2;
+  }
+
+  .services-page-web-ai .services-webai-stack-grid > .services-webai-stack-card:last-child:nth-child(odd) {
+    grid-column: 2 / span 2;
+  }
+
+  /* The Digital & AI line illustration needs a slightly lower optical center
+     within the mobile hero rail without shifting the copy or action layout. */
+  .services-page-web-ai .services-webai-hero-art img {
+    transform: translateY(18px);
+  }
+}
+
+/* Chrome Android's "Desktop site" fits its approximately 980px layout canvas
+   into a phone-width screen. That canvas enters the compact-tablet menu range,
+   so compensate only for phone-sized coarse-pointer devices in that range.
+   This keeps the menu's rendered type and touch targets equivalent to the
+   standard phone navigation without changing actual tablet or desktop layouts. */
+@media (min-width: 901px) and (max-width: 1180px) {
+  html.android-desktop-phone {
+    --nav-height: 156px;
+  }
+
+  html.android-desktop-phone nav {
+    gap: 28px;
+    padding-inline: 34px;
+  }
+
+  html.android-desktop-phone .nav-logo-img {
+    max-width: min(585px, calc(100vw - 198px));
+    height: 80px;
+  }
+
+  html.android-desktop-phone .nav-menu-toggle {
+    width: 104px;
+    height: 104px;
+  }
+
+  html.android-desktop-phone .nav-menu-toggle svg {
+    width: 64px;
+    height: 64px;
+  }
+
+  html.android-desktop-phone .nav-links {
+    gap: 28px;
+    padding: 38px 34px;
+  }
+
+  html.android-desktop-phone .nav-links a,
+  html.android-desktop-phone .nav-dropdown-trigger {
+    min-height: 125px;
+    padding-inline: 38px;
+    font-size: 38px;
+  }
+
+  /* .nav-cta sets its compact-menu font size with !important. Restore the
+     same desktop-mode phone scale so Contact Us is not left visually tiny. */
+  html.android-desktop-phone .nav-links .nav-cta {
+    min-height: 125px;
+    padding-inline: 38px;
+    font-size: 38px !important;
+  }
+
+  html.android-desktop-phone .nav-dropdown-menu {
+    gap: 9px;
+  }
+
+  html.android-desktop-phone .nav-dropdown-menu a {
+    min-height: 100px;
+    padding: 20px 38px;
+    font-size: 34px;
+  }
+
+  html.android-desktop-phone .nav-dropdown-caret {
+    border-left-width: 9px;
+    border-right-width: 9px;
+    border-top-width: 11px;
+  }
+
+  html.android-desktop-phone .nav-preferences-item {
+    gap: 34px;
+  }
+
+  html.android-desktop-phone .nav-preferences-item .nav-lang-toggle,
+  html.android-desktop-phone .nav-preferences-item .theme-toggle {
+    flex-basis: 136px;
+    width: 136px;
+    height: 136px;
+    min-height: 136px;
+    font-size: 48px;
+  }
+
+  html.android-desktop-phone .nav-preferences-item .theme-toggle svg {
+    width: 55px;
+    height: 55px;
   }
 }

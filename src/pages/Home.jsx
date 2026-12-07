@@ -9,19 +9,19 @@ import Footer from '../components/Footer.jsx';
 import { useLanguage } from '../i18n/LanguageContext.jsx';
 import '../../app.css';
 
-import partnerAutodesk from '../../imgs/home/partners/autodesk.png';
-import partnerBentley from '../../imgs/home/partners/bentley.svg';
-import partnerAdobe from '../../imgs/home/partners/adobe.png';
-import partnerMicrosoft from '../../imgs/home/partners/microsoft.png';
-import partnerPrimavera from '../../imgs/home/partners/oracle-primavera.png';
-import partnerSketchup from '../../imgs/home/partners/sketchup.webp';
-import partnerLumion from '../../imgs/home/partners/lumion.png';
-import partnerTerrasolid from '../../imgs/home/partners/terrasolid.png';
-import partnerEset from '../../imgs/home/partners/eset.png';
-import partnerVeeam from '../../imgs/home/partners/veeam.png';
-import partnerLenovo from '../../imgs/home/partners/lenovo.png';
-import partnerHp from '../../imgs/home/partners/hp.png';
-import partnerFortinet from '../../imgs/home/partners/fortinet.png';
+import partnerAutodesk from '../../imgs/products/aec-softwares/autodesk.svg';
+import partnerBentley from '../../imgs/products/aec-softwares/bentley.svg';
+import partnerAdobe from '../../imgs/products/adobe.png';
+import partnerMicrosoft from '../../imgs/products/microsoft.png';
+import partnerPrimavera from '../../imgs/products/aec-softwares/oracle-primavera.png';
+import partnerSketchup from '../../imgs/products/aec-softwares/sketchup.png';
+import partnerLumion from '../../imgs/products/aec-softwares/lumion.png';
+import partnerTerrasolid from '../../imgs/products/aec-softwares/Terrasolid-banner.png';
+import partnerEset from '../../imgs/products/cybersecurity/eset.png';
+import partnerVeeam from '../../imgs/products/cybersecurity/veeam.png';
+import partnerLenovo from '../../imgs/products/hardware/lenovo.png';
+import partnerHp from '../../imgs/products/hardware/hp.png';
+import partnerFortinet from '../../imgs/products/cybersecurity/fortinet.png';
 
 import serviceAecSoftware from '../../imgs/home/services/svg/inline-export/color/aec-software.svg';
 import serviceLaserScanning from '../../imgs/home/services/svg/inline-export/color/3d-laser-scanning.svg';
@@ -49,7 +49,8 @@ import technologyAdobe from '../../imgs/home/partners/grid/software/adobe.png';
 import technologyOracle from '../../imgs/home/partners/grid/software/oracle.png';
 import technologySketchup from '../../imgs/home/partners/grid/software/sketchup-dark.png';
 import technologySketchupLight from '../../imgs/home/partners/grid/software/sketchup-light.png';
-import technologyVray from '../../imgs/home/partners/grid/software/vray.png';
+import technologyVray from '../../imgs/home/partners/grid/software/vray-dark.png';
+import technologyVrayLight from '../../imgs/home/partners/grid/software/vray-light.png';
 import technologyTerrasolid from '../../imgs/home/partners/grid/software/terrasolid-dark.png';
 import technologyTerrasolidLight from '../../imgs/home/partners/grid/software/terrasolid-light.png';
 import technologyLumion from '../../imgs/home/partners/grid/software/lumion-dark.png';
@@ -100,7 +101,7 @@ import technologyNginx from '../../imgs/home/partners/grid/digital/nginx.png';
 
 const ArchitecturalScanSection = lazy(() => import('../components/ui/architectural-scan-section.jsx'));
 
-function useInViewOnce(threshold = 0.3) {
+function useInViewOnce() {
   const ref = useRef(null);
   const [isVisible, setIsVisible] = useState(false);
 
@@ -115,13 +116,14 @@ function useInViewOnce(threshold = 0.3) {
           observer.disconnect();
         }
       },
-      { threshold },
+      // A fraction of a tall section may never fit in a short viewport.
+      { threshold: 0, rootMargin: '0px 0px -48px 0px' },
     );
 
     observer.observe(element);
 
     return () => observer.disconnect();
-  }, [threshold]);
+  }, []);
 
   return [ref, isVisible];
 }
@@ -162,6 +164,7 @@ function Hero({ showHeroRest, onTitleComplete }) {
                   <Typewriter
                     text={'نصنع\nالمستقبل الرقمي\nللبحرين والخليج'}
                     speed={20}
+                    cursor=""
                     onComplete={onTitleComplete}
                     renderText={(displayText, cursor) => {
                       const [lineOne = '', lineTwo = '', lineThree = ''] = displayText.split('\n');
@@ -193,6 +196,7 @@ function Hero({ showHeroRest, onTitleComplete }) {
                   <Typewriter
                     text={'Engineering the\nDigital Future\nof Bahrain & the Gulf'}
                     speed={20}
+                    cursor=""
                     onComplete={onTitleComplete}
                     renderText={(displayText, cursor) => {
                       const [lineOne = '', lineTwo = '', lineThree = ''] = displayText.split('\n');
@@ -204,7 +208,7 @@ function Hero({ showHeroRest, onTitleComplete }) {
                         <>
                           <span className="line-intro">{lineOne}{activeLine === 1 && cursor}</span><br />
                           <span className="line-accent">{lineTwo}{activeLine === 2 && cursor}</span><br />
-                          <span className="line-dim">{lineThree}{activeLine === 3 && cursor}</span>
+                          <span className="line-dim">{lineThree.replaceAll(' ', '\u00A0')}{activeLine === 3 && cursor}</span>
                         </>
                       );
                     }}
@@ -288,7 +292,7 @@ function Services() {
           observer.disconnect();
         }
       },
-      { threshold: 0.3 },
+      { threshold: 0, rootMargin: '0px 0px -48px 0px' },
     );
 
     observer.observe(section);
@@ -378,7 +382,7 @@ function Services() {
         <div className={showServicesTitle ? 'services-grid services-grid-sequence is-visible' : 'services-grid services-grid-sequence'}>
       
           {/* ====== AEC Software ====== */}
-          <a className="svc-card primary" href="/products/software-licensing">
+          <a className="svc-card primary" href="/software-licensing">
             <span className="svc-tag tag-core">Core Business</span>
             <div className="svc-heading">
               <div className="svc-icon icon-blue">
@@ -404,7 +408,7 @@ function Services() {
           </a>
       
           {/* ====== 3D Laser Scanning ====== */}
-          <a className="svc-card highlight laser" href="/services/3d-laser-scanning">
+          <a className="svc-card highlight laser" href="/laser-scanning">
             <span className="svc-tag tag-new">New Service</span>
             <div className="svc-heading">
               <div className="svc-icon icon-coral">
@@ -422,7 +426,7 @@ function Services() {
           </a>
       
           {/* ====== GPR ====== */}
-          <a className="svc-card highlight gpr" href="/services/3d-laser-scanning#gpr">
+          <a className="svc-card highlight gpr" href="/laser-scanning#gpr">
             <span className="svc-tag tag-new">New Service</span>
             <div className="svc-heading">
               <div className="svc-icon icon-coral">
@@ -452,7 +456,7 @@ function Services() {
           </a>
       
           {/* ====== IT & Hardware ====== */}
-          <a className="svc-card" href="/products/it-hardware">
+          <a className="svc-card" href="/it-hardware">
             <span className="svc-tag tag-grow">Growing</span>
             <div className="svc-heading">
               <div className="svc-icon icon-blue">
@@ -470,7 +474,7 @@ function Services() {
           </a>
       
           {/* ====== Cybersecurity ====== */}
-          <a className="svc-card cyber" href="/products/cybersecurity-surveillance">
+          <a className="svc-card cyber" href="/cybersecurity-surveillance">
             <span className="svc-tag tag-grow">Growing</span>
             <div className="svc-heading">
               <div className="svc-icon icon-blue">
@@ -488,7 +492,7 @@ function Services() {
           </a>
       
           {/* ====== Web/App + AI ====== */}
-          <a className="svc-card ai" href="/services/digital-solutions-ai">
+          <a className="svc-card ai" href="/digital-solutions-ai">
             <span className="svc-tag tag-ai">AI &middot; Coming Soon</span>
             <div className="svc-heading">
               <div className="svc-icon icon-blue">
@@ -615,7 +619,7 @@ function StatsBand({ className = '' }) {
           observer.disconnect();
         }
       },
-      { threshold: 0.35 },
+      { threshold: 0, rootMargin: '0px 0px -48px 0px' },
     );
 
     observer.observe(stats);
@@ -941,7 +945,7 @@ function TechnologyPartners() {
         { name: 'Autodesk', src: technologyAutodesk, lightSrc: technologyAutodeskLight },
         { name: 'Oracle', src: technologyOracle },
         { name: 'Bentley', src: technologyBentley, lightSrc: technologyBentleyLight },
-        { name: 'V-Ray', src: technologyVray },
+        { name: 'V-Ray', src: technologyVray, lightSrc: technologyVrayLight },
         { name: 'SketchUp', src: technologySketchup, lightSrc: technologySketchupLight },
         { name: 'Adobe', src: technologyAdobe },
         { name: 'TerraSolid', src: technologyTerrasolid, lightSrc: technologyTerrasolidLight },
@@ -1166,17 +1170,6 @@ export default function Home() {
   const [showHeroRest, setShowHeroRest] = useState(false);
   const [showNavbar, setShowNavbar] = useState(false);
   const [enableArchviz, setEnableArchviz] = useState(false);
-  const [isWideDesktop, setIsWideDesktop] = useState(false);
-
-  useEffect(() => {
-    const query = window.matchMedia('(min-width: 1600px)');
-    const updateViewport = () => setIsWideDesktop(query.matches);
-
-    updateViewport();
-    query.addEventListener('change', updateViewport);
-
-    return () => query.removeEventListener('change', updateViewport);
-  }, []);
 
   useEffect(() => {
     if (!isTitleComplete) return undefined;
@@ -1223,19 +1216,14 @@ export default function Home() {
       <Hero showHeroRest={showHeroRest} onTitleComplete={() => setIsTitleComplete(true)} />
       <PartnerStrip />
       <Services />
-      <WhyChooseSss showStats={!isWideDesktop} />
-      <div className="home-scan-stage">
-        <div className="home-scan-pin">
-          {isWideDesktop && <StatsBand className="home-scan-stats" />}
-          {enableArchviz ? (
-            <Suspense fallback={<div className="archviz-loading" aria-hidden="true"></div>}>
-              <ArchitecturalScanSection />
-            </Suspense>
-          ) : (
-            <div className="archviz-loading" aria-hidden="true"></div>
-          )}
-        </div>
-      </div>
+      <WhyChooseSss showStats />
+      {enableArchviz ? (
+        <Suspense fallback={<div className="archviz-loading" aria-hidden="true"></div>}>
+          <ArchitecturalScanSection />
+        </Suspense>
+      ) : (
+        <div className="archviz-loading" aria-hidden="true"></div>
+      )}
       {/* Preserved for possible future use: <ScanningFeature /> */}
       <Clients />
       <TechnologyPartners />

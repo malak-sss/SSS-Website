@@ -1,9 +1,33 @@
-# Former product URLs
-/services/software-licensing /products/software-licensing 301
-/services/it-hardware /products/it-hardware 301
-/services/cybersecurity-surveillance /products/cybersecurity-surveillance 301
+# Legacy English URLs
+/products/software-licensing /software-licensing 301
+/services/software-licensing /software-licensing 301
+/products/it-hardware /it-hardware 301
+/services/it-hardware /it-hardware 301
+/services/3d-laser-scanning /laser-scanning 301
+/products/cybersecurity-surveillance /cybersecurity-surveillance 301
+/services/cybersecurity-surveillance /cybersecurity-surveillance 301
+/services/digital-solutions-ai /digital-solutions-ai 301
+/partners/oracle /primavera 301
+/partners/bentley /bentley-systems 301
+/partners/buy-bentley /buy-bentley 301
+/partners/autodesk /autodesk 301
+/partners/adobe /adobe 301
+/partners/lumion /lumion 301
+/partners/sketchup /sketchup 301
 
-# Former Arabic product URLs
-/ar/services/software-licensing /ar/products/software-licensing 301
-/ar/services/it-hardware /ar/products/it-hardware 301
-/ar/services/cybersecurity-surveillance /ar/products/cybersecurity-surveillance 301
+# Legacy Arabic URLs
+/ar/products/software-licensing /ar/software-licensing 301
+/ar/services/software-licensing /ar/software-licensing 301
+/ar/products/it-hardware /ar/it-hardware 301
+/ar/services/it-hardware /ar/it-hardware 301
+/ar/services/3d-laser-scanning /ar/laser-scanning 301
+/ar/products/cybersecurity-surveillance /ar/cybersecurity-surveillance 301
+/ar/services/cybersecurity-surveillance /ar/cybersecurity-surveillance 301
+/ar/services/digital-solutions-ai /ar/digital-solutions-ai 301
+/ar/partners/oracle /ar/primavera 301
+/ar/partners/bentley /ar/bentley-systems 301
+/ar/partners/buy-bentley /ar/buy-bentley 301
+/ar/partners/autodesk /ar/autodesk 301
+/ar/partners/adobe /ar/adobe 301
+/ar/partners/lumion /ar/lumion 301
+/ar/partners/sketchup /ar/sketchup 301

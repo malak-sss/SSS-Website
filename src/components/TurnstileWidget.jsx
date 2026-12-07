@@ -40,7 +40,21 @@ export default function TurnstileWidget({ onTokenChange, onStatusChange, resetSi
   const onStatusChangeRef = useRef(onStatusChange);
   const [theme, setTheme] = useState('dark');
   const [status, setStatus] = useState('loading');
-  const siteKey = import.meta.env.VITE_TURNSTILE_SITE_KEY || TEST_SITE_KEY;
+  const [size, setSize] = useState('flexible');
+  // The Cloudflare test key is safe only in a local development build. A deployed
+  // site must receive its own public key at build time, never the test widget.
+  const siteKey = import.meta.env.VITE_TURNSTILE_SITE_KEY
+    || (import.meta.env.DEV ? TEST_SITE_KEY : null);
+
+  useEffect(() => {
+    // Turnstile's flexible widget needs 300px; narrow forms use its compact
+    // variant rather than clipping or scaling the verification control.
+    const observer = new ResizeObserver(([entry]) => {
+      setSize(entry.contentRect.width < 300 ? 'compact' : 'flexible');
+    });
+    observer.observe(containerRef.current);
+    return () => observer.disconnect();
+  }, []);
 
   const reportStatus = (nextStatus) => {
     setStatus(nextStatus);
@@ -69,6 +83,12 @@ export default function TurnstileWidget({ onTokenChange, onStatusChange, resetSi
     let cancelled = false;
     reportStatus('loading');
 
+    if (!siteKey) {
+      onTokenChangeRef.current('');
+      reportStatus('error');
+      return undefined;
+    }
+
     loadTurnstile()
       .then((turnstile) => {
         if (cancelled || !containerRef.current) return;
@@ -78,7 +98,10 @@ export default function TurnstileWidget({ onTokenChange, onStatusChange, resetSi
           sitekey: siteKey,
           action: 'contact',
           theme,
-          size: 'flexible',
+          size,
+          // Leave verification out of the form layout. Cloudflare presents a
+          // challenge only when it needs interaction from the visitor.
+          appearance: 'interaction-only',
           callback: (token) => {
             onTokenChangeRef.current(token);
             reportStatus('verified');
@@ -118,7 +141,7 @@ export default function TurnstileWidget({ onTokenChange, onStatusChange, resetSi
         widgetIdRef.current = null;
       }
     };
-  }, [siteKey, theme]);
+  }, [siteKey, theme, size]);
 
   useEffect(() => {
     if (resetSignal > 0 && window.turnstile && widgetIdRef.current !== null) {
@@ -130,15 +153,11 @@ export default function TurnstileWidget({ onTokenChange, onStatusChange, resetSi
   return (
     <div className="contact-security-check">
       <div ref={containerRef} aria-label="Security verification" />
-      <p className={`contact-security-status is-${status}`} role="status" aria-live="polite">
-        {status === 'loading'
-          ? 'Loading security check...'
-          : status === 'error'
-            ? 'Security check could not load. Check your connection or content blocker.'
-            : status === 'verified'
-              ? 'Security check complete.'
-              : 'Complete the security check before sending.'}
-      </p>
+      {status === 'error' && (
+        <p className="contact-security-status is-error" role="status" aria-live="polite">
+          Security check could not load. Check your connection or content blocker.
+        </p>
+      )}
     </div>
   );
 }

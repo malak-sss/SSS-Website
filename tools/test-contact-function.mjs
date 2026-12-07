@@ -7,6 +7,7 @@ const validPayload = {
   email: 'visitor@example.com',
   phone: '+973 1700 0000',
   company: 'Salahuddin Softtech Solutions',
+  purpose: 'inquiry',
   interest: 'General Inquiry',
   message: '<script>alert(1)</script>\nA legitimate message.',
   website: '',
@@ -158,7 +159,12 @@ try {
       interest: 'Digital Solutions & AI',
       submissionId: 'ef697d85-8de7-4676-a8b3-1c28293deed5',
       to: ['info@salahuddinss.com.bh'],
-      cc: ['faisal@salahuddinss.com.bh', 'malak@salahuddinss.com.bh'],
+      cc: ['jalal@salahuddinss.com.bh', 'malak@salahuddinss.com.bh'],
+    },
+    {
+      interest: 'Adobe',
+      submissionId: 'cf8b3790-d17c-49f9-b38f-0886af66f1cf',
+      to: ['info@salahuddinss.com.bh'],
     },
     {
       interest: 'Careers',
@@ -192,6 +198,22 @@ try {
       `${routingCase.interest} subject`,
     );
   }
+
+  const quoteResponse = await onRequest({
+    request: makeRequest({
+      ...validPayload,
+      purpose: 'quote',
+      interest: 'Adobe',
+      submissionId: '9817478d-ee82-4f58-8f86-5a7be1984213',
+    }),
+    env,
+  });
+  assert.equal(quoteResponse.status, 200);
+  const quoteCalls = externalCalls.filter((call) => call.url === 'https://api.resend.com/emails');
+  const quoteBody = JSON.parse(quoteCalls.at(-1).init.body);
+  assert.deepEqual(quoteBody.to, ['info@salahuddinss.com.bh']);
+  assert.equal(quoteBody.cc, undefined);
+  assert.equal(quoteBody.subject, 'Website Quote Request: Adobe');
 
   const productionResponse = await onRequest({
     request: makeRequest(validPayload, {

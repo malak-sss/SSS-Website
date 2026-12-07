@@ -7,6 +7,7 @@ import PhoneInput, {
   isPossiblePhoneNumber,
 } from 'react-phone-number-input';
 import englishPhoneLabels from 'react-phone-number-input/locale/en';
+import arabicPhoneLabels from 'react-phone-number-input/locale/ar';
 import {
   ArrowRight,
   Clock,
@@ -20,21 +21,25 @@ import {
 import Navbar from '../components/Navbar.jsx';
 import Footer from '../components/Footer.jsx';
 import TurnstileWidget from '../components/TurnstileWidget.jsx';
+import { useLanguage } from '../i18n/LanguageContext.jsx';
 
 import contactHeroImage from '../../imgs/contact/hero-img.png';
 
 const contactEmail = 'info@salahuddinss.com.bh';
 const MESSAGE_MIN_LENGTH = 20;
 const MESSAGE_MAX_LENGTH = 4_000;
-const englishPhoneLabelsWithCodes = {
-  ...englishPhoneLabels,
+const withCallingCodes = (labels) => ({
+  ...labels,
   ...Object.fromEntries(
     getCountries().map((country) => [
       country,
-      `${englishPhoneLabels[country]} (+${getCountryCallingCode(country)})`,
+      `${labels[country]} (+${getCountryCallingCode(country)})`,
     ]),
   ),
-};
+});
+
+const englishPhoneLabelsWithCodes = withCallingCodes(englishPhoneLabels);
+const arabicPhoneLabelsWithCodes = withCallingCodes(arabicPhoneLabels);
 
 function CountryCallingCode({ country }) {
   return (
@@ -44,7 +49,7 @@ function CountryCallingCode({ country }) {
   );
 }
 
-const contactCategories = [
+const inquiryCategories = [
   'General Inquiry',
   'AEC Software & Licensing',
   'IT & Hardware Supply',
@@ -54,12 +59,35 @@ const contactCategories = [
   'Digital Solutions & AI',
   'Careers',
 ];
+const quotePartnerCategories = [
+  'Adobe',
+  'Autodesk',
+  'Bentley Systems',
+  'Lumion',
+  'Oracle Primavera',
+  'SketchUp',
+];
+const quoteSolutionCategories = [
+  'AEC Software & Licensing',
+  'IT & Hardware Supply',
+  'Cybersecurity & Surveillance',
+  '3D Laser Scanning',
+];
+const quoteCategories = [...quotePartnerCategories, ...quoteSolutionCategories];
+const contactCategories = [...inquiryCategories, ...quoteCategories];
 const getInitialCategory = () => {
   if (typeof window === 'undefined') return '';
   const categoryParam = new URLSearchParams(window.location.search).get('category');
   const requestedCategory =
     categoryParam === 'App & AI Solutions' ? 'Digital Solutions & AI' : categoryParam;
   return contactCategories.includes(requestedCategory) ? requestedCategory : '';
+};
+const getInitialPurpose = () => {
+  if (typeof window === 'undefined') return 'inquiry';
+  const purposeParam = new URLSearchParams(window.location.search).get('purpose');
+  if (purposeParam === 'inquiry' || purposeParam === 'quote') return purposeParam;
+  const category = getInitialCategory();
+  return quoteCategories.includes(category) ? 'quote' : 'inquiry';
 };
 const mapQuery = encodeURIComponent('Salahuddin Softtech Solutions, Manama, Bahrain');
 const mapsEmbedApiKey = import.meta.env.VITE_GOOGLE_MAPS_EMBED_API_KEY;
@@ -113,7 +141,9 @@ function validateContactForm(form) {
 }
 
 export default function ContactPage() {
+  const { isArabic } = useLanguage();
   const [selectedCategory, setSelectedCategory] = useState(getInitialCategory);
+  const [contactPurpose, setContactPurpose] = useState(getInitialPurpose);
   const [submissionStatus, setSubmissionStatus] = useState('idle');
   const [turnstileToken, setTurnstileToken] = useState('');
   const [turnstileStatus, setTurnstileStatus] = useState('loading');
@@ -126,6 +156,17 @@ export default function ContactPage() {
   const handleInterestChange = (event) => {
     const nextCategory = event.currentTarget.value;
     setSelectedCategory(nextCategory);
+    setFieldErrors((errors) => {
+      if (!errors.interest) return errors;
+      const nextErrors = { ...errors };
+      delete nextErrors.interest;
+      return nextErrors;
+    });
+  };
+
+  const handlePurposeChange = (event) => {
+    setContactPurpose(event.target.value);
+    setSelectedCategory('');
     setFieldErrors((errors) => {
       if (!errors.interest) return errors;
       const nextErrors = { ...errors };
@@ -161,6 +202,7 @@ export default function ContactPage() {
       email: formData.get('Email address'),
       phone: formData.get('Phone number'),
       company: formData.get('Company name'),
+      purpose: contactPurpose,
       interest: formData.get('Interest'),
       message: formData.get('Message'),
       website: formData.get('website'),
@@ -307,7 +349,7 @@ export default function ContactPage() {
                     countryOptionsOrder={['BH', 'AE', 'SA', 'QA', 'KW', 'OM', '|', '...']}
                     addInternationalOption={false}
                     limitMaxLength
-                    labels={englishPhoneLabelsWithCodes}
+                    labels={isArabic ? arabicPhoneLabelsWithCodes : englishPhoneLabelsWithCodes}
                     flagComponent={CountryCallingCode}
                     placeholder=" "
                     autoComplete="tel"
@@ -322,8 +364,26 @@ export default function ContactPage() {
                 <span>Company Name <em className="contact-optional-label">(optional)</em></span>
                 <input name="Company name" type="text" placeholder=" " autoComplete="organization" maxLength="120" />
               </label>
+              <div className="contact-purpose" role="radiogroup" aria-labelledby="contact-purpose-label">
+                <span className="contact-purpose-label" id="contact-purpose-label">I would like to:</span>
+                <label>
+                  <input type="radio" name="Contact purpose" value="inquiry" checked={contactPurpose === 'inquiry'} onChange={handlePurposeChange} />
+                  <span className="contact-purpose-control" aria-hidden="true" />
+                  <span>Inquire</span>
+                </label>
+                <label>
+                  <input type="radio" name="Contact purpose" value="quote" checked={contactPurpose === 'quote'} onChange={handlePurposeChange} />
+                  <span className="contact-purpose-control" aria-hidden="true" />
+                  <span>Get a Quote</span>
+                </label>
+              </div>
               <label className="contact-field-full contact-field-select">
-                <span>How can we help? <em className="contact-required-marker" aria-hidden="true">*</em></span>
+                <span>
+                  {contactPurpose === 'quote'
+                    ? 'What would you like a quote for?'
+                    : 'What would you like to inquire about?'}{' '}
+                  <em className="contact-required-marker" aria-hidden="true">*</em>
+                </span>
                 <select
                   id="contact-interest"
                   data-field="interest"
@@ -337,16 +397,32 @@ export default function ContactPage() {
                   onChange={handleInterestChange}
                 >
                   <option value="" disabled hidden />
-                  <option value="General Inquiry">General Inquiry</option>
-                  <option value="" disabled aria-hidden="true">──────────────</option>
-                  <option value="AEC Software & Licensing">AEC Software & Licensing</option>
-                  <option value="IT & Hardware Supply">IT & Hardware Supply</option>
-                  <option value="3D Laser Scanning">3D Laser Scanning</option>
-                  <option value="Ground Penetrating Radar">Ground Penetrating Radar</option>
-                  <option value="Cybersecurity & Surveillance">Cybersecurity & Surveillance</option>
-                  <option value="Digital Solutions & AI">Digital Solutions & AI</option>
-                  <option value="" disabled aria-hidden="true">──────────────</option>
-                  <option value="Careers">Careers</option>
+                  {contactPurpose === 'inquiry' ? (
+                    <>
+                      <option value="General Inquiry">General Inquiry</option>
+                      <option value="" disabled aria-hidden="true">──────────────</option>
+                      <option value="AEC Software & Licensing">AEC Software & Licensing</option>
+                      <option value="IT & Hardware Supply">IT & Hardware Supply</option>
+                      <option value="3D Laser Scanning">3D Laser Scanning</option>
+                      <option value="Ground Penetrating Radar">Ground Penetrating Radar</option>
+                      <option value="Cybersecurity & Surveillance">Cybersecurity & Surveillance</option>
+                      <option value="Digital Solutions & AI">Digital Solutions & AI</option>
+                      <option value="" disabled aria-hidden="true">──────────────</option>
+                      <option value="Careers">Careers</option>
+                    </>
+                  ) : (
+                    <>
+                      {quotePartnerCategories.map((category) => (
+                        <option key={category} value={category} data-no-translate>
+                          {category}
+                        </option>
+                      ))}
+                      <option value="" disabled aria-hidden="true">──────────────</option>
+                      {quoteSolutionCategories.map((category) => (
+                        <option key={category} value={category}>{category}</option>
+                      ))}
+                    </>
+                  )}
                 </select>
                 {fieldErrors.interest && <p id="contact-interest-error" className="contact-field-error">{fieldErrors.interest}</p>}
               </label>
@@ -369,31 +445,27 @@ export default function ContactPage() {
                 onStatusChange={setTurnstileStatus}
                 resetSignal={turnstileResetSignal}
               />
-              <p
-                className={`contact-form-status${
-                  submissionStatus === 'success'
-                    ? ' is-success'
-                    : submissionStatus === 'error' || submissionStatus === 'security' || submissionStatus === 'validation'
-                      ? ' is-error'
-                      : ''
-                }`}
-                role={submissionStatus === 'error' || submissionStatus === 'security' || submissionStatus === 'validation' ? 'alert' : 'status'}
-                aria-live="polite"
-              >
-                {submissionStatus === 'success'
-                  ? 'Your message has been sent successfully.'
-                  : submissionStatus === 'validation'
-                    ? 'Please complete the required fields and correct any highlighted errors.'
-                  : submissionStatus === 'security'
-                    ? turnstileStatus === 'loading'
-                      ? 'Please wait for the security check to finish and try again.'
-                      : turnstileStatus === 'error'
-                        ? 'The security check could not load. Check your connection or content blocker and try again.'
-                        : 'Please complete the security check and try again.'
-                  : submissionStatus === 'error'
-                    ? 'Your message could not be sent. Please try again.'
-                    : ''}
-              </p>
+              {submissionStatus !== 'idle' && submissionStatus !== 'sending' && (
+                <p
+                  className={`contact-form-status${
+                    submissionStatus === 'success' ? ' is-success' : ' is-error'
+                  }`}
+                  role={submissionStatus === 'success' ? 'status' : 'alert'}
+                  aria-live="polite"
+                >
+                  {submissionStatus === 'success'
+                    ? 'Your message has been sent successfully.'
+                    : submissionStatus === 'validation'
+                      ? 'Please complete the required fields and correct any highlighted errors.'
+                      : submissionStatus === 'security'
+                        ? turnstileStatus === 'loading'
+                          ? 'Please wait for the security check to finish and try again.'
+                          : turnstileStatus === 'error'
+                            ? 'The security check could not load. Check your connection or content blocker and try again.'
+                            : 'Please complete the security check and try again.'
+                        : 'Your message could not be sent. Please try again.'}
+                </p>
+              )}
               <button
                 className="contact-submit"
                 type="submit"
@@ -427,8 +499,10 @@ export default function ContactPage() {
                 <div className="contact-address-row">
                   <MapPin aria-hidden="true" size={26} strokeWidth={1.6} />
                   <p>
-                    Flat 208, Salahuddin Centre,<br />
-                    P.O. Box 846, Manama,<br />
+                    Suite 35,<br />
+                    Salahuddin Center 100,<br />
+                    Road 402, Block 304,<br />
+                    P.O. Box 846 Manama,<br />
                     Kingdom of Bahrain
                   </p>
                 </div>

@@ -10,3 +10,8 @@ dist-server/
 !.env.example
 *.log
 *.lnk
+.responsive-audit/
+
+# Real credentials (template lives in deployment/contact-config.php.example)
+contact-config.php
+private/

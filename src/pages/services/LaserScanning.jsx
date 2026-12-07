@@ -133,12 +133,12 @@ export default function LaserScanningPage() {
                 <h1 className="services-title">3D Laser Scanning</h1>
                 <p className="services-tagline">Capture. Measure. Model. Precisely.</p>
                 <p className="services-intro is-visible">
-                  High-accuracy 3D laser scanning and reality capture services that transform complex
-                  environments into precise, intelligent data you can trust.
+                  High-accuracy 3D laser scanning and reality capture services for projects across Bahrain that
+                  transform complex environments into precise, intelligent data you can trust.
                 </p>
                 <div className="services-hero-actions-row">
                   <div className="services-actions is-visible">
-                    <a className="btn-primary services-solid-btn" href="#quote">Get a Quote</a>
+                    <a className="btn-primary services-solid-btn" href="/contact?category=3D%20Laser%20Scanning">Get a Quote</a>
                     <a
                       className="btn-ghost"
                       href="/docs/SSS%20-%20Company%20Profile.pdf"
@@ -191,9 +191,9 @@ export default function LaserScanningPage() {
           <div className="services-scan-data-copy">
             <h2 className="site-heading-medium">Accurate Data. Smarter Decisions.</h2>
             <p>
-              Our 3D laser scanning services provide precise, reliable data for design, construction,
-              operations and asset management. We capture existing conditions with speed and accuracy,
-              reducing risk and improving project outcomes.
+              Our 3D laser scanning services provide Bahrain project teams with precise, reliable data for design,
+              construction, operations, and asset management. We capture existing conditions with speed and
+              accuracy, reducing risk and improving project outcomes.
             </p>
             <div className="services-why-grid services-scan-benefit-grid">
               {dataBenefits.map(({ icon, title, text }) => (
@@ -254,8 +254,8 @@ export default function LaserScanningPage() {
             <h2 className="site-heading-medium">Ground Penetrating Radar (GPR)</h2>
             <p className="services-scan-gpr-tagline">See beneath the surface with confidence.</p>
             <p>
-              Our GPR services deliver non-destructive subsurface investigations, identifying utilities,
-              voids, reinforcement and underground structures with high accuracy and reliability.
+              Our GPR services deliver non-destructive subsurface investigations across Bahrain, identifying
+              utilities, voids, reinforcement, and underground structures with high accuracy and reliability.
             </p>
             <div className="services-scan-gpr-points">
               {gprPoints.map(({ icon, title, text }) => (
@@ -312,7 +312,7 @@ export default function LaserScanningPage() {
             <p className="site-final-cta-text">Let's discuss your project and deliver accurate data you can build on.</p>
           </div>
           <div className="site-final-cta-actions services-final-actions">
-            <a className="btn-primary services-solid-btn" href="/contact">Get in Touch</a>
+            <a className="btn-primary services-solid-btn" href="/contact?category=3D%20Laser%20Scanning&purpose=inquiry">Get in Touch</a>
           </div>
         </section>
       </main>

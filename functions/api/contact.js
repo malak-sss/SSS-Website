@@ -10,6 +10,12 @@ const emailRoutes = Object.freeze({
     to: [INFO_EMAIL],
     cc: ['vishnu@salahuddinss.com.bh', 'jobin@salahuddinss.com.bh'],
   },
+  Adobe: { to: [INFO_EMAIL] },
+  Autodesk: { to: [INFO_EMAIL] },
+  'Bentley Systems': { to: [INFO_EMAIL] },
+  Lumion: { to: [INFO_EMAIL] },
+  'Oracle Primavera': { to: [INFO_EMAIL] },
+  SketchUp: { to: [INFO_EMAIL] },
   'IT & Hardware Supply': {
     to: [INFO_EMAIL],
     cc: ['fairooz@salahuddinss.com.bh'],
@@ -28,13 +34,14 @@ const emailRoutes = Object.freeze({
   },
   'Digital Solutions & AI': {
     to: [INFO_EMAIL],
-    cc: ['faisal@salahuddinss.com.bh', 'malak@salahuddinss.com.bh'],
+    cc: ['jalal@salahuddinss.com.bh', 'malak@salahuddinss.com.bh'],
   },
   Careers: {
     to: ['fahad@salahuddinss.com.bh', 'jobin@salahuddinss.com.bh'],
   },
 });
 const allowedInterests = new Set(Object.keys(emailRoutes));
+const allowedPurposes = new Set(['inquiry', 'quote']);
 
 const responseHeaders = {
   'Cache-Control': 'no-store, max-age=0',
@@ -245,6 +252,12 @@ export async function onRequest(context) {
         maxLength: 120,
         singleLine: true,
       }),
+      purpose: cleanField(payload.purpose, {
+        name: 'Purpose',
+        maxLength: 16,
+        required: true,
+        singleLine: true,
+      }),
       interest: cleanField(payload.interest, {
         name: 'Interest',
         maxLength: 80,
@@ -262,7 +275,12 @@ export async function onRequest(context) {
     return jsonResponse(400, { ok: false });
   }
 
-  if (!isValidEmail(fields.email) || !isValidPhone(fields.phone) || !allowedInterests.has(fields.interest)) {
+  if (
+    !isValidEmail(fields.email)
+    || !isValidPhone(fields.phone)
+    || !allowedPurposes.has(fields.purpose)
+    || !allowedInterests.has(fields.interest)
+  ) {
     return jsonResponse(400, { ok: false });
   }
 
@@ -339,7 +357,7 @@ export async function onRequest(context) {
         to: emailRoute.to,
         ...(emailRoute.cc ? { cc: emailRoute.cc } : {}),
         reply_to: fields.email,
-        subject: `Website Enquiry: ${fields.interest}`,
+        subject: `${fields.purpose === 'quote' ? 'Website Quote Request' : 'Website Enquiry'}: ${fields.interest}`,
         html: emailContent.html,
         text: emailContent.text,
       }),

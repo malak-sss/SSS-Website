@@ -25,6 +25,7 @@ import heroImage from '../../../imgs/services/app-ai/hero-img.png';
 import whyCustomImage from '../../../imgs/services/app-ai/why-custom.png';
 import finalCtaImage from '../../../imgs/services/app-ai/final-cta.png';
 import digitalOceanLogo from '../../../imgs/services/app-ai/logos/digital-ocean.png';
+import javaLogo from '../../../imgs/services/app-ai/logos/java.png';
 import nodeLogo from '../../../imgs/services/app-ai/logos/nodejs-dark.png';
 import nodeLightLogo from '../../../imgs/services/app-ai/logos/nodejs-light.png';
 import postgresLogo from '../../../imgs/services/app-ai/logos/postgresql-dark.png';
@@ -122,6 +123,7 @@ export default function DigitalSolutionsAIPage() {
     { name: 'DigitalOcean', logo: digitalOceanLogo, text: 'Secure cloud infrastructure' },
     { name: 'Supabase', logo: supabaseLogo, lightLogo: supabaseLightLogo, text: 'Managed backend services' },
     { name: 'PostgreSQL', logo: postgresLogo, lightLogo: postgresLightLogo, text: 'Reliable relational data' },
+    { name: 'Java', logo: javaLogo, text: 'Enterprise application services' },
   ];
 
   const process = [
@@ -159,11 +161,11 @@ export default function DigitalSolutionsAIPage() {
                 <p className="services-tagline">Software Built Around Your Business.</p>
                 <p className="services-intro is-visible">
                   We design and develop secure web applications, internal platforms, AI-powered solutions,
-                  and digital products tailored to the way your organisation works.
+                  and digital products tailored to the way organisations in Bahrain work.
                 </p>
                 <div className="services-hero-actions-row">
                   <div className="services-actions is-visible">
-                    <a className="btn-primary services-solid-btn" href="/contact">Discuss Your Project</a>
+                    <a className="btn-primary services-solid-btn" href="/contact?category=Digital%20Solutions%20%26%20AI&purpose=inquiry">Discuss Your Project</a>
                     <a className="btn-ghost" href="#solutions">View Our Capabilities &rarr;</a>
                   </div>
                 </div>
@@ -199,8 +201,8 @@ export default function DigitalSolutionsAIPage() {
         <section className="services-section services-webai-solutions-section" id="solutions">
           <h2 className="site-heading-small services-mobile-grid-heading">Solutions We Build</h2>
           <p className="services-section-intro services-webai-solutions-intro">
-            Our capabilities are not limits: every solution is customised around each client&apos;s workflows,
-            goals and operational needs.
+            Our capabilities are not limits: every solution is customised around the workflows, goals, and
+            operational needs of each client in Bahrain.
           </p>
           <div className="services-logo-card-grid services-webai-solution-grid">
             {solutions.map(({ icon, title, text }) => (
@@ -229,8 +231,8 @@ export default function DigitalSolutionsAIPage() {
             <h2 className="site-heading-large">Why Custom Software Makes a Difference</h2>
             <p>
               Every business is different. Your workflows, challenges, and goals are unique—and your software
-              should be too. We create digital solutions that streamline operations, connect your systems, and
-              help your team achieve more.
+              should be too. We create digital solutions for Bahrain organisations that streamline operations,
+              connect systems, and help teams achieve more.
             </p>
             <div className="services-feature-list-grid services-webai-benefit-grid">
               {customBenefits.map(({ icon, title, text }) => (
@@ -333,7 +335,7 @@ export default function DigitalSolutionsAIPage() {
             </p>
           </div>
           <div className="site-final-cta-actions services-final-actions">
-            <a className="btn-primary services-solid-btn" href="/contact">
+            <a className="btn-primary services-solid-btn" href="/contact?category=Digital%20Solutions%20%26%20AI&purpose=inquiry">
               Discuss Your Project
             </a>
             <a

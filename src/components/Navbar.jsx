@@ -12,6 +12,7 @@ export default function Navbar({ isVisible }) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isProductsOpen, setIsProductsOpen] = useState(false);
   const [isServicesOpen, setIsServicesOpen] = useState(false);
+  const [isPartnersOpen, setIsPartnersOpen] = useState(false);
   const [theme, setTheme] = useState(() => {
     if (typeof window === 'undefined') return 'dark';
     return window.localStorage.getItem('sss-theme') === 'light' ? 'light' : 'dark';
@@ -19,17 +20,49 @@ export default function Navbar({ isVisible }) {
   const currentRoute = getSiteRoute(pathname)?.route;
   const isProductsActive = currentRoute?.group === 'products';
   const isServicesActive = currentRoute?.group === 'services';
+  const isPartnersActive = currentRoute?.group === 'partners';
 
   const closeMenu = () => {
     setIsMenuOpen(false);
     setIsProductsOpen(false);
     setIsServicesOpen(false);
+    setIsPartnersOpen(false);
   };
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
     window.localStorage.setItem('sss-theme', theme);
   }, [theme]);
+
+  useEffect(() => {
+    const desktopPhoneQuery = window.matchMedia(
+      '(min-width: 901px) and (max-width: 1180px) and (pointer: coarse)',
+    );
+    const root = document.documentElement;
+
+    const syncDesktopPhoneMenu = () => {
+      const smallestScreenEdge = Math.min(window.screen.width, window.screen.height);
+      const browserScale = window.visualViewport?.scale ?? 1;
+      const isPhoneSizedScreen = smallestScreenEdge <= 600 || browserScale > 1.5;
+
+      root.classList.toggle(
+        'android-desktop-phone',
+        desktopPhoneQuery.matches && isPhoneSizedScreen,
+      );
+    };
+
+    syncDesktopPhoneMenu();
+    desktopPhoneQuery.addEventListener('change', syncDesktopPhoneMenu);
+    window.addEventListener('resize', syncDesktopPhoneMenu);
+    window.visualViewport?.addEventListener('resize', syncDesktopPhoneMenu);
+
+    return () => {
+      desktopPhoneQuery.removeEventListener('change', syncDesktopPhoneMenu);
+      window.removeEventListener('resize', syncDesktopPhoneMenu);
+      window.visualViewport?.removeEventListener('resize', syncDesktopPhoneMenu);
+      root.classList.remove('android-desktop-phone');
+    };
+  }, []);
 
   return (
     <nav
@@ -73,7 +106,10 @@ export default function Navbar({ isVisible }) {
 
         <li
           className={`nav-dropdown${isProductsOpen ? ' is-open' : ''}`}
-          onMouseEnter={() => setIsServicesOpen(false)}
+          onMouseEnter={() => {
+            setIsServicesOpen(false);
+            setIsPartnersOpen(false);
+          }}
           onBlur={(event) => {
             if (!event.currentTarget.contains(event.relatedTarget)) {
               setIsProductsOpen(false);
@@ -88,6 +124,7 @@ export default function Navbar({ isVisible }) {
             onClick={() => {
               setIsProductsOpen((open) => !open);
               setIsServicesOpen(false);
+              setIsPartnersOpen(false);
             }}
           >
             <span className="nav-dropdown-content">
@@ -102,7 +139,9 @@ export default function Navbar({ isVisible }) {
           <ul className="nav-dropdown-menu">
             <li>
               <a
-                href="/products/software-licensing"
+                href="/software-licensing"
+                className={currentRoute?.id === 'software-licensing' ? 'is-active' : undefined}
+                aria-current={currentRoute?.id === 'software-licensing' ? 'page' : undefined}
                 onClick={closeMenu}
               >
                 Software & Licensing
@@ -110,13 +149,23 @@ export default function Navbar({ isVisible }) {
             </li>
 
             <li>
-              <a href="/products/it-hardware" onClick={closeMenu}>
+              <a
+                href="/it-hardware"
+                className={currentRoute?.id === 'it-hardware' ? 'is-active' : undefined}
+                aria-current={currentRoute?.id === 'it-hardware' ? 'page' : undefined}
+                onClick={closeMenu}
+              >
                 IT & Hardware
               </a>
             </li>
 
             <li>
-              <a href="/products/cybersecurity-surveillance" onClick={closeMenu}>
+              <a
+                href="/cybersecurity-surveillance"
+                className={currentRoute?.id === 'cybersecurity-surveillance' ? 'is-active' : undefined}
+                aria-current={currentRoute?.id === 'cybersecurity-surveillance' ? 'page' : undefined}
+                onClick={closeMenu}
+              >
                 Cybersecurity & Surveillance
               </a>
             </li>
@@ -125,7 +174,10 @@ export default function Navbar({ isVisible }) {
 
         <li
           className={`nav-dropdown${isServicesOpen ? ' is-open' : ''}`}
-          onMouseEnter={() => setIsProductsOpen(false)}
+          onMouseEnter={() => {
+            setIsProductsOpen(false);
+            setIsPartnersOpen(false);
+          }}
           onBlur={(event) => {
             if (!event.currentTarget.contains(event.relatedTarget)) {
               setIsServicesOpen(false);
@@ -140,6 +192,7 @@ export default function Navbar({ isVisible }) {
             onClick={() => {
               setIsServicesOpen((open) => !open);
               setIsProductsOpen(false);
+              setIsPartnersOpen(false);
             }}
           >
             <span className="nav-dropdown-content">
@@ -153,14 +206,117 @@ export default function Navbar({ isVisible }) {
 
           <ul className="nav-dropdown-menu">
             <li>
-              <a href="/services/3d-laser-scanning" onClick={closeMenu}>
+              <a
+                href="/laser-scanning"
+                className={currentRoute?.id === 'laser-scanning' ? 'is-active' : undefined}
+                aria-current={currentRoute?.id === 'laser-scanning' ? 'page' : undefined}
+                onClick={closeMenu}
+              >
                 3D Laser Scanning
               </a>
             </li>
 
             <li>
-              <a href="/services/digital-solutions-ai" onClick={closeMenu}>
+              <a
+                href="/digital-solutions-ai"
+                className={currentRoute?.id === 'digital-solutions-ai' ? 'is-active' : undefined}
+                aria-current={currentRoute?.id === 'digital-solutions-ai' ? 'page' : undefined}
+                onClick={closeMenu}
+              >
                 Digital Solutions & AI
+              </a>
+            </li>
+          </ul>
+        </li>
+
+        <li
+          className={`nav-dropdown${isPartnersOpen ? ' is-open' : ''}`}
+          onMouseEnter={() => {
+            setIsProductsOpen(false);
+            setIsServicesOpen(false);
+          }}
+          onBlur={(event) => {
+            if (!event.currentTarget.contains(event.relatedTarget)) {
+              setIsPartnersOpen(false);
+            }
+          }}
+        >
+          <button
+            className={`nav-dropdown-trigger${isPartnersActive ? ' is-active' : ''}`}
+            type="button"
+            aria-expanded={isPartnersOpen}
+            aria-current={isPartnersActive ? 'page' : undefined}
+            onClick={() => {
+              setIsPartnersOpen((open) => !open);
+              setIsProductsOpen(false);
+              setIsServicesOpen(false);
+            }}
+          >
+            <span className="nav-dropdown-content">
+              <span className="nav-dropdown-label">Partners</span>
+              <span className="nav-dropdown-caret" aria-hidden="true" />
+            </span>
+          </button>
+
+          <ul className="nav-dropdown-menu" data-no-translate>
+            <li>
+              <a
+                href="/adobe"
+                className={currentRoute?.id === 'adobe' ? 'is-active' : undefined}
+                aria-current={currentRoute?.id === 'adobe' ? 'page' : undefined}
+                onClick={closeMenu}
+              >
+                Adobe
+              </a>
+            </li>
+            <li>
+              <a
+                href="/autodesk"
+                className={currentRoute?.id === 'autodesk' ? 'is-active' : undefined}
+                aria-current={currentRoute?.id === 'autodesk' ? 'page' : undefined}
+                onClick={closeMenu}
+              >
+                Autodesk
+              </a>
+            </li>
+            <li>
+              <a
+                href="/bentley-systems"
+                className={currentRoute?.id === 'bentley' ? 'is-active' : undefined}
+                aria-current={currentRoute?.id === 'bentley' ? 'page' : undefined}
+                onClick={closeMenu}
+              >
+                Bentley Systems
+              </a>
+            </li>
+            <li>
+              <a
+                href="/lumion"
+                className={currentRoute?.id === 'lumion' ? 'is-active' : undefined}
+                aria-current={currentRoute?.id === 'lumion' ? 'page' : undefined}
+                onClick={closeMenu}
+              >
+                Lumion
+              </a>
+            </li>
+            <li>
+              <a
+                href="/primavera"
+                className={currentRoute?.id === 'oracle' ? 'is-active' : undefined}
+                aria-current={currentRoute?.id === 'oracle' ? 'page' : undefined}
+                onClick={closeMenu}
+              >
+                Oracle Primavera
+              </a>
+            </li>
+            <li>
+              <a
+                href="/sketchup"
+                className={currentRoute?.id === 'sketchup' ? 'is-active' : undefined}
+                aria-current={currentRoute?.id === 'sketchup' ? 'page' : undefined}
+                onClick={closeMenu}
+              >
+                SketchUp
               </a>
             </li>
           </ul>

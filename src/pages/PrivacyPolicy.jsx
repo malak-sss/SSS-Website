@@ -195,6 +195,10 @@ export default function PrivacyPolicyPage() {
                   Resend, which processes and delivers contact-form email on our behalf;
                 </li>
                 <li>
+                  Cloudflare, which provides the Turnstile service used to protect the contact
+                  form against automated abuse;
+                </li>
+                <li>
                   Google, when you load or interact with the embedded Google Map on our contact
                   page;
                 </li>
